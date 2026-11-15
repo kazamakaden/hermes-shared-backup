@@ -11,6 +11,12 @@ header() { grep -m1 -iE "^$1:" "$ORDER" | sed 's/^[^:]*:[[:space:]]*//' | tr -d 
 # --- FIRE LIST 15 พ.ย. 2026: engine ที่วัดแล้วไม่คุ้ม (rework ทั้งงาน/ว่าง/429/ช้ากว่า ~12 เท่า) ---
 BLOCKED_ENGINES="${BLOCKED_ENGINES:-openrouter zai gem}"
 is_blocked() { for b in $BLOCKED_ENGINES; do [ "$1" = "$b" ] && return 0; done; return 1; }
+# --- dead list (bin/mark_dead.py): engine ที่วันนี้ 429/คีย์เสีย -> ข้ามทันที ---
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+DEADF="$ROOT/growth/quota/dead.txt"; [ -f "$DEADF" ] || DEADF="/root/hermes_shared/growth/quota/dead.txt"
+DEAD_ENGINES=""
+[ -f "$DEADF" ] && DEAD_ENGINES="$(awk -F'|' 'NF{print $1}' "$DEADF" | tr '\n' ' ')"
+is_dead() { for d in $DEAD_ENGINES; do [ "$1" = "$d" ] && return 0; done; return 1; }
 ENGINE="$(header engine)"; KIND="$(header kind)"
 ENGINE="$(echo "${ENGINE:-auto}" | tr 'A-Z' 'a-z')"; KIND="$(echo "${KIND:-code}" | tr 'A-Z' 'a-z')"
 
@@ -36,6 +42,11 @@ fi
 # engine ที่ถูกปลด -> remap ไป groq ก่อนสร้าง chain
 if is_blocked "$ENGINE"; then
   echo "[route] engine $ENGINE ถูกปลด (FIRE LIST) -> ใช้ groq"
+  ENGINE="groq"
+fi
+# engine ที่ติด dead list วันนี้ (429/โควตาหมด/ปิดตามสั่ง) -> ใช้ groq แทน
+if is_dead "$ENGINE"; then
+  echo "[route] engine $ENGINE ติด dead list ($(grep -m1 "^$ENGINE|" "$DEADF" | cut -d'|' -f2-)) -> ใช้ groq"
   ENGINE="groq"
 fi
 # --- DEEP-RESEARCH (15 พ.ย.): kind deepresearch -> deep_research.py (linkup หลัก, tavily สำรอง) ---
@@ -70,8 +81,9 @@ case "$ENGINE" in
 esac
 # ตัด engine ที่ถูกปลดออกจาก chain ทุกกรณี
 NEWCHAIN=""
-for E in $CHAIN; do is_blocked "$E" || NEWCHAIN="$NEWCHAIN $E"; done
+for E in $CHAIN; do is_blocked "$E" || is_dead "$E" || NEWCHAIN="$NEWCHAIN $E"; done
 CHAIN="${NEWCHAIN# }"
+[ -z "$CHAIN" ] && CHAIN="$ENGINE"   # ถ้าตัดจนว่าง ให้ยิง primary ตรง ๆ
 if [ "${SHOW_CHAIN:-0}" = "1" ]; then echo "[route] chain=$CHAIN"; exit 0; fi
 [ "${NO_FALLBACK:-0}" = "1" ] && CHAIN="$ENGINE"
 if [ "${PAID_DISABLED:-0}" = "1" ]; then CHAIN="$(echo "$CHAIN" | tr ' ' '\n' | grep -vE '^(dsh|dsh-pro)$' | tr '\n' ' ')"; fi
