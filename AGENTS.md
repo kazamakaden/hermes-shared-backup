@@ -33,3 +33,4 @@
 - FLOW (15 พ.ย. 2026): ค่าเริ่มต้น = 1 call/งาน + gate โค้ด (ORDER -> dispatch_gate -> 1 call -> critic_run -> trace) · หลาย agent เฉพาะแยก context/ขนานจริง/specialization วัดได้ | canon SINGLE_FLOW.md
 - FIRE LIST (15 พ.ย. 2026, วัดจาก ledger 20 งาน): ปลด openrouter (rework 100%), zai 4.7 (0/14), gem (429), dsh เป็น worker หลัก (ช้ากว่า groq ~12 เท่า) · cf/cer = เงื่อนไขแคบเท่านั้น · default = groq, รายงานวิจัย = gemini | canon ENGINES_FIRE_20261115.md
 - DEBATE-FIRED (15 พ.ย. 2026): ห้ามใช้ 3-seat/PLANNER→CRITIC→WRITER หรือ bot-to-bot debate เป็นค่าเริ่มต้น — วัดแล้วช้า 1.79 เท่า + ใส่ตัวเลขที่ไม่มีในแหล่ง ($155) | canon SINGLE_FLOW.md + growth/team_vs_single.json
+- SEAT GATE (15 พ.ย.): ทุก ORDER ที่ใช้ >1 ที่นั่ง ต้องมี WHY ≥20 ตัวอักษร — `python3 bin/seat_gate.py orders/<name>.md` (ค่าเริ่มต้น 1 ที่นั่ง) | canon SINGLE_FLOW.md
