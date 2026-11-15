@@ -47,9 +47,9 @@
 ## ปลดเพิ่ม (15 พ.ย. 2026 · รอบ 5)
 | engine | หลักฐาน | แทนด้วย |
 |---|---|---|
-| **DeepAPI research/deep** | 402 insufficient_credits: ต้องใช้ $1.875/query (Exa deep-reasoning $0.015 = แพงกว่า ~125 เท่า) | Exa deep-reasoning / Parallel MCP |
-| **DeepAPI search/web** | ทำงานได้ 1.05s/10 ผล แต่คิด $0.012/query ขณะที่ MCP ฟรีให้ 10 ผลใน 0.86s | Parallel MCP (ฟรี) |
-| **NewsCatcher (CatchAll)** | v3-api ตอบ 401 "invalid API key" (คีย์ใช้ไม่ได้) + เป็นข่าว ไม่ใช่ deep research | — |
+| **DeepAPI (ทั้งเจ้า · FIRE ถาวร)** | 402 insufficient_credits: ต้องใช้ $1.875/query (Exa deep-reasoning $0.015 = แพงกว่า ~125 เท่า) | Exa deep-reasoning / Parallel MCP |
+| ~~DeepAPI search/web~~ | ทำงานได้ 1.05s/10 ผล แต่คิด $0.012/query ขณะที่ MCP ฟรีให้ 10 ผลใน 0.86s | Parallel MCP (ฟรี) |
+| **NewsCatcher / CatchAll (FIRE ถาวร)** | v3-api ตอบ 401 "invalid API key" (คีย์ใช้ไม่ได้) + เป็นข่าว ไม่ใช่ deep research | — |
 
 ## ลดบทบาท (ใช้เฉพาะเงื่อนไขแคบ)
 | engine | เก็บไว้ทำอะไร | เงื่อนไข |
