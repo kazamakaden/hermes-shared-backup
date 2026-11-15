@@ -4,6 +4,8 @@ usage: python3 bin/gen_code.py --task-file task.md [--spec spec/RUST_TS_STACK.md
 ขั้นตอน: brief = SPEC + task (มี CODE_TASK: อยู่แล้ว) -> research.py -> บันทึกผล
 """
 import argparse, json, pathlib, subprocess, sys, time
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from manual import load_manual, guess
 
 SH = pathlib.Path("/shared") if pathlib.Path("/shared").is_dir() else pathlib.Path("/root/hermes_shared")
 HOST_SH = "/root/hermes_shared"
@@ -15,11 +17,15 @@ def main():
     ap.add_argument("--task-file", required=True)
     ap.add_argument("--spec", default=str(SH / "spec" / "RUST_TS_STACK.md"))
     ap.add_argument("--out", default="gen_out.md")
+    ap.add_argument("--lang", default="", help="ภาษาเป้าหมาย (ถ้าไม่ระบุจะเดาจากงาน)")
     a = ap.parse_args()
 
     task = pathlib.Path(a.task_file).read_text(encoding="utf-8")
-    spec_p = pathlib.Path(a.spec)
-    spec = spec_p.read_text(encoding="utf-8") if spec_p.is_file() else ""
+    lang = a.lang or guess(task)
+    spec = load_manual(lang, extra_specs=(a.spec,) if a.spec else ())
+    if not spec:
+        spec_p = pathlib.Path(a.spec) if a.spec else pathlib.Path("")
+        spec = spec_p.read_text(encoding="utf-8") if spec_p.is_file() else ""
     if not task.startswith("CODE_TASK:"):
         task = "CODE_TASK:\n" + task
 

@@ -6,10 +6,14 @@ usage: python3 bin/code_bench.py [--tag flash] [--digest FILE]
 import argparse, json, pathlib, re, subprocess, sys, time
 
 SH = pathlib.Path("/shared")
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from manual import load_manual
 HOST_SH = "/root/hermes_shared"
 HOST = "root@172.17.0.1"
 
-BRIEF = """CODE_TASK:
+import os
+BRIEF = load_manual("") + """
+CODE_TASK:
 เขียนโค้ด Python 3 (ไลบรารีมาตรฐานเท่านั้น) ตอบเป็น code block เดียว:
 1) roman_to_int(s: str) -> int  — แปลงเลขโรมัน (I,V,X,L,C,D,M) เป็น int, ตัวพิมพ์เล็กก็ได้, ถ้าแปลงกลับไม่ตรงให้ raise ValueError
 2) merge_intervals(pairs: list[tuple[int,int]]) -> list[tuple[int,int]] — รวมช่วงที่ทับซ้อน, เรียงตามจุดเริ่ม

@@ -6,6 +6,7 @@ usage: python3 bin/multirole.py --q "คำถาม" [--roles PLANNER,CRITIC,WR
 """
 import argparse, json, pathlib, subprocess, sys, time, datetime
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from manual import load_manual
 from gate_text import degenerate
 
 HOST = "root@172.17.0.1"
@@ -56,7 +57,8 @@ def main():
 
     roles = [r.strip().upper() for r in a.roles.split(",") if r.strip()]
     t0 = time.time()
-    ext = ""
+    ext = load_manual("")   # กฎเหล็กทีม: ทุกบทอ่านก่อนทำงาน
+    
     if a.digest and pathlib.Path(a.digest).is_file():
         ext = pathlib.Path(a.digest).read_text(encoding="utf-8")
     prev_text = a.q

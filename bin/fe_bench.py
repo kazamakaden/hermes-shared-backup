@@ -8,10 +8,14 @@ usage: python3 bin/fe_bench.py [--rounds 2] [--tag fe1]
 import argparse, json, pathlib, re, subprocess, sys, time
 
 SH = pathlib.Path("/shared")
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from manual import load_manual
 HOST_SH = "/root/hermes_shared"
 HOST = "root@172.17.0.1"
 
-BRIEF = """CODE_TASK:
+import os
+BRIEF = load_manual("") + """
+CODE_TASK:
 เขียนไฟล์ HTML เดียว (ฝัง CSS/JS ในไฟล์เดียว ไม่ใช้ CDN) เป็นหน้า "จัดการงาน" ภาษาไทย ประกอบด้วย:
 1) ฟอร์มเพิ่มงาน: input ชื่องาน (required), select ความสำคัญ 3 ระดับ, ปุ่ม "เพิ่ม"
 2) ตารางรายการงานที่เพิ่มได้จริง (JS) มีปุ่ม "ลบ" ต่อแถว
