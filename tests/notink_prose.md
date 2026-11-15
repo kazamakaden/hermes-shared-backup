@@ -1,0 +1,23 @@
+# รายงานวิจัย: ทำไม Multi-Agent ไม่คุ้มในงานเขียน และควรใช้เมื่อไหร่
+
+## 1) บทสรุปผู้บริหาร
+
+งานเขียน (Writing) เป็นงานประเภท "write-heavy" ที่ทุก action มีการตัดสินใจแฝง (implicit decisions) ซึ่ง agent อื่นมองไม่เห็น ทำให้ multi-agent มักได้ผลแย่กว่า single-agent ในเชิงคุณภาพ ขณะที่ต้องใช้ token สูงกว่าหลายเท่าและ debug ยากกว่า หลักฐานเชิงประจักษ์ชี้ว่า single-agent ชนะในทุก task family ที่ทดสอบ รวมถึงงาน web research และ multi-file coding งาน multi-agent จะคุ้มเฉพาะเมื่อมี "isolation argument" ที่วัดได้ชัด เช่น งานอ่านแบบขนาน (parallel reads) ที่ subagent แต่ละตัวต้องการ context แยกกันจริง หรือต้องการ reviewer ที่ไม่เห็นอคติของผู้เขียน
+
+## 2) ข้อค้นพบสำคัญ
+
+- **Single-agent ชนะ multi-agent ในทุก task family ที่ทดสอบ** — งานทดลอง 48 runs ใน 6 task families พบว่า single-agent ได้ mean review score 8.91/10 (pass rate 100%, 24/24) ขณะที่ multi-agent ได้ 7.90/10 (pass rate 83.3%, 20/24) และ single-agent ยังถูกกว่าและเร็วกว่าด้วย [https://ecer.eraa.at/archive/ecer-2026/papers/When_Do_Multi-Agent_LLM_Systems_Outperform_Single-Agent_Approaches_An_Empirical_Comparison_Across_Different_Task_Types.pdf](https://ecer.eraa.at/archive/ecer-2026/papers/When_Do_Multi-Agent_LLM_Systems_Outperform_Single-Agent_Approaches_An_Empirical_Comparison_Across_Different_Task_Types.pdf)
+
+- **งาน sequential/เขียน ได้ผลแย่ลงอย่างมีนัยสำคัญ** — Google Research ทดสอบ 180 agent configurations พบว่า multi-agent variants ทำให้ performance ของงาน sequential อย่าง PlanCraft แย่ลง 39–70% ส่วนงาน parallelizable อย่าง financial reasoning ดีขึ้น 80.9% [https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work](https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work)
+
+- **Multi-agent ใช้ token มากกว่าหลายเท่า** — Anthropic ระบุว่า multi-agent implementations ใช้ token มากกว่า single-agent 3–10 เท่าสำหรับงานเทียบเท่ากัน และงานวิจัยของ Anthropic ใช้ราว 15 เท่าของ chat [https://website.claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them](https://website.claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them), [https://levystreet.com/engineering/multi-agent-systems-in-practice](https://levystreet.com/engineering/multi-agent-systems-in-practice)
+
+- **ข้อผิดพลาดทวีคูณ (error amplification) รุนแรงในระบบที่ไม่มี orchestrator** — ระบบ independent multi-agent (ขนานโดยไม่สื่อสารกัน) ขยาย error ถึง 17.2x ขณะที่ระบบ centralized (มี orchestrator) จำกัดไว้ที่ 4.4x [https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work](https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work)
+
+- **แม้แต่งาน research ที่ multi-agent ได้เปรียบที่สุด ก็ยังมีเงื่อนไข** — Anthropic รายงานว่า multi-agent research system (Claude Opus 4 orchestrator + Claude Sonnet 4 workers) ได้คะแนนสูงกว่า single Claude Opus 4 agent 90.2% บน internal research evaluation แต่ผลนี้มาจากคำถามแบบ breadth-first ที่การค้นหาแบบขนานคือหัวใจของงาน [https://www.designgurus.io/blog/single-agent-vs-multi-agent-systems](https://www.designgurus.io/blog/single-agent-vs-multi-agent-systems)
+
+- **หลักการ "อ่านขนานได้ เขียนต้อง thread เดียว"** — Cognition (มิถุนายน 2025, "Don't Build Multi-Agents") วางหลักสองข้อ: share context และ "actions carry implicit decisions" งานอ่าน/ค้นหา/วิเคราะห์ขนานได้เพราะตัดสินผลแต่ละชิ้นแยกกันได้ แต่งานเขียนโค้ด แก้ shared state และตัดสินใจ design ทำขนานไม่ได้ [https://balazscsorba.com/blog/multi-agent-systems-when-worth-it](https://balazscsorba.com/blog/multi-agent-systems-when-worth-it), [https://fdetimes.net/en/analysis/multi-agent-parallel-reads-single-writer](https://fdetimes.net/en/analysis/multi-agent-parallel-reads-single-writer)
+
+- **ระบบ multi-agent ที่แย่กว่ายัง "ไม่เสถียร" กว่าด้วย** — multi-agent pipeline ไม่ได้แย่กว่าแค่ค่าเฉลี่ย แต่ยังมีความแปรปรวนสูงกว่าในหลายรอบการรัน ซึ่งสำคัญต่อ deployment เพราะ mean quality ใกล้กันแต่ variance สูงก็ยังไม่พึงปรารถนา [https://ecer.eraa.at/archive/ecer-2026/papers/When_Do_Multi-Agent_LLM_Systems_Outperform_Single-Agent_Approaches_An_Empirical_Comparison_Across_Different_Task_Types.pdf](https://ecer.eraa.at/archive/ecer-2026/papers/When_Do_Multi-Agent_LLM_Systems_Outperform_Single-Agent_Approaches_An_Empirical_Comparison_Across_Different_Task_Types.pdf)
+
+- **Router ไม่ช่วยถ้าทางเลือกไม่ได้ competitive จริง** — งานทดลองพบว่า router-guided แย่กว่า always-single-agent เพราะ router เลือก multi-agent บ่อยในงานที่ multi-agent ไม่ได้ดีกว่าจริง [https://ecer.eraa.at/archive/ecer-2026/papers/When_Do_Multi-Agent_LLM_Systems_Outperform_Single

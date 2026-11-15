@@ -9,10 +9,11 @@ SH = pathlib.Path("/shared")
 HOST_SH = "/root/hermes_shared"
 HOST = "root@172.17.0.1"
 
-BRIEF = """เขียนโค้ด Python 3 (ไลบรารีมาตรฐานเท่านั้น) ตอบเป็น code block เดียว:
+BRIEF = """CODE_TASK:
+เขียนโค้ด Python 3 (ไลบรารีมาตรฐานเท่านั้น) ตอบเป็น code block เดียว:
 1) roman_to_int(s: str) -> int  — แปลงเลขโรมัน (I,V,X,L,C,D,M) เป็น int, ตัวพิมพ์เล็กก็ได้, ถ้าแปลงกลับไม่ตรงให้ raise ValueError
 2) merge_intervals(pairs: list[tuple[int,int]]) -> list[tuple[int,int]] — รวมช่วงที่ทับซ้อน, เรียงตามจุดเริ่ม
-3) lru_sim(capacity: int, ops: list[tuple]) -> list — จำลอง LRU: ('get',k) คืนค่าหรือ -1, ('put',k,v) ใส่ค่า
+3) lru_sim(capacity: int, ops: list[tuple]) -> list — จำลอง LRU: คืน list ยาวเท่า ops โดย put คืน None, get คืนค่าที่เจอหรือ -1
 ห้ามอธิบาย ห้ามใช้ typing ที่ไม่จำเป็น
 """
 

@@ -6,7 +6,7 @@ Engines in order: gemini (CODER/RESEARCHER, 20 req/day free) -> groq (free, fast
 -> openrouter (free router). A 429 on Gemini must NOT kill a research run.
 Writes the report with whichever engine answered and prints which one it was.
 """
-import json, os, subprocess, sys, pathlib
+import json, os, subprocess, sys, pathlib, time
 
 ENV = "/root/.hermes/.env"
 
@@ -111,10 +111,23 @@ def deepseek(prompt):
     if ef.is_file():
         raw = ef.read_text(encoding="utf-8").strip().lower()
         if raw.isdigit():
-            eff = int(raw)
+            n = int(raw)
+            eff = "low" if n < 50 else ("max" if n >= 100 else "high")
+        elif raw in ("low", "high", "max"):
+            eff = raw
     body = {"model": model, "messages": [{"role": "user", "content": prompt}]}
     if eff is not None:
         body["reasoning_effort"] = eff
+    # max_tokens: คุมความยาวคำตอบ (ลด token ขาออก)
+    mtf = pathlib.Path("/root/hermes_shared/growth/quota/maxtok.txt")
+    if mtf.is_file():
+        rawn = mtf.read_text(encoding="utf-8").strip()
+        if rawn.isdigit() and int(rawn) > 0:
+            body["max_tokens"] = int(rawn)
+    # thinking off: ประหยัดสุด (คุณภาพงานคิดยากจะตก)
+    tf = pathlib.Path("/root/hermes_shared/growth/quota/thinking.txt")
+    if tf.is_file() and tf.read_text(encoding="utf-8").strip().lower() in ("off", "disabled", "0"):
+        body["thinking"] = {"type": "disabled"}
     out, _dt = curl_json("https://api.deepseek.com/chat/completions", key, body, 600)
     if "choices" not in out:
         raise RuntimeError(str(out.get("error", out))[:300])
