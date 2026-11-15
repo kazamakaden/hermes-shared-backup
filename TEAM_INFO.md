@@ -20,7 +20,7 @@
 | 09 | BRAVE | ค้นเว็บให้ทีมวิจัย | Brave Search API | เครื่องมือ | active |
 | 10 | SANDBOX | รัน/ทดสอบใน container | Docker | เครื่องมือ | active |
 | 11 | RESEARCHER | เขียนรายงานไทย + อ้างอิง | gemini → groq → deepseek | งานวิจัย | active |
-| 12 | DEEP-RESEARCH | วิจัยเชิงลึกหลายแหล่งอัตโนมัติ | exa MCP 0.4s → parallel MCP 0.9s | งานวิจัย | active |
+| 12 | DEEP-RESEARCH | ทีม 3 บท: ค้น(MCP) → เขียน → ตรวจ | exa MCP 0.5s / parallel 1.3s → deepseek | งานวิจัย | active |
 | 14 | WRITER | พาดหัว · ข้อเสนอ · ข้อความขาย | groq → gemini | งานเบา | active |
 
 ## การแบ่งชั้นงาน 60/40 (Kamin 15 พ.ย.)
@@ -35,4 +35,4 @@
 
 `pick_mode` → `preflight` → `tier_route` → `critic_run` → `gate_text` → `sanitize` → `deliver.sh`
 
-_สร้างอัตโนมัติโดย `bin/team_chart.py` · 2026-11-15 12:58_
+_สร้างอัตโนมัติโดย `bin/team_chart.py` · 2026-11-15 13:06_
