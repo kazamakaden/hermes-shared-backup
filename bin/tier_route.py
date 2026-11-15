@@ -57,16 +57,22 @@ def decide(text, st):
     h, l = score(text)
     heavy = h > l
     # กันงานฟรีเกินโควตาสัดส่วน: ถ้าฟรีวิ่งนำเกินเป้า ให้ดันงานเบาไปจ่ายเงินแทน
+    # (บังคับเมื่อมีตัวอย่างพอ — ไม่บังคับตอนเริ่มวันเพราะตัวอย่างน้อยทำให้ตัดสินผิด)
     total = st["free"] + st["paid"]
     free_ratio = (st["free"] / total) if total else 0
-    if not heavy and free_ratio > FREE_SHARE + 0.05:
+    if not heavy and total >= 4 and free_ratio > FREE_SHARE + 0.05:
         return "paid", f"งานเบา แต่สัดส่วนฟรี {free_ratio*100:.0f}% เกินเป้า {FREE_SHARE*100:.0f}%", h, l
     return ("paid" if heavy else "free"), ("งานหนัก → deepseek" if heavy else "งานเบา → ฟรี (gemini/groq)"), h, l
 
 
 def write_skip(tier):
     f = QUOTA / "skip.txt"
-    skip = ["gemini", "groq"] if tier == "paid" else ["deepseek"]
+    base = ["gemini", "groq"] if tier == "paid" else ["deepseek"]
+    dead = set()
+    dead_f = QUOTA / "dead.txt"
+    if dead_f.is_file():
+        dead = {ln.split("|")[0].strip() for ln in dead_f.read_text(encoding="utf-8").splitlines() if "|" in ln}
+    skip = sorted(set(base) | dead)
     f.write_text("\n".join(skip) + "\n", encoding="utf-8")
     return skip
 
