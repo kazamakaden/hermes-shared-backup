@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""deep_team.py — ทีม DEEP-RESEARCH แบบครบวง (3 บท ทำงานต่อกัน)
+  1) SEARCHER: exa MCP + parallel MCP ดึงแหล่งจริง (ไม่ต้องมีคีย์)
+  2) WRITER  : RESEARCHER เขียนรายงานไทยจาก digest ที่ได้ (engine ตาม tier)
+  3) CRITIC  : gate_text + sanitize + critic_run (ตัวเลขต้องมีใน digest)
+usage:
+  python3 bin/deep_team.py --q "คำถาม" [--provider parallel_mcp|exa_mcp] [--slug deep1]
+"""
+import argparse, datetime, json, pathlib, re, subprocess, sys, time
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import deep_research as dr  # ใช้ mcp_call ตัวเดิม (ทดสอบแล้วว่าใช้ได้)
+
+SH = pathlib.Path("/shared") if pathlib.Path("/shared").is_dir() else pathlib.Path("/root/hermes_shared")
+HOST_SH = "/root/hermes_shared"
+HOST = "root@172.17.0.1"
+
+
+def search(provider, q):
+    if provider == "exa_mcp":
+        txt, sec = dr.mcp_call("https://mcp.exa.ai/mcp", "web_search_exa", {"query": q, "numResults": 8})
+    else:
+        txt, sec = dr.mcp_call("https://mcp.parallel.ai/mcp", "web_search",
+                               {"objective": q, "search_queries": [q]})
+    urls = sorted(set(re.findall(r"https?://[^\s\"'\\)]+", txt)))
+    return txt, sec, urls
+
+
+def host_run(brief, digest, out, timeout=600):
+    payload = json.dumps({"op": "run", "args": {"script": "research.py",
+                                                "argv": [f"{HOST_SH}/tmp/{brief}", f"{HOST_SH}/tmp/{digest}", f"{HOST_SH}/research/{out}"]}})
+    t0 = time.time()
+    p = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=no", HOST, payload],
+                       capture_output=True, text=True, timeout=timeout)
+    dur = round(time.time() - t0, 1)
+    try:
+        d = json.loads(p.stdout.strip())
+    except Exception:
+        return dur, "PARSE-ERR", "", (p.stdout or p.stderr)[:160]
+    if d.get("ok") is False:
+        return dur, "BRIDGE-ERR", "", str(d.get("error"))[:160]
+    o = d.get("out", "")
+    eng = o.split("engine=")[1].split(",")[0] if "engine=" in o else "?"
+    f = SH / "research" / out
+    return dur, eng, (f.read_text(encoding="utf-8") if f.is_file() else ""), d.get("err", "")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--q", required=True)
+    ap.add_argument("--provider", default="parallel_mcp")
+    ap.add_argument("--slug", default="")
+    a = ap.parse_args()
+    slug = a.slug or f"deep_{datetime.datetime.now().strftime('%H%M%S')}"
+    (SH / "tmp").mkdir(exist_ok=True)
+    (SH / "research").mkdir(exist_ok=True)
+
+    # --- 1) SEARCHER ---
+    txt, sec, urls = search(a.provider, a.q)
+    print(f"[1/3 SEARCHER] {a.provider}: {sec}s · {len(urls)} URLs · {len(txt)} chars")
+    if not txt:
+        print("FAIL: searcher ไม่ได้ข้อมูล")
+        return 1
+    digest = SH / "tmp" / f"{slug}.digest.md"
+    digest.write_text(f"=== คำถาม ===\n{a.q}\n\n=== แหล่งข้อมูล ({a.provider}) ===\n{txt}\n", encoding="utf-8")
+
+    # --- 2) WRITER ---
+    brief = SH / "tmp" / f"{slug}.brief.md"
+    brief.write_text(
+        "เขียนรายงานวิจัยภาษาไทย 5 ส่วน: (1) สรุป 3 บรรทัด (2) ข้อค้นพบ 4 ข้อพร้อมตัวเลข "
+        "(3) ตัวเลข/ราคา (4) ข้อจำกัด/ข้อขัดแย้ง (5) แหล่งอ้างอิง URL อย่างน้อย 3 แหล่ง "
+        "ใช้เฉพาะข้อมูลใน digest ห้ามแต่งตัวเลข\n", encoding="utf-8")
+    dur, eng, body, err = host_run(brief.name, digest.name, f"{slug}.report.md")
+    print(f"[2/3 WRITER] engine={eng} · {dur}s · {len(body)} chars")
+    if not body:
+        print("FAIL: writer ไม่ได้ผล:", err[:160])
+        return 1
+
+    # --- 3) CRITIC ---
+    nums = {t.replace(",", "") for t in re.findall(r"\d+(?:[.,]\d+)*", digest.read_text(encoding="utf-8"))} | {"0", "1", "2", "3", "4", "5"}
+    nf = SH / "research" / f"{slug}.nums.txt"
+    nf.write_text(" ".join(sorted(nums)), encoding="utf-8")
+    subprocess.run([sys.executable, str(SH / "bin" / "sanitize.py"), str(SH / "research" / f"{slug}.report.md"), "--write"],
+                   capture_output=True, text=True)
+    gt = subprocess.run([sys.executable, str(SH / "bin" / "gate_text.py"), str(SH / "research" / f"{slug}.report.md")],
+                        capture_output=True, text=True)
+    cr = subprocess.run([sys.executable, str(SH / "bin" / "critic_run.py"), str(SH / "research" / f"{slug}.report.md"),
+                         "--nums-file", str(nf)], capture_output=True, text=True)
+    if '"verdict": "PASS"' not in cr.stdout and "number not allowed" in cr.stdout:
+        fx = subprocess.run([sys.executable, str(SH / "bin" / "fix_numbers.py"), str(SH / "research" / f"{slug}.report.md"),
+                             "--nums-file", str(nf), "--write"], capture_output=True, text=True)
+        print(f"[3/3 CRITIC] พบตัวเลขเฟื่อน → แก้อัตโนมัติ: {fx.stdout.strip().splitlines()[0][:80]}")
+        cr = subprocess.run([sys.executable, str(SH / "bin" / "critic_run.py"), str(SH / "research" / f"{slug}.report.md"),
+                             "--nums-file", str(nf)], capture_output=True, text=True)
+    verdict = "PASS" if '"verdict": "PASS"' in cr.stdout else "FAIL"
+    print(f"[3/3 CRITIC] gate_text={gt.stdout.strip().split(':')[0]} · critic={verdict} · cites={len(urls)}")
+
+    log = f"deep_team:{slug} search={a.provider} search_sec={sec} urls={len(urls)} engine={eng} writer_sec={dur} critic={verdict}"
+    subprocess.run([sys.executable, str(SH / "bin" / "order_log.py"), "add", "--slug", slug, "--seat", "DEEP-RESEARCH",
+                    "--engine", eng, "--attempts", "0", "--tests", f"urls={len(urls)} critic={verdict}",
+                    "--note", log], capture_output=True, text=True)
+    print(f"[files] research/{slug}.report.md · digest research/{slug}.nums.txt")
+    return 0 if verdict == "PASS" else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
