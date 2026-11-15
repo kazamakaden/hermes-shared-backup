@@ -49,15 +49,19 @@ def main():
     ap.add_argument("--q", required=True)
     ap.add_argument("--roles", default="PLANNER,CRITIC,WRITER")
     ap.add_argument("--cap", type=int, default=900)
+    ap.add_argument("--digest", default="", help="ไฟล์ digest ภายนอก ใส่ให้ทุกบท")
     a = ap.parse_args()
 
     roles = [r.strip().upper() for r in a.roles.split(",") if r.strip()]
     t0 = time.time()
+    ext = ""
+    if a.digest and pathlib.Path(a.digest).is_file():
+        ext = pathlib.Path(a.digest).read_text(encoding="utf-8")
     prev_text = a.q
     msgs, tin, tout = [], 0, 0
     for role in roles:
         digest = SHARED / "tmp" / f"mr_{role}.digest.md"
-        digest.write_text(f"=== งาน ===\n{a.q}\n\n=== บทก่อนหน้า ===\n{prev_text[: a.cap]}\n", encoding="utf-8")
+        digest.write_text(f"=== งาน ===\n{a.q}\n\n=== แหล่งข้อมูล ===\n{ext[:20000]}\n\n=== บทก่อนหน้า ===\n{prev_text[: a.cap]}\n", encoding="utf-8")
         tin += int(len(digest.read_text(encoding='utf-8')) / 3.5)
         body, meta = gen(ROLES.get(role, ROLES["WRITER"]), digest, None, role)
         if not body:

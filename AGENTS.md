@@ -34,3 +34,8 @@
 - FIRE LIST (15 พ.ย. 2026, วัดจาก ledger 20 งาน): ปลด openrouter (rework 100%), zai 4.7 (0/14), gem (429), dsh เป็น worker หลัก (ช้ากว่า groq ~12 เท่า) · cf/cer = เงื่อนไขแคบเท่านั้น · default = groq, รายงานวิจัย = gemini | canon ENGINES_FIRE_20261115.md
 - DEBATE-FIRED (15 พ.ย. 2026): ห้ามใช้ 3-seat/PLANNER→CRITIC→WRITER หรือ bot-to-bot debate เป็นค่าเริ่มต้น — วัดแล้วช้า 1.79 เท่า + ใส่ตัวเลขที่ไม่มีในแหล่ง ($155) | canon SINGLE_FLOW.md + growth/team_vs_single.json
 - SEAT GATE (15 พ.ย.): ทุก ORDER ที่ใช้ >1 ที่นั่ง ต้องมี WHY ≥20 ตัวอักษร — `python3 bin/seat_gate.py orders/<name>.md` (ค่าเริ่มต้น 1 ที่นั่ง) | canon SINGLE_FLOW.md
+
+## MODE RULE (Kamin 15 พ.ย. 2026)
+- คุยปกติ (ไม่มีคำว่า call team) = Agent Ka ตอบคนเดียว ห้ามเปิด squad ห้ามรัน ORDER
+- "call team" / "team research" / "team coding" = ต้องลงมือทำงานจริง: เขียน ORDER -> preflight PASS -> รัน engine -> gate -> ส่งผลลัพธ์พร้อมหลักฐาน (ไม่ใช่ตอบเป็นข้อความเฉย ๆ)
+- ถ้าคำสั่งกว้าง ให้ Agent Ka เลือกงานที่วัดผลได้ 1 อย่างแล้วทำทันที ไม่ถามกลับ
