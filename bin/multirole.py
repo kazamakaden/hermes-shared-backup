@@ -5,6 +5,8 @@ engine: research.py บน host (gemini -> groq) ผ่าน ssh bridge
 usage: python3 bin/multirole.py --q "คำถาม" [--roles PLANNER,CRITIC,WRITER] [--cap 900]
 """
 import argparse, json, pathlib, subprocess, sys, time, datetime
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from gate_text import degenerate
 
 HOST = "root@172.17.0.1"
 SHARED = pathlib.Path("/shared")          # เห็นจากในคอนเทนเนอร์
@@ -64,8 +66,20 @@ def main():
         digest.write_text(f"=== งาน ===\n{a.q}\n\n=== แหล่งข้อมูล ===\n{ext[:20000]}\n\n=== บทก่อนหน้า ===\n{prev_text[: a.cap]}\n", encoding="utf-8")
         tin += int(len(digest.read_text(encoding='utf-8')) / 3.5)
         body, meta = gen(ROLES.get(role, ROLES["WRITER"]), digest, None, role)
-        if not body:
-            body = f"(บท {role} ไม่ตอบ: {meta[:160]})"
+        # กันของเพี้ยน: ถ้า engine ตกลงไปตัวอื่นแล้วปล่อย junk อย่าส่งต่อ
+        problems = degenerate(body) if body else [f"ไม่ตอบ ({meta[:120]})"]
+        if problems:
+            digest.write_text(f"=== งาน ===\n{a.q}\n\n=== แหล่งข้อมูล (ตัดสั้น) ===\n{ext[:6000]}\n\n=== บทก่อนหน้า ===\n{prev_text[: a.cap]}\n", encoding="utf-8")
+            body2, meta2 = gen(ROLES.get(role, ROLES["WRITER"]), digest, None, role + "_r2")
+            if body2 and not degenerate(body2):
+                body, meta = body2, meta2
+                problems = []
+        if problems:
+            body = f"(บท {role} ล้มเหลว: {' · '.join(problems)})"
+            eng = "n/a"
+        else:
+            eng = (meta.split("engine=")[1].split(")")[0].split(",")[0] if "engine=" in meta else "?")
+        meta = f"{meta} [engine={eng}]"
         tout += int(len(body) / 3.5)
         msgs.append((role, body, meta))
         prev_text = body
