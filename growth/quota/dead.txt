@@ -1,1 +1,2 @@
 gemini|2026-11-15 429 daily quota (RESOURCE_EXHAUSTED)
+deepseek|2026-11-15 Kamin สั่งปิดวันนี้ (ประหยัด token)
