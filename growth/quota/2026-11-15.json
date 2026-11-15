@@ -1,10 +1,12 @@
 {
- "groq": 10,
+ "groq": 11,
  "gem": 2,
  "cer": 5,
  "cf": 5,
  "gemini": 2,
  "zai": 4,
  "dsh": 31,
- "dsh-pro": 31
+ "dsh-pro": 31,
+ "deepseek": 1,
+ "deepseek_usd": 0.003
 }

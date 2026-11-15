@@ -107,8 +107,18 @@ def main():
               + digest_p.read_text(encoding="utf-8")
               + "\n\n" + INSTR)
 
+    # เคารพไฟล์ตัดโควตา: engine ที่ถึงเพดานแล้วให้ข้าม (ไม่ยิง API)
+    skip = set()
+    skip_f = pathlib.Path("/root/hermes_shared/growth/quota/skip.txt")
+    if skip_f.is_file():
+        skip = {ln.strip() for ln in skip_f.read_text(encoding="utf-8").splitlines() if ln.strip()}
+
     errors = []
     for name, fn in ENGINES:
+        if name in skip:
+            print(f"{name} skipped (โควตาตัด)", file=sys.stderr)
+            errors.append(f"{name}: skipped (quota)")
+            continue
         try:
             text = fn(prompt)
         except Exception as exc:                      # noqa: BLE001 - fail over, never abort
