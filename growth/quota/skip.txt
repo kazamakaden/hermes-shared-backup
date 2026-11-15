@@ -1,2 +1,2 @@
+deepseek
 gemini
-groq
