@@ -21,3 +21,7 @@ google_token.json
 google_client_secret.json
 *.pem
 *.key
+
+# junk
+.probe_*
+*.log
