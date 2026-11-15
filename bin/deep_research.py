@@ -164,7 +164,7 @@ def call(provider, q, key):
         return r
     if provider == "exa":
         out, dt = post("https://api.exa.ai/search", key,
-                       {"query": q, "type": "deep", "contents": {"text": True}}, 120)
+                       {"query": q, "type": "deep-lite", "contents": {"text": True}}, 120)  # deep-lite: 2.1s/10 แหล่ง (ทดสอบ 15 พ.ย.)
         d = parse(out)
         res = d.get("results") or []
         words = sum(len(re.findall(r"\w+", (x.get("text") or "")[:4000])) for x in res[:3])

@@ -1,0 +1,132 @@
+{
+ "rows": [
+  {
+   "provider": "parallel_mcp",
+   "q": "multi-agent vs single agent at equal inf",
+   "sec": 0.79,
+   "urls": 10,
+   "domains": 7,
+   "kw_hit": 6,
+   "live": 5,
+   "live_n": 5,
+   "ok": true
+  },
+  {
+   "provider": "parallel_mcp",
+   "q": "memory poisoning in AI agents 2026",
+   "sec": 1.24,
+   "urls": 10,
+   "domains": 6,
+   "kw_hit": 3,
+   "live": 5,
+   "live_n": 5,
+   "ok": true
+  },
+  {
+   "provider": "parallel_mcp",
+   "q": "cheapest deep research API with free tie",
+   "sec": 0.77,
+   "urls": 10,
+   "domains": 7,
+   "kw_hit": 9,
+   "live": 5,
+   "live_n": 5,
+   "ok": true
+  },
+  {
+   "provider": "parallel_mcp",
+   "q": "context engineering for agents traces ev",
+   "sec": 0.67,
+   "urls": 10,
+   "domains": 7,
+   "kw_hit": 10,
+   "live": 5,
+   "live_n": 5,
+   "ok": true
+  },
+  {
+   "provider": "parallel_mcp",
+   "q": "LLM routing cost reduction cascade 2026",
+   "sec": 0.82,
+   "urls": 10,
+   "domains": 7,
+   "kw_hit": 4,
+   "live": 5,
+   "live_n": 5,
+   "ok": true
+  },
+  {
+   "provider": "exa_mcp",
+   "q": "multi-agent vs single agent at equal inf",
+   "sec": 0.4,
+   "urls": 6,
+   "domains": 4,
+   "kw_hit": 2,
+   "live": 5,
+   "live_n": 5,
+   "ok": true
+  },
+  {
+   "provider": "exa_mcp",
+   "q": "memory poisoning in AI agents 2026",
+   "sec": 0.36,
+   "urls": 6,
+   "domains": 3,
+   "kw_hit": 1,
+   "live": 5,
+   "live_n": 5,
+   "ok": true
+  },
+  {
+   "provider": "exa_mcp",
+   "q": "cheapest deep research API with free tie",
+   "sec": 0.32,
+   "urls": 7,
+   "domains": 6,
+   "kw_hit": 3,
+   "live": 4,
+   "live_n": 5,
+   "ok": true
+  },
+  {
+   "provider": "exa_mcp",
+   "q": "context engineering for agents traces ev",
+   "sec": 0.39,
+   "urls": 7,
+   "domains": 3,
+   "kw_hit": 1,
+   "live": 5,
+   "live_n": 5,
+   "ok": true
+  },
+  {
+   "provider": "exa_mcp",
+   "q": "LLM routing cost reduction cascade 2026",
+   "sec": 0.37,
+   "urls": 6,
+   "domains": 2,
+   "kw_hit": 0,
+   "live": 5,
+   "live_n": 5,
+   "ok": true
+  }
+ ],
+ "summary": {
+  "parallel_mcp": {
+   "urls": 10,
+   "domains": 6.8,
+   "kw%": 64.0,
+   "live%": 100.0,
+   "sec": 0.86,
+   "score": 76.4
+  },
+  "exa_mcp": {
+   "urls": 6.4,
+   "domains": 3.6,
+   "kw%": 21.4,
+   "live%": 96.0,
+   "sec": 0.37,
+   "score": 57.7
+  }
+ }
+}
