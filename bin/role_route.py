@@ -14,7 +14,7 @@ Q = SH / "growth/quota"
 
 # engine chain ที่ research.py รู้จัก: gemini, groq, deepseek
 PREF = {
-    "writer":   {"skip": ["groq"], "model": "deepseek-v4-pro", "why": "เขียน: gemini ก่อน → v4-pro → flash (ตัด groq ออก)"},
+    "writer":   {"skip": [], "model": "deepseek-flash", "why": "เขียน: gemini → groq → deepseek (gemini ตายเมื่อไหร่ groq รับงานทันที)"},
     "coder":    {"skip": ["gemini"], "model": "deepseek-flash", "why": "โค้ด: groq ก่อน → flash (Gemini กฎซ้อนพลาดบ่อย)"},
     "research": {"skip": [], "model": "deepseek-flash", "why": "วิจัย: gemini → flash → groq"},
     "reason":   {"skip": ["groq"], "model": "deepseek-flash", "why": "งานคิด: deepseek 70% / ฟรี 30%"},
@@ -25,6 +25,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--role", required=True, choices=sorted(PREF))
     ap.add_argument("--explain", action="store_true")
+    ap.add_argument("--digest", default="", help="ไฟล์ digest ที่จะส่ง — ใช้คำนวณโควตา TPM ของ groq")
     a = ap.parse_args()
     cfg = PREF[a.role]
     Q.mkdir(parents=True, exist_ok=True)
@@ -32,7 +33,15 @@ def main():
     f = Q / "dead.txt"
     if f.is_file():
         dead = {ln.split("|")[0].strip() for ln in f.read_text(encoding="utf-8").splitlines() if "|" in ln}
-    skip = sorted(set(cfg["skip"]) | dead)
+    skip = set(cfg["skip"]) | dead
+    # groq org TPM = 8,000 tokens (วัดจริง 15 พ.ย.): prompt ใหญ่กว่านี้จะโดน 413 → ข้ามอัตโนมัติ
+    if a.digest and pathlib.Path(a.digest).is_file():
+        chars = len(pathlib.Path(a.digest).read_text(encoding="utf-8", errors="replace"))
+        tok = int(chars / 3.5)
+        if tok > 7000:
+            skip.add("groq")
+            print(f"(prompt ≈{tok} tokens > 7,000 → ข้าม groq อัตโนมัติ)", file=sys.stderr)
+    skip = sorted(skip)
     (Q / "skip.txt").write_text("\n".join(skip) + "\n", encoding="utf-8")
     (Q / "model.txt").write_text(cfg["model"], encoding="utf-8")
     if a.explain:
