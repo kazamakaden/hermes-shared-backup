@@ -1,3 +1,13 @@
+ORDER:  growth-review
+TYPE:   research
+TO:     RESEARCHER
+JOB:    หา 3 ทางโตด้วยของฟรี
+DONE:   3 ข้อ มีปัญหา+action+วิธีวัด
+FORMAT: 3 บรรทัด ขึ้นต้น 1) 2) 3)
+REPORT: ทำ/ได้/ติด/ต่อ 4 บรรทัด
+CAP:    ใช้เฉพาะ FACTS
+
+## DONE (ละเอียด — ย้ายจาก header)
 ORDER
 TYPE: research
 TO: RESEARCHER

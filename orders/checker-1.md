@@ -1,3 +1,13 @@
+ORDER:  checker-1
+TYPE:   code
+TO:     CODER
+JOB:    เขียน check_output.py ตรวจข้อความก่อนส่ง
+DONE:   ไฟล์รันได้ + จับ 4 ชนิด + PASS/FAIL
+FORMAT: โค้ดเดียว ≤80 บรรทัด
+REPORT: ทำ/ได้/ติด/ต่อ 4 บรรทัด
+CAP:    1 รอบ
+
+## DONE (ละเอียด — ย้ายจาก header)
 ORDER:      checker-1
 TYPE:       code
 TO:         WORKER

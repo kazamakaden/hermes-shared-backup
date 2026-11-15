@@ -1,3 +1,13 @@
+ORDER:  demo-header
+TYPE:   code
+TO:     CODER
+JOB:    หาบั๊กใน stats.py
+DONE:   ชี้บรรทัดพัง + patch ≤5 บรรทัด
+FORMAT: 3 หัวข้อ ≤25 บรรทัด
+REPORT: ทำ/ได้/ติด/ต่อ 4 บรรทัด
+CAP:    1 รอบ
+
+## DONE (ละเอียด — ย้ายจาก header)
 ORDER:      demo-header
 TYPE:       code
 TO:         CODER
