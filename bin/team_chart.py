@@ -128,6 +128,11 @@ def write_html(path):
   .tname {{ font-weight:800; font-size:16px; margin-bottom:4px; }}
   .twork {{ font-size:12.5px; color:#cbd5e1; }}
   .teng {{ font-size:11.5px; color:#94a3b8; font-family:ui-monospace,monospace; margin-top:6px; }}
+  .subs {{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:20px; }}
+  .sub {{ background:#0f1a2e; border:1px solid #22314d; border-radius:12px; padding:10px 12px; }}
+  .sub b {{ font-size:13.5px; color:#e2e8f0; }}
+  .sub span {{ display:block; font-size:11.5px; color:#94a3b8; margin-top:3px; }}
+  .sub .m {{ font-family:ui-monospace,monospace; color:#7dd3fc; }}
   .gates {{ margin-top:20px; color:#94a3b8; font-size:13px; }}
   .gates code {{ background:#111c33; border:1px solid #1e293b; border-radius:6px; padding:2px 7px; color:#7dd3fc; }}
 </style></head><body>
@@ -143,6 +148,13 @@ def write_html(path):
   <div class="grid">{''.join(cards)}</div>
   <h2>การแบ่งชั้นงาน (60% จ่าย / 40% ฟรี)</h2>
   <div class="tiers">{tier_cards}</div>
+  <h2 style="margin-top:20px">ทีมย่อยของ DEEP-RESEARCH (4 บท ทำงานต่อกัน)</h2>
+  <div class="subs">
+    <div class="sub"><b>SEARCHER · exa MCP</b><span class="m">web_search_exa</span><span>0.43–0.76s · 8 แหล่ง · ฟรี</span></div>
+    <div class="sub"><b>SEARCHER · parallel MCP</b><span class="m">web_search</span><span>0.77–0.89s · 10 แหล่ง · ฟรี</span></div>
+    <div class="sub"><b>WRITER · deepseek</b><span class="m">flash / v4-pro</span><span>28–51s · ~$0.001–0.003/งาน</span></div>
+    <div class="sub"><b>CRITIC · โค้ด</b><span class="m">gate_text→fix_numbers→critic</span><span>0 token · จับเลขเฟื่อน/อักขระเพี้ยน</span></div>
+  </div>
   <div class="gates">ประตูก่อนส่งงาน 7 ชั้น: {' '.join(f'<code>{g}</code>' for g in GATES)}</div>
 </body></html>"""
     path.write_text(doc, encoding="utf-8")
