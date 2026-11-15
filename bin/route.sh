@@ -47,8 +47,6 @@ if [ "$KIND" = "deepresearch" ] || [ "$KIND" = "deep-research" ]; then
   echo "[route] $P1 failed -> exa_mcp" >&2
   python3 "$DR" --provider exa_mcp --query "$Q" && { echo "[route] success=exa_mcp"; exit 0; }
   python3 "$DR" --provider exa --query "$Q" && { echo "[route] success=exa"; exit 0; }
-  python3 "$DR" --provider youcom --query "$Q" && { echo "[route] success=youcom"; exit 0; }
-  python3 "$DR" --provider linkup --query "$Q" && { echo "[route] success=linkup"; exit 0; }
   echo "[route] deepresearch failed" >&2; exit 1
 fi
 HANDOFF="$(dirname "$0")/handoff.sh"

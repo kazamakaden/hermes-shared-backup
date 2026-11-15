@@ -34,6 +34,7 @@
 - canon: `HR/DEEP_RESEARCH_CANDIDATES.md`
 - ชั้นค้นเว็บที่ใช้ได้: Serper (0.8s) · Firecrawl (1.8s) · Tavily (0.3s) — **Bright Data ปลด** (ไม่มี zone)
 - **จ้างใหม่ 15 พ.ย. (ฟรี ไม่ต้องมีคีย์): Parallel MCP** 0.8-0.9s · 10 แหล่ง · **Exa MCP** 0.4s · 6 แหล่ง
-- **จ้างใหม่ 15 พ.ย.: You.com Research** — 10.3-16.3s · 6-10 แหล่ง · 100 search/วัน + credit $100
+- **ปลด 15 พ.ย. (ตัดความเสี่ยงเงิน): Linkup + You.com** → เหลือ Parallel MCP → Exa MCP → Exa deep-lite
+- **You.com Research (ปลดแล้ว)** — 10.3-16.3s · 6-10 แหล่ง · 100 search/วัน + credit $100
 - **ปลดรอบ 3**: Parallel (101s/3 แหล่ง) · Valyu (156.8s) · Zhipu (คีย์ 401) · Mistral (จ่ายเงิน)
 - **GPT Researcher ปลด 15 พ.ย.** — self-host รันไม่จบ (langchain-google-genai คืน list → TypeError ที่ choose_agent), ดูแลเองเกินคุ้ม

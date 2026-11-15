@@ -20,7 +20,11 @@ KEYNAME = {"linkup": "LINKUP_API_KEY", "tavily": "TAVILY_API_KEY", "exa": "EXA_A
            "exa_mcp": "", "parallel_mcp": ""}
 # FIRE LIST 15 พ.ย. 2026 — Jina DeepSearch ปลด: 115.5s/query (เกินเกณฑ์ 92.5%) · 171,502 tokens/query
 # (~58 ครั้งจาก 10M ฟรี) · license CC-BY-NC = ห้ามใช้เชิงพาณิชย์ | canon HR/DEEP_RESEARCH_RESULT.md
-FIRED = {"jina": "ปลด 15 พ.ย.: ช้า 115.5s + 171,502 tokens/query + license CC-BY-NC (ห้ามใช้เชิงพาณิชย์)"}
+FIRED = {
+    "jina": "ปลด 15 พ.ย.: ช้า 115.5s + 171,502 tokens/query + license CC-BY-NC (ห้ามใช้เชิงพาณิชย์)",
+    "linkup": "ปลด 15 พ.ย.: 25-31s (ช้ากว่า MCP ~30 เท่า) + โควตาฟรี 4,000 ครั้งเดียว แล้ว $0.25-2.50/request",
+    "youcom": "ปลด 15 พ.ย.: 100 search/วัน + credit $100 หมดใน 60 วัน แล้ว $12-1,200/1k + ช้า 10-16s",
+}
 TH = {"sec": 60, "cites": 3, "words": 150}
 NOKEY = {"exa_mcp", "parallel_mcp"}  # MCP สาธารณะ ใช้ได้โดยไม่ต้องมีคีย์ (ทดสอบ 15 พ.ย.)
 
