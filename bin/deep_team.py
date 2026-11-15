@@ -112,7 +112,8 @@ def main():
     cr = subprocess.run([sys.executable, str(SH / "bin" / "critic_run.py"), str(SH / "research" / f"{slug}.report.md"),
                          "--nums-file", str(nf)], capture_output=True, text=True)
     if '"verdict": "PASS"' not in cr.stdout and "number not allowed" in cr.stdout:
-        print("[3/3 CRITIC] พบตัวเลขที่ไม่มีในแหล่ง → เขียนใหม่รอบเดียวแบบเคร่ง (ห้ามคำนวณ/ห้ามใส่เลขใหม่)")
+        why = "ตัวเลข/คำเปรียบเทียบ/อักขระ" if "number not allowed" in cr.stdout else ("คำเปรียบเทียบ" if "comparative" in cr.stdout else "อักขระต่างประเทศหรือรูปแบบ")
+        print(f"[3/3 CRITIC] ไม่ผ่าน ({why}) → เขียนใหม่รอบเดียวแบบเคร่ง")
         brief.write_text("เขียนรายงานวิจัยภาษาไทย 5 ส่วน สั้นกระชับ: (1) สรุป 3 บรรทัด (2) ข้อค้นพบ 4 ข้อ "
                          "(3) ตัวเลขที่พบ (คัดลอกตัวเลขจาก digest ตามเดิมเท่านั้น ห้ามคำนวณใหม่ ห้ามปัดเศษ) "
                          "(4) ข้อจำกัด (5) แหล่งอ้างอิง URL 3 แหล่งขึ้นไป "
