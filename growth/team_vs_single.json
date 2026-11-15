@@ -1,0 +1,24 @@
+{
+ "query": "multi-agent vs single agent at equal inference budget 2026 หลักฐานฝั่งไหนแน่นกว่า",
+ "single": {
+  "calls": 1,
+  "sec": 171.6,
+  "chars": 6639,
+  "lines": 58,
+  "urls": 9,
+  "gate": "FAIL"
+ },
+ "team": {
+  "calls": 3,
+  "sec": 306.5,
+  "chars": 5915,
+  "lines": 38,
+  "urls": 10,
+  "gate": "PASS",
+  "steps": {
+   "planner": 149.2,
+   "critic": 76.4,
+   "writer": 80.9
+  }
+ }
+}
