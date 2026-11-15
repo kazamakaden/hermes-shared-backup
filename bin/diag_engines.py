@@ -17,12 +17,18 @@ HOST_SH = "/root/hermes_shared"
 def call(tag):
     payload = json.dumps({"op": "run", "args": {"script": "research.py", "argv": [
         f"{HOST_SH}/tmp/dg_{tag}.brief.md", f"{HOST_SH}/tmp/dg_{tag}.digest.md", f"{HOST_SH}/tmp/dg_{tag}.out.md"]}})
+    out_f = SH / "tmp" / f"dg_{tag}.out.md"
+    if out_f.exists():
+        out_f.rename(str(out_f) + ".old")   # กันอ่านไฟล์เก่ามาหลอกตัวเอง
     t0 = time.time()
     pr = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=no", HOST, payload],
                         capture_output=True, text=True, timeout=600)
     dur = round(time.time() - t0, 1)
     try:
         d = json.loads(pr.stdout.strip())
+        if d.get("ok") is False:
+            return dict(tag=tag, engine="BRIDGE-ERR", sec=dur, chars=0,
+                        bad="bridge ปฏิเสธ: " + str(d.get("error"))[:90], err="")
         out, err = d.get("out", ""), d.get("err", "")
     except Exception:
         out, err = pr.stdout, pr.stderr

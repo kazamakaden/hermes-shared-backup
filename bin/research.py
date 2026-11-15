@@ -83,7 +83,16 @@ def openrouter(prompt):
                         key, env("OPENROUTER_MODEL") or "openrouter/free", prompt, 170)
 
 
-ENGINES = [("gemini", gemini), ("groq", groq), ("openrouter", openrouter)]
+def deepseek(prompt):
+    """ตัวสำรองสุดท้าย: DeepSeek (คีย์มีอยู่แล้ว, ถูกและเสถียร)"""
+    key = env("DEEPSEEK_API_KEY")
+    if not key:
+        raise RuntimeError("DEEPSEEK_API_KEY missing")
+    return openai_style("https://api.deepseek.com/chat/completions",
+                        key, env("DEEPSEEK_MODEL") or "deepseek-chat", prompt, 170)
+
+
+ENGINES = [("gemini", gemini), ("groq", groq), ("deepseek", deepseek)]  # openrouter ถูกปลด
 
 
 def main():
@@ -104,6 +113,7 @@ def main():
             text = fn(prompt)
         except Exception as exc:                      # noqa: BLE001 - fail over, never abort
             errors.append(f"{name}: {exc}")
+            print(f"{name} failed: {str(exc)[:200]}", file=sys.stderr)
             print(f"{name} failed -> next", file=sys.stderr)
             continue
         out.parent.mkdir(parents=True, exist_ok=True)
