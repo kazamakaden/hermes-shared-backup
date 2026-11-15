@@ -3,7 +3,7 @@
 ## 1) เครื่องมือสร้างเว็บทั้งหน้า (prompt → เว็บ)
 | เครื่องมือ | จุดแข็ง | ราคา | ฟรี? |
 |---|---|---|---|
-| **v0 (Vercel)** | React/Tailwind สวยที่สุด · deploy 1 คลิก | $30/คน/เดือน | ✅ มีแผนฟรี |
+| **v0 (Vercel)** | React/Tailwind สวย · deploy 1 คลิก | $30/คน/เดือน | ✅ มีแผนฟรี |
 | **Lovable** | prototype เร็ว แก้ผ่านแชต | $25/เดือน (5 credits/วัน) | ✅ |
 | **Bolt** | ยืดหยุ่น แก้โค้ดเองได้ | ~$20/เดือน | ✅ |
 | **Relume** | brief → sitemap → wireframe → เว็บ พร้อม export Figma/Webflow/React | Pro (มีแผนฟรี) | ✅ |
@@ -18,9 +18,9 @@
 | **Anima** | Figma | React/Vue/HTML | ฟรี 5 ครั้ง/วัน · ~$20/seat |
 | **Locofy** | Figma | React/Next/HTML | มีฟรี |
 | **Builder.io Visual Copilot** | Figma/ภาพ | component เข้า repo | ฟรี · $19+/user |
-| **screenshot-to-code** (โอเพนซอร์ส) | ภาพหน้าจอ | HTML/React | ฟรี 100% |
+| **screenshot-to-code** (โอเพนซอร์ส) | ภาพหน้าจอ | HTML/React | ฟรี ทั้งหมดที่ทดสอบ |
 
-## 3) ชุดคอมโพเนนต์ (ประหยัดที่สุด — ใช้ฟรี)
+## 3) ชุดคอมโพเนนต์ (ประหยัด — ใช้ฟรี)
 | ของ | ให้อะไร | ราคา |
 |---|---|---|
 | **shadcn/ui** | คอมโพเนนต์ accessible พร้อมใช้ + AI-friendly | ฟรี โอเพนซอร์ส |
