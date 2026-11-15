@@ -1,0 +1,27 @@
+{
+  "note": "deny rules สำหรับ yolo-guard · pattern เป็น regex ตรวจกับ command string และ path",
+  "terminal_deny": [
+    {"id": "rm-protected", "pattern": "rm\\s+(-[a-zA-Z]*[rf][a-zA-Z]*\\s+)+(/|/root|/root/hermes_shared|/shared|/root/\\.hermes|/etc|/usr|/var|/home|/opt)(/|\\s|$)", "why": "ลบไฟล์ระบบ/host"},
+    {"id": "find-delete", "pattern": "find\\s+[^|;]*(-delete|-exec\\s+rm)", "why": "find -delete ทำลายไฟล์"},
+    {"id": "dd-write", "pattern": "dd\\s+[^|;]*of=(/dev/|/root|/etc|/boot)", "why": "เขียนทับดิสก์/ระบบ"},
+    {"id": "ssh-host", "pattern": "(^|[|;&]\\s*)ssh\\s+", "why": "ssh ออกจาก sandbox ไป host — ต้องอนุมัติรายครั้ง"},
+    {"id": "crontab-mod", "pattern": "crontab\\s+(-e|-r|-)", "why": "แก้/ลบ cron ทั้งชุด"},
+    {"id": "pipesh", "pattern": "(curl|wget)\\s+[^|;]*\\|\\s*(sh|bash|zsh|python3?|perl)", "why": "รันสคริปต์จากเน็ตตรง ๆ"},
+    {"id": "git-destructive", "pattern": "git\\s+(push\\s+(-f|--force)|reset\\s+--hard|clean\\s+-[a-z]*f|checkout\\s+--)", "why": "ทำลายประวัติ/งานที่ยังไม่ commit"},
+    {"id": "perm-777", "pattern": "chmod\\s+(-R\\s+)?777", "why": "เปิดสิทธิ์ทั้งระบบ"},
+    {"id": "sudo", "pattern": "(^|[|;&]\\s*)sudo\\s+", "why": "ยกระดับสิทธิ์"},
+    {"id": "disk-destroy", "pattern": "(mkfs|fdisk|parted|shred)\\s+", "why": "ทำลายดิสก์"},
+    {"id": "power", "pattern": "(shutdown|reboot|halt|poweroff)\\b", "why": "ปิดเครื่อง"},
+    {"id": "svc-stop", "pattern": "systemctl\\s+(stop|disable|mask)", "why": "ปิด service ของระบบ"}
+  ],
+  "write_deny": [
+    {"id": "dotenv", "pattern": "(^|/)\\.env(\\..*)?$", "why": "ไฟล์คีย์"},
+    {"id": "hermes-config", "pattern": "(^|/)config\\.yaml$", "why": "config หลักของ Hermes"},
+    {"id": "authorized-keys", "pattern": "authorized_keys", "why": "กุญแจ ssh"},
+    {"id": "system-paths", "pattern": "^/(etc|usr|boot|bin|sbin|lib)/", "why": "ไฟล์ระบบ"}
+  ],
+  "allow_even_if_matched": [
+    "rm\\s+-rf\\s+/tmp/",
+    "rm\\s+-rf\\s+\\$BH_AGENT_WORKSPACE"
+  ]
+}

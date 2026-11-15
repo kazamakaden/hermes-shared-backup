@@ -1,0 +1,1 @@
+{"rows": [["post-sale", 422, 1.2, 0, 469, 3.6, 1], ["order-check", 993, 1.8, 0, 942, 4.5, 1], ["research-sum", 576, 1.6, 0, 741, 4.1, 0], ["skill-write", 1703, 2.0, 0, 1910, 4.4, 0], ["reply-customer", 400, 1.0, 0, 395, 3.4, 0]], "sum": {"single_chars": 4094, "stack_chars": 4457, "single_sec": 7.6, "stack_sec": 20.0, "single_flags": 0, "stack_flags": 2}}

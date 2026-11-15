@@ -1,0 +1,1 @@
+print("HERMES_CODER_OK")

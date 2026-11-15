@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "engine": "dsh",
+  "exit_code": 0,
+  "label": "smoke-bridge",
+  "dir": "/root/hermes_shared/dsh_smoke",
+  "duration_sec": 12,
+  "timeout_sec": 180,
+  "spend_usd": 0.0,
+  "spend_cny": 0.01,
+  "dirty_before": "",
+  "log": "/root/hermes_shared/coder-logs/20261112T220902Z-smoke-bridge.out.json",
+  "output_tail": "[llm-deepseek-api-key] model listing from https://api.deepseek.com/models loaded 2 model(s), skipped 0 row(s)\ndsh: reasoning:\nhello.txt contains \"placeholder\" (11 chars + newline = 12 bytes). I need to rewrite it as \"bridge-ok\". Should it end with a newline? \"only content is the single line: bridge-ok\" — a single line typically ends with newline. I'll write \"bridge-ok\\n\". Use write tool after reading.\n\nLet me read with read tool as instructed.\nDone. `hello.txt` now contains only the single line `bridge-ok` (10 bytes, including the trailing newline). No other files were created or modified.\n"
+}

@@ -1,0 +1,8 @@
+ORDER
+TYPE: hello
+TO: dsh-pro
+ROLE: ADVISOR ผู้ตรวจงาน
+JOB: ทักทาย Kamin เจ้าของทีม 1 บรรทัด
+DONE: 1 บรรทัด ระบุบทบาท
+FORMAT: ข้อความล้วน
+CAP: ห้ามเกิน 25 คำ

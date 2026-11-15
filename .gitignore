@@ -1,0 +1,23 @@
+# logs / runtime artifacts — ไม่เก็บใน git
+logs/
+tmp/
+images/
+bench/
+__pycache__/
+*.pyc
+_archive/
+
+# ข้อมูลที่เปลี่ยนทุกวัน (เก็บเป็น data ไม่ใช่ source)
+growth/*.jsonl
+growth/*.md
+research/*.report.md
+research/*.digest.md
+out/
+
+# secrets
+.env
+*.env
+google_token.json
+google_client_secret.json
+*.pem
+*.key

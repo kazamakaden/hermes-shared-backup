@@ -1,0 +1,54 @@
+# รหัสชุดใหม่ (รอบ 2) - 2026-11-15 04:26 UTC
+# ติดตั้งลง password manager ก่อนใช้ ห้ามส่งไฟล์นี้เข้าแชต
+# ลบไฟล์หลังใช้: rm -f /root/hermes_shared/credgen/round2.txt
+
+Google - kaminsunta@gmail.com  [24 ตัว]
+  PYOp=ZkPl+KohesBY%ey_Dp3
+
+Google - 69319010015@udontech.ac.th  [24 ตัว]
+  D-Ep_3%M1+QDltgMR8NYwLb5
+
+settrade (streaming)  [20 ตัว]
+  Qo*62OsSh^iF3IjooX*0
+
+fnsyrus (authen)  [20 ตัว]
+  SkpD@yNzL0mGsl@GQyTY
+
+XM (my.xm.com)  [20 ตัว]
+  ZK!MU4*D&oCZtaNAJ#UO
+
+GMI (gmi-ma.biz)  [20 ตัว]
+  jomONl%F2I@EM&rA89H0
+
+iqoption  [20 ตัว]
+  l0BxG+PdXv1LWd9XsZxK
+
+Shopee  [20 ตัว]
+  QkpyR7CzHM5hsEd5&rvX
+
+Amazon  [20 ตัว]
+  RS#vLmIIN=Z6bD94FWSj
+
+PayPal  [24 ตัว]
+  XymDAlf1sErgDHlU*P#qVHin
+
+TrueID  [20 ตัว]
+  Ka3YlecBA0@rk-il1+Eh
+
+Cloudflare dashboard  [24 ตัว]
+  CgJk6sOnL*%zebDTBzb=RgmS
+
+Oracle Cloud  [24 ตัว]
+  wgBJIqEx6LievxaT28g%f7!F
+
+Supabase  [24 ตัว]
+  LS1!VJEqi2yc^pn+^6ixv+sM
+
+GitHub  [24 ตัว]
+  L0hBNkxKUKlw_7kSZIYyXS@V
+
+Discord  [24 ตัว]
+  Te&I2st6Vw99EF-zY6HigieS
+
+VPS panel vps3823894  [24 ตัว]
+  4kV-U+FBuJFkqR6sPZg&8FUk

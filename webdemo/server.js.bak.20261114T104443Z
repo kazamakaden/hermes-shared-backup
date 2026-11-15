@@ -1,0 +1,87 @@
+// Minimal zero-dependency web server (Node built-ins only) — demo app for VPS hosting.
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const os = require('os');
+
+const PORT = process.env.PORT || 8080;
+const ROOT = path.join(__dirname, 'public');
+const startedAt = Date.now();
+let visits = 0;
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.ico': 'image/x-icon',
+  '.json': 'application/json; charset=utf-8',
+};
+
+function json(res, code, obj) {
+  const body = JSON.stringify(obj, null, 2);
+  res.writeHead(code, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store',
+    'Access-Control-Allow-Origin': '*',
+  });
+  res.end(body);
+}
+
+const server = http.createServer((req, res) => {
+  const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+  const p = url.pathname;
+
+  if (p === '/health') {
+    return json(res, 200, {
+      status: 'ok',
+      uptime_seconds: Math.round((Date.now() - startedAt) / 1000),
+      visits,
+      host: os.hostname(),
+      port: PORT,
+      time: new Date().toISOString(),
+    });
+  }
+
+  if (p === '/api/info') {
+    return json(res, 200, {
+      app: 'vps-webdemo',
+      node: process.version,
+      platform: `${os.platform()} ${os.release()} (${os.arch()})`,
+      cpus: os.cpus().length,
+      memory_total_mb: Math.round(os.totalmem() / 1048576),
+      memory_free_mb: Math.round(os.freemem() / 1048576),
+      load: os.loadavg().map((n) => Number(n.toFixed(2))),
+      started_at: new Date(startedAt).toISOString(),
+      uptime_seconds: Math.round((Date.now() - startedAt) / 1000),
+      visits,
+    });
+  }
+
+  if (p === '/api/visit' && req.method === 'POST') {
+    visits += 1;
+    return json(res, 200, { visits, at: new Date().toISOString() });
+  }
+
+  // static files
+  let rel = decodeURIComponent(p === '/' ? '/index.html' : p);
+  const file = path.join(ROOT, path.normalize(rel).replace(/^(\.\.[/\\])+/, ''));
+  if (!file.startsWith(ROOT)) return json(res, 403, { error: 'forbidden' });
+
+  fs.readFile(file, (err, data) => {
+    if (err) {
+      res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+      return res.end('<h1 style="font-family:system-ui">404 — not found</h1>');
+    }
+    res.writeHead(200, {
+      'Content-Type': MIME[path.extname(file)] || 'application/octet-stream',
+      'Cache-Control': 'no-cache',
+    });
+    res.end(data);
+  });
+});
+
+server.listen(PORT, '0.0.0.0', () => {
+  console.log(`vps-webdemo listening on 0.0.0.0:${PORT}`);
+});

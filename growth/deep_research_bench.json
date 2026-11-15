@@ -1,0 +1,69 @@
+{
+ "thresholds": {
+  "sec": 60,
+  "cites": 3,
+  "words": 150
+ },
+ "rows": [
+  {
+   "provider": "exa_mcp",
+   "q": "multi-agent system ที่งบ inference เท่ากันชนะ single agent ไ",
+   "ok": true,
+   "sec": 0.35,
+   "cites": 6,
+   "words": 2530,
+   "tokens": 0,
+   "note": "mcp-keyless"
+  },
+  {
+   "provider": "exa_mcp",
+   "q": "ราคา deep research API ที่ถูกที่สุด 2026 พร้อมโควตาฟรี",
+   "ok": true,
+   "sec": 0.33,
+   "cites": 6,
+   "words": 2645,
+   "tokens": 0,
+   "note": "mcp-keyless"
+  },
+  {
+   "provider": "exa_mcp",
+   "q": "memory poisoning ใน AI agent 2026 เกิดได้บ่อยแค่ไหน",
+   "ok": true,
+   "sec": 0.42,
+   "cites": 6,
+   "words": 2433,
+   "tokens": 0,
+   "note": "mcp-keyless"
+  },
+  {
+   "provider": "parallel_mcp",
+   "q": "multi-agent system ที่งบ inference เท่ากันชนะ single agent ไ",
+   "ok": true,
+   "sec": 0.86,
+   "cites": 10,
+   "words": 4464,
+   "tokens": 0,
+   "note": "mcp-keyless"
+  },
+  {
+   "provider": "parallel_mcp",
+   "q": "ราคา deep research API ที่ถูกที่สุด 2026 พร้อมโควตาฟรี",
+   "ok": true,
+   "sec": 0.93,
+   "cites": 10,
+   "words": 4628,
+   "tokens": 0,
+   "note": "mcp-keyless"
+  },
+  {
+   "provider": "parallel_mcp",
+   "q": "memory poisoning ใน AI agent 2026 เกิดได้บ่อยแค่ไหน",
+   "ok": true,
+   "sec": 0.77,
+   "cites": 10,
+   "words": 4209,
+   "tokens": 0,
+   "note": "mcp-keyless"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+# Tier-A passwords — generated 2026-11-15 04:15 UTC
+# ใช้แล้วลบทิ้ง: ติดตั้งใน password manager ก่อน แล้ว rm ไฟล์นี้
+
+Google kaminsunta@gmail.com (fallback ถ้า passkey ยังไม่ตั้ง)
+  _QZlDQ2f#U7h3@!W3B973Dk1
+
+Google 69319010015@udontech.ac.th (fallback)
+  YMs&uex3-cgfoYwA34FrDC*M
+
+GitHub 69319010015 (fallback)
+  Hd6wlc%NqQO#*OWSd2MkyKqa
+
+Discord account (fallback)
+  Vn*YXA-IzBOctV^R5i!ZgGK%
+
+VPS panel vps3823894
+  Ho*=K7Pityb_1qTWAB#@MD0%
+
+DeepSeek dashboard
+  j%+6PlD5+GQy@^3AW9W0
+
+Cloudflare dashboard (ถ้าไม่ใช้ passkey)
+  pg52LCV#tvxRGspGyc2o

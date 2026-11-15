@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPS Web Demo — เว็บทดสอบบน VPS</title>
+<style>
+  :root{
+    --bg:#0b1020; --bg2:#111a33; --card:#151f3a; --line:#243356;
+    --text:#e8eefc; --muted:#93a3c4; --accent:#5eead4; --accent2:#818cf8;
+    --ok:#34d399; --warn:#fbbf24;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; color:var(--text);
+    font-family:"Sarabun","Noto Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:
+      radial-gradient(1000px 600px at 15% -10%, #1b2a55 0%, transparent 60%),
+      radial-gradient(900px 500px at 95% 5%, #1d3b52 0%, transparent 55%),
+      var(--bg);
+    padding:40px 20px 60px;
+  }
+  .wrap{max-width:960px; margin:0 auto}
+  .badge{display:inline-flex; align-items:center; gap:8px; font-size:13px; color:var(--accent);
+    border:1px solid rgba(94,234,212,.35); background:rgba(94,234,212,.08);
+    padding:6px 12px; border-radius:999px; letter-spacing:.02em}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+  h1{font-size:clamp(28px,5vw,44px); line-height:1.15; margin:18px 0 10px; letter-spacing:-.02em}
+  h1 span{background:linear-gradient(95deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .sub{color:var(--muted); font-size:17px; max-width:60ch; line-height:1.6; margin:0 0 28px}
+  .grid{display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .card{background:linear-gradient(180deg,var(--card),var(--bg2)); border:1px solid var(--line);
+    border-radius:16px; padding:18px 20px}
+  .card h3{margin:0 0 12px; font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); font-weight:600}
+  .kv{display:flex; justify-content:space-between; gap:12px; padding:6px 0; border-bottom:1px dashed rgba(36,51,86,.8); font-size:14px}
+  .kv:last-child{border-bottom:none}
+  .kv b{font-weight:600; color:var(--text); font-variant-numeric:tabular-nums}
+  .kv span{color:var(--muted)}
+  .row{display:flex; flex-wrap:wrap; gap:12px; margin:26px 0 10px}
+  button{cursor:pointer; font:inherit; font-size:15px; border-radius:12px; padding:11px 18px;
+    border:1px solid var(--line); background:#1a2542; color:var(--text); transition:.15s}
+  button:hover{border-color:var(--accent); transform:translateY(-1px)}
+  button.primary{background:linear-gradient(95deg,var(--accent),#22d3ee); color:#062a27; border:none; font-weight:600}
+  .big{font-size:34px; font-weight:700; margin:4px 0 2px; font-variant-numeric:tabular-nums}
+  pre{background:#0a1224; border:1px solid var(--line); border-radius:14px; padding:16px;
+    overflow:auto; font-size:13px; line-height:1.55; color:#c7d7f5; margin:16px 0 0}
+  footer{color:var(--muted); font-size:13px; margin-top:32px; text-align:center}
+  code{background:#0a1224; padding:2px 7px; border-radius:6px; font-size:.92em; color:#a5b4fc}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="badge"><span class="dot" id="dot"></span><span id="conn">กำลังเชื่อมต่อ…</span></div>
+
+  <h1>เว็บนี้รันอยู่บน VPS ของคุณ<br><span id="hostline">162.35.23.55</span></h1>
+  <p class="sub">หน้าเว็บ static + API JavaScript (Node.js ไม่มี dependency) ที่รันใน Docker บน VPS
+     เปิดจากอินเทอร์เน็ตได้จริง — ปุ่มด้านล่างจะยิงไปที่ API บนเซิร์ฟเวอร์ เพื่อพิสูจน์ว่าไม่ใช่หน้าเว็บเปล่า ๆ</p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>สถานะเซิร์ฟเวอร์</h3>
+      <div class="kv"><span>Health</span><b id="st">–</b></div>
+      <div class="kv"><span>Uptime</span><b id="up">–</b></div>
+      <div class="kv"><span>Hostname</span><b id="hn">–</b></div>
+      <div class="kv"><span>Port</span><b id="port">–</b></div>
+    </div>
+    <div class="card">
+      <h3>เครื่องที่รัน</h3>
+      <div class="kv"><span>Node</span><b id="node">–</b></div>
+      <div class="kv"><span>OS</span><b id="plat">–</b></div>
+      <div class="kv"><span>CPU</span><b id="cpu">–</b></div>
+      <div class="kv"><span>RAM ว่าง</span><b id="ram">–</b></div>
+    </div>
+    <div class="card">
+      <h3>ตัวนับการกด (ฝั่งเซิร์ฟเวอร์)</h3>
+      <div class="big" id="visits">0</div>
+      <div class="kv"><span>อัปเดตล่าสุด</span><b id="vat">–</b></div>
+      <div class="kv"><span>เวลาบนเซิร์ฟเวอร์</span><b id="sth">–</b></div>
+      <div class="kv"><span>เวลาที่เบราว์เซอร์คุณ</span><b id="cth">–</b></div>
+    </div>
+  </div>
+
+  <div class="row">
+    <button class="primary" id="btnVisit">กดทดสอบ +1 (POST /api/visit)</button>
+    <button id="btnInfo">เรียก /api/info ใหม่</button>
+    <button id="btnHealth">เปิด /health</button>
+  </div>
+
+  <pre id="log">// ผลลัพธ์จาก API จะแสดงที่นี่</pre>
+  <footer>Node built-in http · Docker container · UFW เปิดพอร์ต 8080 · ทดสอบจากภายนอกแล้ว</footer>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const API = location.origin;
+const fmt = (s) => {
+  const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
+  return [d && d + ' วัน', h && h + ' ชม.', (m || sec) && (m ? m + ' นาที' : sec + ' วิ')].filter(Boolean).join(' ') || '0 วิ';
+};
+const log = (obj) => { $('log').textContent = JSON.stringify(obj, null, 2); };
+
+async function getInfo() {
+  try {
+    const t0 = performance.now();
+    const r = await fetch(API + '/api/info', { cache: 'no-store' });
+    const j = await r.json();
+    const ms = Math.round(performance.now() - t0);
+    $('conn').textContent = 'ออนไลน์ · ตอบใน ' + ms + ' ms';
+    $('dot').style.background = '#34d399';
+    $('hostline').textContent = location.host;
+    $('st').textContent = 'ok';
+    $('up').textContent = fmt(j.uptime_seconds);
+    $('hn').textContent = location.hostname;
+    $('port').textContent = location.port || (location.protocol === 'https:' ? '443' : '80');
+    $('node').textContent = j.node;
+    $('plat').textContent = j.platform;
+    $('cpu').textContent = j.cpus + ' cores';
+    $('ram').textContent = j.memory_free_mb + ' / ' + j.memory_total_mb + ' MB';
+    $('visits').textContent = j.visits;
+    $('sth').textContent = new Date().toLocaleTimeString('th-TH');
+    log({ request: 'GET /api/info', status: r.status, ms, response: j });
+  } catch (e) {
+    $('conn').textContent = 'เชื่อมต่อไม่ได้: ' + e.message;
+    $('dot').style.background = '#f87171';
+    log({ error: String(e) });
+  }
+}
+
+$('btnVisit').onclick = async () => {
+  const r = await fetch(API + '/api/visit', { method: 'POST' });
+  const j = await r.json();
+  $('visits').textContent = j.visits;
+  $('vat').textContent = new Date().toLocaleTimeString('th-TH');
+  log({ request: 'POST /api/visit', status: r.status, response: j });
+};
+$('btnInfo').onclick = getInfo;
+$('btnHealth').onclick = () => window.open(API + '/health', '_blank');
+$('cth').textContent = new Date().toLocaleTimeString('th-TH');
+setInterval(() => { $('cth').textContent = new Date().toLocaleTimeString('th-TH'); }, 1000);
+getInfo();
+</script>
+</body>
+</html>

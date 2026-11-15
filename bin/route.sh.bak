@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# route.sh — เลือก engine + failover อัตโนมัติ
+# usage: route.sh <order.md> [workdir]
+#   header: engine: auto|gemini|dsh|dsh-pro|groq|openrouter    kind: code|bulk|deep|free
+#   env: DRY_RUN=1, NO_FALLBACK=1
+set -uo pipefail
+ORDER="${1:?order file}"; WORKDIR="${2:-/workspace}"
+[ -f "$ORDER" ] || { echo "order not found: $ORDER" >&2; exit 2; }
+ORDER="$(cd "$(dirname "$ORDER")" && pwd)/$(basename "$ORDER")"
+header() { grep -m1 -iE "^$1:" "$ORDER" | sed 's/^[^:]*:[[:space:]]*//' | tr -d '\r'; }
+ENGINE="$(header engine)"; KIND="$(header kind)"
+ENGINE="$(echo "${ENGINE:-auto}" | tr 'A-Z' 'a-z')"; KIND="$(echo "${KIND:-code}" | tr 'A-Z' 'a-z')"
+
+if [ "$ENGINE" = "auto" ] || [ -z "$ENGINE" ]; then
+  case "$KIND" in
+    json|schema|extract|data) ENGINE=groq ;;      # JSON 5/5 + เร็ว 0.8-2s (cf ได้ 0/5)
+    code|impl|function|short|free|backup|cheap) ENGINE=groq ;;
+    rules|rulemix|constraints) ENGINE=groq ;;     # groq 89.7% -> ถ้าตกไป dsh
+    research|report|long|writing) ENGINE=gemini ;;
+    deep|design|review|arch|audit) ENGINE=dsh-pro ;;
+    bulk|batch|repeat) ENGINE=dsh ;;
+    *) ENGINE=groq ;;
+  esac
+fi
+
+# --- ถ้าปิดตัวจ่ายเงิน ให้ remap engine ไปตัวฟรีก่อนตั้ง chain ---
+if [ "${PAID_DISABLED:-0}" = "1" ]; then
+  case "$ENGINE" in
+    dsh|dsh-pro|deepseek*) ENGINE="groq"; echo "[route] PAID_DISABLED -> engine เปลี่ยนเป็น groq" ;;
+  esac
+fi
+HANDOFF="$(dirname "$0")/handoff.sh"
+echo "[route] order=$(basename "$ORDER") kind=$KIND engine=$ENGINE workdir=$WORKDIR"
+if [ "${DRY_RUN:-0}" = "1" ]; then echo "[route] DRY_RUN -> handoff.sh $ENGINE $ORDER $WORKDIR"; exit 0; fi
+
+run() { echo "[route] -> $1"; "$HANDOFF" "$1" "$ORDER" "$WORKDIR"; }
+
+# 1st choice + failover chain (ฟรีทั้งสามตัว: gemini, groq, openrouter)
+case "$ENGINE" in
+  gemini)     CHAIN="gemini groq zai cf openrouter" ;;
+  groq)       CHAIN="groq cer zai gem cf openrouter gemini" ;;
+  openrouter) CHAIN="openrouter groq cf gemini" ;;
+  gem)        CHAIN="gem groq zai cer cf openrouter" ;;
+  cer)        CHAIN="cer groq zai cf openrouter" ;;
+  zai)        CHAIN="zai groq cf openrouter" ;;
+  cf)         CHAIN="cf groq openrouter gemini" ;;
+  dsh)        CHAIN="dsh dsh-pro" ;;
+  dsh-pro)    CHAIN="dsh-pro dsh" ;;
+  *)          CHAIN="$ENGINE" ;;
+esac
+[ "${NO_FALLBACK:-0}" = "1" ] && CHAIN="$ENGINE"
+if [ "${PAID_DISABLED:-0}" = "1" ]; then CHAIN="$(echo "$CHAIN" | tr ' ' '\n' | grep -vE '^(dsh|dsh-pro)$' | tr '\n' ' ')"; fi
+
+# --- quota-aware: ถ้า gemini ใกล้/หมดโควตา ให้ใช้ groq ก่อน ---
+if ! python3 /root/hermes_shared/bin/quota_guard.py check gemini >/dev/null 2>&1; then
+  case "$CHAIN" in
+    gemini*) CHAIN="groq openrouter gemini"; echo "[route] gemini quota ไม่เหลือ -> ใช้ groq ก่อน" ;;
+  esac
+fi
+
+for E in $CHAIN; do
+  if run "$E"; then echo "[route] success=$E"; exit 0; fi
+  echo "[route] $E failed -> next" >&2
+done
+echo "[route] all engines failed" >&2; exit 1

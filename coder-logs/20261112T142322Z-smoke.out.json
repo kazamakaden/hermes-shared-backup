@@ -1,0 +1,16 @@
+[llm-deepseek-api-key] model listing from https://api.deepseek.com/models loaded 2 model(s), skipped 0 row(s)
+dsh: reasoning:
+The output is correct. Note the stderr warning is from the sandbox, not the script. Report.
+Done. Created `/root/hermes_shared/coder_smoke/hello.py`:
+
+```python
+print("HERMES_CODER_OK")
+```
+
+Ran it with `python3 hello.py`, and the output was:
+
+```
+HERMES_CODER_OK
+```
+
+(The `landlock-run: partial enforcement` line on stderr comes from the sandbox wrapper, not from the script — stdout is exactly the required string.)

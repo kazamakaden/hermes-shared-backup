@@ -1,0 +1,10 @@
+{
+ "groq": 10,
+ "gem": 2,
+ "cer": 5,
+ "cf": 5,
+ "gemini": 2,
+ "zai": 4,
+ "dsh": 31,
+ "dsh-pro": 31
+}
