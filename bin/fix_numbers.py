@@ -23,6 +23,8 @@ def find(text, allow):
             continue
         if len(c) <= 2 and c.isdigit():                     # เลขลำดับ 1-99
             continue
+        if len(re.sub(r"[.]", "", c)) < 3:                   # ตัวเลขสั้น (เช่น 4.2, 12) ปล่อยผ่าน
+            continue
         if re.fullmatch(r"\d{1,2}[.]\d{1,2}", c):            # เลขหัวข้อ 3.1 / 4.2
             line_start = text.rfind("\n", 0, m.start()) + 1
             head = text[line_start:m.start()].strip()

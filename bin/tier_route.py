@@ -13,7 +13,7 @@ import argparse, datetime, json, os, pathlib, re, sys
 
 SH = pathlib.Path("/shared") if pathlib.Path("/shared").is_dir() else pathlib.Path("/root/hermes_shared")
 QUOTA = SH / "growth/quota"
-FREE_SHARE = float(os.environ.get("FREE_SHARE", "0.40"))  # Kamin: ฟรี 40 / deepseek 60
+FREE_SHARE = float(os.environ.get("FREE_SHARE", "0.30"))  # Kamin: ฟรี 40 / deepseek 60
 
 HEAVY = [
     (r"(สคริปต์|โค้ด|code|implement|refactor|migration|deploy)", 3),

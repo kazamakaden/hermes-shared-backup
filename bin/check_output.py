@@ -80,6 +80,8 @@ def main():
 
     allowed = allowed_numbers(args.nums)
     for token in NUMBER.findall(text):
+        if token.count(".") >= 2:      # version-like (2.1.145) ไม่ใช่ตัวเลขข้อมูล
+            continue
         if canon(token) not in allowed:
             issues.append("number not allowed: %s" % token)
 

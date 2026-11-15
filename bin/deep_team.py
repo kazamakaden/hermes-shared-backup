@@ -105,11 +105,15 @@ def main():
     cr = subprocess.run([sys.executable, str(SH / "bin" / "critic_run.py"), str(SH / "research" / f"{slug}.report.md"),
                          "--nums-file", str(nf)], capture_output=True, text=True)
     if '"verdict": "PASS"' not in cr.stdout and "number not allowed" in cr.stdout:
-        fx = subprocess.run([sys.executable, str(SH / "bin" / "fix_numbers.py"), str(SH / "research" / f"{slug}.report.md"),
-                             "--nums-file", str(nf), "--write"], capture_output=True, text=True)
-        print(f"[3/3 CRITIC] พบตัวเลขเฟื่อน → แก้อัตโนมัติ: {fx.stdout.strip().splitlines()[0][:80]}")
-        cr = subprocess.run([sys.executable, str(SH / "bin" / "critic_run.py"), str(SH / "research" / f"{slug}.report.md"),
-                             "--nums-file", str(nf)], capture_output=True, text=True)
+        print("[3/3 CRITIC] พบตัวเลขที่ไม่มีในแหล่ง → เขียนใหม่รอบเดียวแบบเคร่ง (ห้ามคำนวณ/ห้ามใส่เลขใหม่)")
+        brief.write_text("เขียนรายงานวิจัยภาษาไทย 5 ส่วน สั้นกระชับ: (1) สรุป 3 บรรทัด (2) ข้อค้นพบ 4 ข้อ "
+                         "(3) ตัวเลขที่พบ (คัดลอกตัวเลขจาก digest ตามเดิมเท่านั้น ห้ามคำนวณใหม่ ห้ามปัดเศษ) "
+                         "(4) ข้อจำกัด (5) แหล่งอ้างอิง URL 3 แหล่งขึ้นไป "
+                         "ถ้าตัวเลขใดไม่ปรากฏใน digest ให้เขียนว่าไม่พบข้อมูล ห้ามเดา\n", encoding="utf-8")
+        dur2, eng2, body2, err2 = host_run(brief.name, digest.name, f"{slug}.report.md")
+        if body2:
+            cr = subprocess.run([sys.executable, str(SH / "bin" / "critic_run.py"), str(SH / "research" / f"{slug}.report.md"),
+                                 "--nums-file", str(nf)], capture_output=True, text=True)
     verdict = "PASS" if '"verdict": "PASS"' in cr.stdout else "FAIL"
     print(f"[3/3 CRITIC] gate_text={gt.stdout.strip().split(':')[0]} · critic={verdict} · cites={len(urls)}")
 
