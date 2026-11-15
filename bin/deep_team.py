@@ -105,8 +105,11 @@ def main():
     nums = {t.replace(",", "") for t in re.findall(r"\d+(?:[.,]\d+)*", digest.read_text(encoding="utf-8"))} | {"0", "1", "2", "3", "4", "5"}
     nf = SH / "research" / f"{slug}.nums.txt"
     nf.write_text(" ".join(sorted(nums)), encoding="utf-8")
-    subprocess.run([sys.executable, str(SH / "bin" / "sanitize.py"), str(SH / "research" / f"{slug}.report.md"), "--write"],
-                   capture_output=True, text=True)
+    # sanitize ก่อนตรวจ: ลบอักขระต่างประเทศ + คำเปรียบเทียบ → ลด retry ที่ไม่จำเป็น
+    san = subprocess.run([sys.executable, str(SH / "bin" / "sanitize.py"), str(SH / "research" / f"{slug}.report.md"), "--write"],
+                         capture_output=True, text=True)
+    if "แก้" in (san.stdout or ""):
+        print("[3/3 CRITIC] sanitize ก่อนตรวจ: " + san.stdout.strip().splitlines()[-1][:70])
     gt = subprocess.run([sys.executable, str(SH / "bin" / "gate_text.py"), str(SH / "research" / f"{slug}.report.md")],
                         capture_output=True, text=True)
     cr = subprocess.run([sys.executable, str(SH / "bin" / "critic_run.py"), str(SH / "research" / f"{slug}.report.md"),
