@@ -22,7 +22,6 @@ SEATS = [
     ("11", "RESEARCHER", "เขียนรายงานไทย + อ้างอิง", "gemini → groq → deepseek", "active", "งานวิจัย"),
     ("12", "DEEP-RESEARCH", "วิจัยเชิงลึกหลายแหล่งอัตโนมัติ", "exa MCP 0.4s → parallel MCP 0.9s", "active", "งานวิจัย"),
     ("14", "WRITER", "พาดหัว · ข้อเสนอ · ข้อความขาย", "groq → gemini", "active", "งานเบา"),
-    ("13", "PERSONAL", "เขียนเรื่องสุนัข (ไม่นับทีม)", "ตาม engine ที่ว่าง", "extra", "—"),
 ]
 
 TIERS = [
@@ -47,8 +46,9 @@ def write_md(path):
     L = []
     L.append("# TEAM INFO — ทีม Agent Ka (ข้อมูลจริง 15 พ.ย. 2026)\n")
     L.append(f"- **ที่นั่งทีมทั้งหมด:** {len(SEATS) - extra} (ใช้งาน **{active}** · ปลด **{retired}** · ปิด **{blocked}**)")
-    L.append(f"- **บทเพิ่มที่ไม่นับเป็นที่นั่ง:** {extra} (PERSONAL — เขียนเรื่องสุนัข)")
-    L.append("- **การ์ดรายบุคคล:** 19 ไฟล์ใน `agents/` (รวม engine cards E_CER/E_CF/E_ZAI และ H01/H02)")
+    L.append(f"- **บทเพิ่มที่ไม่นับเป็นที่นั่ง:** {extra}" + (" (PERSONAL ถูกปลด 15 พ.ย. 2026 ตามคำสั่ง Kamin)" if extra == 0 else " (PERSONAL — เขียนเรื่องสุนัข)"))
+    nc = len(list((SH / "agents").glob("*.md")))
+    L.append(f"- **การ์ดรายบุคคล:** {nc} ไฟล์ใน `agents/` (รวม engine cards E_CER/E_CF/E_ZAI และ H01/H02)")
     L.append("- **ทีมย่อย:** TEAM CODING + TEAM RESEARCH · PLANNER ใช้ร่วมกัน")
     L.append("")
     L.append("## ตารางที่นั่ง → หน้าที่ → engine ปัจจุบัน\n")
@@ -133,7 +133,7 @@ def write_html(path):
     <div class="kpi"><b>{retired}</b><span>ปลดแล้ว</span></div>
     <div class="kpi"><b>{blocked}</b><span>ปิดชั่วคราว</span></div>
     <div class="kpi"><b>{extra}</b><span>บทไม่นับทีม</span></div>
-    <div class="kpi"><b>19</b><span>การ์ดใน agents/</span></div>
+    <div class="kpi"><b>{len(list((SH / "agents").glob("*.md")))}</b><span>การ์ดใน agents/</span></div>
   </div>
   <div class="grid">{''.join(cards)}</div>
   <h2>การแบ่งชั้นงาน (60% จ่าย / 40% ฟรี)</h2>
