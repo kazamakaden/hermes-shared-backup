@@ -13,7 +13,7 @@ import argparse, datetime, json, os, pathlib, re, sys
 
 SH = pathlib.Path("/shared") if pathlib.Path("/shared").is_dir() else pathlib.Path("/root/hermes_shared")
 QUOTA = SH / "growth/quota"
-FREE_SHARE = float(os.environ.get("FREE_SHARE", "0.30"))
+FREE_SHARE = float(os.environ.get("FREE_SHARE", "0.40"))  # Kamin: ฟรี 40 / deepseek 60
 
 HEAVY = [
     (r"(สคริปต์|โค้ด|code|implement|refactor|migration|deploy)", 3),
@@ -62,12 +62,14 @@ def decide(text, st):
     free_ratio = (st["free"] / total) if total else 0
     if not heavy and total >= 4 and free_ratio > FREE_SHARE + 0.05:
         return "paid", f"งานเบา แต่สัดส่วนฟรี {free_ratio*100:.0f}% เกินเป้า {FREE_SHARE*100:.0f}%", h, l
+    if heavy and h >= 6:
+        return "pro", "งานใหญ่/ทั้งโปรเจกต์ → DeepSeek Pro", h, l
     return ("paid" if heavy else "free"), ("งานหนัก → deepseek" if heavy else "งานเบา → ฟรี (gemini/groq)"), h, l
 
 
 def write_skip(tier):
     f = QUOTA / "skip.txt"
-    base = ["gemini", "groq"] if tier == "paid" else ["deepseek"]
+    base = {"paid": ["gemini", "groq"], "free": ["deepseek"], "pro": ["gemini", "groq"]}[tier]
     dead = set()
     dead_f = QUOTA / "dead.txt"
     if dead_f.is_file():
@@ -105,6 +107,7 @@ def main():
     tier, reason, h, l = decide(text, st)
     if not a.nowrite:
         write_skip(tier)
+        (QUOTA / "model.txt").write_text("deepseek-v4-pro" if tier == "pro" else "deepseek-chat", encoding="utf-8")
         st[tier] = st.get(tier, 0) + 1
         save_tier(st)
     if a.explain:
