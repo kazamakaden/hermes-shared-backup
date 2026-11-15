@@ -52,6 +52,7 @@ def main():
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--logs-mb", type=float, default=200)
     ap.add_argument("--tmp-mb", type=float, default=100)
+    ap.add_argument("--research-mb", type=float, default=150)
     a = ap.parse_args()
 
     tot, free = df(BASE)
@@ -61,7 +62,7 @@ def main():
         if p.exists():
             print(f"  {d:9} {size_mb(p):8.1f} MB")
 
-    for d, cap in (("logs", a.logs_mb), ("tmp", a.tmp_mb)):
+    for d, cap in (("logs", a.logs_mb), ("tmp", a.tmp_mb), ("research", a.research_mb)):
         n, freed = prune(BASE / d, cap, a.apply)
         tag = "ลบแล้ว" if a.apply else "จะลบ"
         print(f"{d}: {tag} {n} ไฟล์ ({freed:.1f} MB) — เพดาน {cap} MB")

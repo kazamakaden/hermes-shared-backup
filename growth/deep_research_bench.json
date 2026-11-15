@@ -6,14 +6,14 @@
  },
  "rows": [
   {
-   "provider": "exa_mcp",
-   "q": "LLM routing cost reduction cascade 2026",
+   "provider": "exa_reasoning",
+   "q": "multi-agent vs single agent equal inference budget 2026",
    "ok": true,
-   "sec": 0.39,
-   "cites": 6,
-   "words": 2469,
+   "sec": 6.15,
+   "cites": 10,
+   "words": 1766,
    "tokens": 0,
-   "note": "mcp-keyless"
+   "note": "exa-deep-reasoning cost=$0.015"
   }
  ]
 }

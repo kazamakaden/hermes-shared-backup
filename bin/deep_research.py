@@ -17,7 +17,7 @@ BASE = pathlib.Path(os.environ.get("TEAM_BASE") or ("/shared" if pathlib.Path("/
 ENVF = pathlib.Path("/root/.hermes/.env")
 KEYNAME = {"linkup": "LINKUP_API_KEY", "tavily": "TAVILY_API_KEY", "exa": "EXA_API_KEY", "valyu": "VALYU_API_KEY", "serper": "SERPER_API_KEY", "firecrawl": "FIRECRAWL_API_KEY",
            "mistral": "MISTRAL_API_KEY", "zhipu": "ZHIPU_API_KEY", "youcom": "YOU_API_KEY",
-           "exa_mcp": "", "parallel_mcp": ""}
+           "exa_mcp": "", "parallel_mcp": "", "exa_reasoning": "EXA_API_KEY"}
 # FIRE LIST 15 พ.ย. 2026 — Jina DeepSearch ปลด: 115.5s/query (เกินเกณฑ์ 92.5%) · 171,502 tokens/query
 # (~58 ครั้งจาก 10M ฟรี) · license CC-BY-NC = ห้ามใช้เชิงพาณิชย์ | canon HR/DEEP_RESEARCH_RESULT.md
 FIRED = {
@@ -166,6 +166,15 @@ def call(provider, q, key):
         r["cites"] = len(d.get("results") or []) or r["cites"]
         r["ok"] = bool(d.get("answer")) and r["cites"] >= TH["cites"] and dt <= TH["sec"]
         return r
+    if provider == "exa_reasoning":
+        out, dt = post("https://api.exa.ai/search", key,
+                       {"query": q, "type": "deep-reasoning", "contents": {"text": True}}, 150)
+        d = parse(out)
+        res = d.get("results") or []
+        words = sum(len(re.findall(r"\w+", (x.get("text") or "")[:4000])) for x in res[:3])
+        return {"ok": bool(res) and len(res) >= 3 and dt <= TH["sec"], "sec": round(dt, 2),
+                "cites": len(res), "words": words, "tokens": 0,
+                "note": f"exa-deep-reasoning cost=${(d.get('costDollars') or {}).get('total', 0)}"}
     if provider == "exa":
         out, dt = post("https://api.exa.ai/search", key,
                        {"query": q, "type": "deep-lite", "contents": {"text": True}}, 120)  # deep-lite: 2.1s/10 แหล่ง (ทดสอบ 15 พ.ย.)
