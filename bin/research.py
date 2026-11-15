@@ -83,6 +83,18 @@ def openrouter(prompt):
                         key, env("OPENROUTER_MODEL") or "openrouter/free", prompt, 170)
 
 
+def curl_json(url, key, body, timeout):
+    """POST JSON คืน (dict, sec) — curl เพราะ urllib ค้างบน VPS นี้"""
+    t0 = time.time()
+    p = subprocess.run(["curl", "-sS", "--max-time", str(timeout), "-H", "Authorization: Bearer " + key,
+                        "-H", "Content-Type: application/json", "-d", json.dumps(body), url],
+                       capture_output=True, text=True)
+    try:
+        return json.loads(p.stdout), time.time() - t0
+    except Exception:
+        return {"error": p.stdout[:200]}, time.time() - t0
+
+
 def deepseek(prompt):
     """ตัวสำรองสุดท้าย: DeepSeek — เลือกโมเดลตามชั้นงานจาก growth/quota/model.txt"""
     key = env("DEEPSEEK_API_KEY")
@@ -94,8 +106,19 @@ def deepseek(prompt):
         want = mf.read_text(encoding="utf-8").strip()
         if want:
             model = want
-    return openai_style("https://api.deepseek.com/chat/completions",
-                        key, model, prompt, 240)
+    eff = None
+    ef = pathlib.Path("/root/hermes_shared/growth/quota/effort.txt")
+    if ef.is_file():
+        raw = ef.read_text(encoding="utf-8").strip().lower()
+        if raw.isdigit():
+            eff = int(raw)
+    body = {"model": model, "messages": [{"role": "user", "content": prompt}]}
+    if eff is not None:
+        body["reasoning_effort"] = eff
+    out, _dt = curl_json("https://api.deepseek.com/chat/completions", key, body, 600)
+    if "choices" not in out:
+        raise RuntimeError(str(out.get("error", out))[:300])
+    return out["choices"][0]["message"]["content"].strip()
 
 
 ENGINES = [("gemini", gemini), ("groq", groq), ("deepseek", deepseek)]  # openrouter ถูกปลด
@@ -108,10 +131,14 @@ def main():
     for p in (brief_p, digest_p):
         if not p.is_file():
             raise SystemExit(f"not found: {p}")
-    prompt = (brief_p.read_text(encoding="utf-8")
-              + "\n\n=== RAW WEB DIGEST (แหล่งข้อมูลจริงจาก web_extract) ===\n"
-              + digest_p.read_text(encoding="utf-8")
-              + "\n\n" + INSTR)
+    brief_txt = brief_p.read_text(encoding="utf-8")
+    if "CODE_TASK:" in brief_txt:      # งานโค้ด: ไม่เติมรูปแบบรายงานวิจัย
+        prompt = brief_txt + "\n\n=== ข้อมูลประกอบ ===\n" + digest_p.read_text(encoding="utf-8")
+    else:
+        prompt = (brief_txt
+                  + "\n\n=== RAW WEB DIGEST (แหล่งข้อมูลจริงจาก web_extract) ===\n"
+                  + digest_p.read_text(encoding="utf-8")
+                  + "\n\n" + INSTR)
 
     # เคารพไฟล์ตัดโควตา: engine ที่ถึงเพดานแล้วให้ข้าม (ไม่ยิง API)
     skip = set()
