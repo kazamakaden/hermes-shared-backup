@@ -107,7 +107,7 @@ def main():
     tier, reason, h, l = decide(text, st)
     if not a.nowrite:
         write_skip(tier)
-        (QUOTA / "model.txt").write_text("deepseek-v4-pro" if tier == "pro" else "deepseek-chat", encoding="utf-8")
+        (QUOTA / "model.txt").write_text("deepseek-v4-pro" if tier == "pro" else "deepseek-flash", encoding="utf-8")
         st[tier] = st.get(tier, 0) + 1
         save_tier(st)
     if a.explain:

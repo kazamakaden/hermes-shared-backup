@@ -70,6 +70,10 @@ def main():
     ts = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
     out = a.out or f"collab_{ts}.md"
     dur, eng, body, err = bridge("collab.brief.md", "collab.digest.md", out)
+    if eng in ("BRIDGE-ERR", "PARSE-ERR"):
+        print(f"[collab] ล้มรอบแรก ({eng}) — ลองใหม่ 1 ครั้ง")
+        dur2, eng, body, err = bridge("collab.brief.md", "collab.digest.md", out)
+        dur = round(dur + dur2, 1)
 
     print(f"[collab] engine={eng} · {dur}s · {len(body)} ตัวอักษร")
     if err:

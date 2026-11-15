@@ -84,12 +84,18 @@ def openrouter(prompt):
 
 
 def deepseek(prompt):
-    """ตัวสำรองสุดท้าย: DeepSeek (คีย์มีอยู่แล้ว, ถูกและเสถียร)"""
+    """ตัวสำรองสุดท้าย: DeepSeek — เลือกโมเดลตามชั้นงานจาก growth/quota/model.txt"""
     key = env("DEEPSEEK_API_KEY")
     if not key:
         raise RuntimeError("DEEPSEEK_API_KEY missing")
+    model = env("DEEPSEEK_MODEL") or "deepseek-chat"
+    mf = pathlib.Path("/root/hermes_shared/growth/quota/model.txt")
+    if mf.is_file():
+        want = mf.read_text(encoding="utf-8").strip()
+        if want:
+            model = want
     return openai_style("https://api.deepseek.com/chat/completions",
-                        key, env("DEEPSEEK_MODEL") or "deepseek-chat", prompt, 170)
+                        key, model, prompt, 240)
 
 
 ENGINES = [("gemini", gemini), ("groq", groq), ("deepseek", deepseek)]  # openrouter ถูกปลด
