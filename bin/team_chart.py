@@ -14,7 +14,6 @@ SEATS = [
     ("03", "WORKER", "งานเยอะ/ซ้ำ/batch", "groq (bulk)", "active", "งานเบา"),
     ("04", "ADVISOR", "คิดยาก · รีวิวลึก · งานทั้งโปรเจกต์", "deepseek-v4-pro", "active", "งานใหญ่"),
     ("05", "GROQ", "เร็วสุด · สำรองตัวแรก", "groq/gpt-oss-120b", "active", "งานเบา"),
-    ("06", "OPENROUTER", "—", "RETIRED", "retired", "—"),
     ("07", "IMAGE", "สร้างรูปฟรี", "pollinations / cf-flux", "active", "งานเบา"),
     ("08", "GOOGLE", "Gmail · Calendar · Drive", "gws OAuth", "active", "เครื่องมือ"),
     ("09", "BRAVE", "ค้นเว็บให้ทีมวิจัย", "Brave Search API", "active", "เครื่องมือ"),

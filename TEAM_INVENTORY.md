@@ -1,4 +1,7 @@
 # TEAM & TOOL INVENTORY — รายงานเต็ม (14 พ.ย. 2026)
+
+> **ถอดถอนถาวร 15 พ.ย. 2026:** ที่นั่ง OPENROUTER ถูกถอดออกจากทีม (ไม่ผ่านเกณฑ์: rework 4 งาน, content ว่าง, report เพี้ยน 3 ครั้ง) — ห้ามอ้างถึงในฐานะที่นั่ง/engine ที่ใช้ได้
+
 **เจ้าของ:** Kamin · **ผู้จัดทำ:** Agent Ka + RESEARCHER · **หลักฐาน:** `logs/capability_probe_20261114-224510.md`, `APPOINTMENTS.md`, `ENGINE_MATRIX.md`, `HIRING_LIST.md`
 
 ---

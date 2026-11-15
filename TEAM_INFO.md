@@ -1,8 +1,8 @@
 # TEAM INFO — ทีม Agent Ka (ข้อมูลจริง 15 พ.ย. 2026)
 
-- **ที่นั่งทีมทั้งหมด:** 13 (ใช้งาน **12** · ปลด **1** · ปิด **0**)
+- **ที่นั่งทีมทั้งหมด:** 12 (ใช้งาน **12** · ปลด **0** · ปิด **0**)
 - **บทเพิ่มที่ไม่นับเป็นที่นั่ง:** 0 (PERSONAL ถูกปลด 15 พ.ย. 2026 ตามคำสั่ง Kamin)
-- **การ์ดรายบุคคล:** 18 ไฟล์ใน `agents/` (รวม engine cards E_CER/E_CF/E_ZAI และ H01/H02)
+- **การ์ดรายบุคคล:** 17 ไฟล์ใน `agents/` (รวม engine cards E_CER/E_CF/E_ZAI และ H01/H02)
 - **ทีมย่อย:** TEAM CODING + TEAM RESEARCH · PLANNER ใช้ร่วมกัน
 
 ## ตารางที่นั่ง → หน้าที่ → engine ปัจจุบัน
@@ -14,7 +14,6 @@
 | 03 | WORKER | งานเยอะ/ซ้ำ/batch | groq (bulk) | งานเบา | active |
 | 04 | ADVISOR | คิดยาก · รีวิวลึก · งานทั้งโปรเจกต์ | deepseek-v4-pro | งานใหญ่ | active |
 | 05 | GROQ | เร็วสุด · สำรองตัวแรก | groq/gpt-oss-120b | งานเบา | active |
-| 06 | OPENROUTER | — | RETIRED | — | retired |
 | 07 | IMAGE | สร้างรูปฟรี | pollinations / cf-flux | งานเบา | active |
 | 08 | GOOGLE | Gmail · Calendar · Drive | gws OAuth | เครื่องมือ | active |
 | 09 | BRAVE | ค้นเว็บให้ทีมวิจัย | Brave Search API | เครื่องมือ | active |
@@ -35,4 +34,4 @@
 
 `pick_mode` → `preflight` → `tier_route` → `critic_run` → `gate_text` → `sanitize` → `deliver.sh`
 
-_สร้างอัตโนมัติโดย `bin/team_chart.py` · 2026-11-15 13:14_
+_สร้างอัตโนมัติโดย `bin/team_chart.py` · 2026-11-15 13:17_
