@@ -20,7 +20,7 @@ SEATS = [
     ("09", "BRAVE", "ค้นเว็บให้ทีมวิจัย", "Brave Search API", "active", "เครื่องมือ"),
     ("10", "SANDBOX", "รัน/ทดสอบใน container", "Docker", "active", "เครื่องมือ"),
     ("11", "RESEARCHER", "เขียนรายงานไทย + อ้างอิง", "gemini → groq → deepseek", "active", "งานวิจัย"),
-    ("12", "DEEP-RESEARCH", "วิจัยเชิงลึกอัตโนมัติ", "BLOCKED (limit 0)", "blocked", "—"),
+    ("12", "DEEP-RESEARCH", "วิจัยเชิงลึกหลายแหล่งอัตโนมัติ", "exa MCP 0.4s → parallel MCP 0.9s", "active", "งานวิจัย"),
     ("14", "WRITER", "พาดหัว · ข้อเสนอ · ข้อความขาย", "groq → gemini", "active", "งานเบา"),
     ("13", "PERSONAL", "เขียนเรื่องสุนัข (ไม่นับทีม)", "ตาม engine ที่ว่าง", "extra", "—"),
 ]
