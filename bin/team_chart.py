@@ -76,10 +76,12 @@ def write_html(path):
     cards = []
     for n, seat, role, eng, st, tier in SEATS:
         color = {"active": "#22c55e", "retired": "#ef4444", "blocked": "#f59e0b", "extra": "#64748b"}[st]
+        hl = " highlight" if seat == "DEEP-RESEARCH" else ""
+        badge = '<span class="badge">วิจัยเชิงลึก</span>' if seat == "DEEP-RESEARCH" else ""
         cards.append(f"""
-      <div class="card {st}">
+      <div class="card {st}{hl}">
         <div class="row"><span class="num">{n}</span><span class="dot" style="background:{color}"></span>
-          <span class="seat">{html.escape(seat)}</span></div>
+          <span class="seat">{html.escape(seat)}</span>{badge}</div>
         <div class="role">{html.escape(role)}</div>
         <div class="eng">{html.escape(eng)}</div>
         <div class="tier">{html.escape(tier)} · <b>{st.upper()}</b></div>
@@ -110,6 +112,9 @@ def write_html(path):
   .card.retired {{ opacity:.55; border-style:dashed; }}
   .card.blocked {{ opacity:.7; }}
   .card.extra {{ opacity:.65; }}
+  .card.highlight {{ border:2px solid #22d3ee; box-shadow:0 0 0 3px rgba(34,211,238,.12); }}
+  .badge {{ margin-left:auto; font-size:10px; background:#22d3ee; color:#04222a; font-weight:800;
+            padding:2px 7px; border-radius:99px; }}
   .row {{ display:flex; align-items:center; gap:8px; margin-bottom:6px; }}
   .num {{ font-size:12px; color:#64748b; font-variant-numeric:tabular-nums; }}
   .dot {{ width:8px; height:8px; border-radius:99px; }}
