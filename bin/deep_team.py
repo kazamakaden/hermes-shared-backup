@@ -82,6 +82,13 @@ def main():
     digest = SH / "tmp" / f"{slug}.digest.md"
     digest.write_text(f"=== คำถาม ===\n{a.q}\n\n=== แหล่งข้อมูล ({a.provider}) ===\n{txt}\n", encoding="utf-8")
 
+    # --- 1.5) TRIM: ตัด digest ให้เหลือเฉพาะส่วนที่เกี่ยว (ประหยัด token ขาเข้า ~70%)
+    tr = subprocess.run([sys.executable, str(SH / "bin" / "digest_trim.py"), "--digest", str(digest),
+                         "--q", a.q, "--cap", "12000"], capture_output=True, text=True)
+    if tr.returncode == 0 and (SH / "tmp" / f"{slug}.digest.trim.md").is_file():
+        digest = SH / "tmp" / f"{slug}.digest.trim.md"
+        print("[1.5/3 TRIM] " + tr.stdout.strip().splitlines()[1])
+
     # --- 2) WRITER ---
     brief = SH / "tmp" / f"{slug}.brief.md"
     brief.write_text(
