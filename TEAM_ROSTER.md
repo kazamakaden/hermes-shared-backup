@@ -4,6 +4,10 @@
 
 ---
 
+> **อัปเดต 15 พ.ย. 2026:** engine ในตารางนี้เป็นข้อมูลเก่า — ให้ใช้ `TEAM_INFO.md` (สร้างจาก `bin/team_chart.py`) เป็นแหล่งจริง
+> chain ปัจจุบัน: `gemini → groq → deepseek-flash` (paid) และ `deepseek-v4-pro` เฉพาะงานใหญ่ · OPENROUTER/DEEP-RESEARCH ปิดอยู่
+> การแบ่งงาน: ฟรี 40% (งานเบา) / flash 60% (งานหนัก) / pro (งานทั้งโปรเจกต์ + collab 2 ทีม)
+
 ## นับจำนวนให้ชัด (Kamin ถามว่า "13 agent")
 
 - **ทะเบียนบททั้งหมด: 14 รายการ** (เพิ่ม WRITER) (`personas/00_INDEX.md`)
