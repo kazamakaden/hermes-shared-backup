@@ -1,0 +1,6 @@
+{
+  "lang": "rust",
+  "files": ["src/main.rs"],
+  "symbols": ["list_tasks", "create_task", "get_task"],
+  "min_tests": 3
+}

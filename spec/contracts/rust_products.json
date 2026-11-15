@@ -1,0 +1,1 @@
+{"lang":"rust","files":["src/main.rs"],"symbols":["list_products","get_product","create_product"],"min_tests":3}

@@ -36,3 +36,66 @@
 ## 6) ภาษาไทยในงานที่ส่ง Kamin
 - ตอบไทย กระชับ มีตัวเลข/หลักฐาน · ห้ามคำเปรียบเทียบ (ที่สุด/ดีกว่า/การันตี) ถ้าไม่มีตัวเลขรองรับ
 - รายงานปิดท้ายด้วย: ทำอะไร / ได้อะไร / ติดอะไร / ต่ออะไร
+
+## 7) ชื่อไฟล์/ฟังก์ชันที่ต้องใช้ (Template — ห้ามตั้งชื่อเอง)
+```
+Rust:   src/main.rs (บาง), src/routes/<resource>.rs, src/state.rs, src/error.rs, src/models.rs
+        handler: list_<resource>, get_<resource>, create_<resource>, update_<resource>, delete_<resource>
+        query fn: <resource>_by_id, all_<resource>
+TS:     src/types.ts (gen จาก ts-rs), src/api/client.ts, src/components/<Name>.tsx
+        API wrapper: apiGet/apiPost/apiPut/apiDelete
+SQL:    migrations/NNNN_<verb>_<table>.sql
+```
+
+## 8) Golden example (ลอกให้ตรง — axum 0.7)
+```rust
+use axum::{extract::State, http::StatusCode, routing::get, Json, Router};
+use std::sync::Arc;
+use tokio::sync::Mutex;
+
+/// state ที่ใช้ร่วมกัน (ใช้ tokio::sync::Mutex เท่านั้น)
+#[derive(Clone)]
+pub struct AppState { pub items: Arc<Mutex<Vec<Product>>> }
+
+/// คืนรายการทั้งหมด
+pub async fn list_products(State(st): State<AppState>) -> Json<Vec<Product>> {
+    let v = st.items.lock().await;
+    Json(v.clone())
+}
+
+#[tokio::main]
+async fn main() {
+    let app = Router::new().route("/api/products", get(list_products)).with_state(AppState {
+        items: Arc::new(Mutex::new(Vec::new())),
+    });
+    let l = tokio::net::TcpListener::bind("127.0.0.1:8080").await.expect("bind");  // bootstrap เท่านั้นที่ expect ได้
+    axum::serve(l, app).await.expect("serve");
+}
+```
+**ห้ามใช้**: `axum::Server::bind` (เป็น API ของ 0.6) · `std::sync::Mutex` ข้าม `.await` (จะได้ error E0277) · `hold lock แล้ว await`
+
+
+### 8.1 Golden example — เทสต์ axum 0.7 (ลอกให้ตรง)
+```rust
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use axum::body::Body;
+    use axum::http::{Request, StatusCode};
+    use http_body_util::BodyExt;
+    use tower::ServiceExt;   // import ที่นี่เท่านั้น ห้าม import ระดับบนไฟล์
+
+    #[tokio::test]
+    async fn list_returns_200() {
+        let app = app();                        // fn app() -> Router ในไฟล์เดียวกับ main
+        let res = app.oneshot(Request::builder().uri("/api/products").body(Body::empty()).unwrap()).await.unwrap();
+        assert_eq!(res.status(), StatusCode::OK);
+        let _ = res.into_body().collect().await.unwrap().to_bytes();
+    }
+}
+```
+**ห้ามใช้ในเทสต์**: `axum::Server`, `hyper::Client`, `reqwest` — ใช้ `tower::ServiceExt::oneshot` เท่านั้น
+
+## 9) การวัด "ทำตามสคริปต์"
+- ใช้ `bin/check_script.py --contract <contract.json>` → รายงาน % ความสอดคล้อง
+- ผ่านเกณฑ์เมื่อ ≥90% (ไฟล์ครบ + ชื่อฟังก์ชันครบ + เทสต์ขั้นต่ำ + ไม่มีของต้องห้าม)
