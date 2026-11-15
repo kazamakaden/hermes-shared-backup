@@ -1,61 +1,123 @@
 #!/usr/bin/env python3
-"""quota_guard.py — กันใช้ Gemini เปลือง (โควตาฟรี ~20/วัน) และเตือนเมื่อ Groq ใกล้ตัน
+"""quota_guard.py v2 — คุมโควตารายวัน: เตือนที่ 70% · ตัดที่ 80% · คืนอัตโนมัติเมื่อขึ้นวันใหม่ (ICT)
 usage:
-  python3 bin/quota_guard.py check gemini      # exit 0 = ใช้ได้, 3 = ห้ามใช้ (ให้ไป groq)
-  python3 bin/quota_guard.py add gemini        # +1 หลังเรียกจริง
-  python3 bin/quota_guard.py status
-เก็บที่ growth/quota/<YYYY-MM-DD>.json
-ลิมิตตั้งได้ผ่าน env: GEMINI_DAILY_LIMIT (default 16), GROQ_DAILY_LIMIT (default 300)
+  python3 bin/quota_guard.py check <engine>        # exit 0 = ใช้ได้, 3 = ห้ามใช้ (ถึง 80%)
+  python3 bin/quota_guard.py add <engine> [usd]    # บันทึกการเรียกจริง 1 ครั้ง (+ ต้นทุนถ้ามี)
+  python3 bin/quota_guard.py status                # ตาราง % + สถานะ + สิ่งที่ทำต่อ
+  python3 bin/quota_guard.py skipfile              # เขียนรายชื่อ engine ที่ถูกตัด ลง growth/quota/skip.txt
+ลิมิต: GEMINI_DAILY_LIMIT=20 · GROQ_DAILY_LIMIT=300 · DEEPSEEK_DAILY_USD=0.50 · BLOCK_AT=0.8 · WARN_AT=0.7
+เก็บที่ growth/quota/<YYYY-MM-DD>.json (รีเซ็ตเองเมื่อขึ้นวันใหม่)
 """
-import json, os, sys, pathlib, datetime
+import json, os, pathlib, sys, datetime
 
-BASE = pathlib.Path("/root/hermes_shared/growth/quota")
-LIMITS = {"gemini": int(os.environ.get("GEMINI_DAILY_LIMIT", "16")),
-          "groq": int(os.environ.get("GROQ_DAILY_LIMIT", "300")),
-          "openrouter": int(os.environ.get("OPENROUTER_DAILY_LIMIT", "200")),
-          "cf": int(os.environ.get("CF_DAILY_LIMIT", "200")),
-          "zai": int(os.environ.get("ZAI_DAILY_LIMIT", "300")),
-          "cer": int(os.environ.get("CEREBRAS_DAILY_LIMIT", "200")),
-          "gem": int(os.environ.get("GEM_DAILY_LIMIT", "45")),
-          "dsh": 10 ** 9, "dsh-pro": 10 ** 9}
+BASE = pathlib.Path("/shared/growth/quota") if pathlib.Path("/shared").is_dir() else pathlib.Path("/root/hermes_shared/growth/quota")
+QUOTA_ROOT = BASE.parent  # ให้ patch ฝั่ง host อ่านไฟล์เดียวกัน
+LIMIT = {
+    "gemini": int(os.environ.get("GEMINI_DAILY_LIMIT", "20")),
+    "groq": int(os.environ.get("GROQ_DAILY_LIMIT", "300")),
+    "deepseek": int(os.environ.get("DEEPSEEK_DAILY_LIMIT", "500")),
+    "dsh-pro": 10 ** 9, "dsh": 10 ** 9,
+}
+USD_LIMIT = {"deepseek": float(os.environ.get("DEEPSEEK_DAILY_USD", "0.50"))}
+BLOCK_AT = float(os.environ.get("BLOCK_AT", "0.8"))
+WARN_AT = float(os.environ.get("WARN_AT", "0.7"))
+
 
 def day():
     return (datetime.datetime.now(datetime.UTC) + datetime.timedelta(hours=7)).strftime("%Y-%m-%d")
+
 
 def path():
     BASE.mkdir(parents=True, exist_ok=True)
     return BASE / f"{day()}.json"
 
+
 def load():
     p = path()
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
 
+
 def save(d):
     path().write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
 
+
+def used(d, eng):
+    e = d.get(eng, 0)
+    return e if isinstance(e, (int, float)) else 0
+
+
+def usd(d, eng):
+    return d.get(f"{eng}_usd", 0) or 0
+
+
+def pct(eng, d):
+    if eng in USD_LIMIT:
+        return (usd(d, eng) / USD_LIMIT[eng]) if USD_LIMIT[eng] else 0
+    lim = LIMIT.get(eng, 10 ** 9)
+    return used(d, eng) / lim if lim else 0
+
+
+def state(eng, d):
+    p = pct(eng, d)
+    if p >= BLOCK_AT:
+        return "STOP", p
+    if p >= WARN_AT:
+        return "WARN", p
+    return "USE", p
+
+
 def main():
     if len(sys.argv) < 2:
-        print("usage: quota_guard.py check|add|status [engine]"); return 2
-    cmd = sys.argv[1]; eng = sys.argv[2] if len(sys.argv) > 2 else None
-    d = load(); used = d.get(eng, 0) if eng else None
-    lim = LIMITS.get(eng, 10 ** 9)
+        print(__doc__)
+        return 2
+    cmd = sys.argv[1]
+    eng = sys.argv[2] if len(sys.argv) > 2 else None
+    d = load()
+
     if cmd == "check":
-        if used >= lim:
-            print(f"BLOCK {eng}: ใช้ {used}/{lim} วันนี้ → ไปใช้ engine ถัดไป")
-            return 3
-        print(f"OK {eng}: {used}/{lim}")
-        return 0
+        s, p = state(eng, d)
+        lim = USD_LIMIT.get(eng)
+        detail = f"${usd(d, eng):.4f}/${lim}" if lim else f"{used(d, eng)}/{LIMIT.get(eng, '∞')}"
+        print(f"{eng}: {s} ({p*100:.0f}% · {detail})")
+        return 0 if s != "STOP" else 3
+
     if cmd == "add":
-        d[eng] = used + 1; save(d)
-        print(f"{eng}: {d[eng]}/{lim}")
-        return 0
+        d[eng] = used(d, eng) + 1
+        if len(sys.argv) > 3:
+            try:
+                d[f"{eng}_usd"] = round(usd(d, eng) + float(sys.argv[3]), 6)
+            except ValueError:
+                pass
+        save(d)
+        s, p = state(eng, d)
+        print(f"{eng}: {used(d, eng)} ครั้ง ({p*100:.0f}%) → {s}")
+        return 0 if s != "STOP" else 3
+
     if cmd == "status":
-        print(f"วันนี้ {day()}")
-        for k, v in sorted(LIMITS.items()):
-            if v >= 10 ** 9: continue
-            print(f"  {k:11s} {d.get(k,0):3d}/{v}")
+        print(f"วันนี้ {day()} · เกณฑ์: เตือน {WARN_AT*100:.0f}% · ตัด {BLOCK_AT*100:.0f}%")
+        rows = []
+        for e in sorted(set(list(LIMIT) + list(USD_LIMIT))):
+            s, p = state(e, d)
+            lim = USD_LIMIT.get(e)
+            detail = f"${usd(d, e):.4f}/${lim:.2f}" if lim else f"{used(d, e)}/{LIMIT[e]}"
+            rows.append((p, f"  {e:<9} {detail:<18} {p*100:5.0f}%  {s}"))
+        for _, line in sorted(rows, key=lambda x: -x[0]):
+            print(line)
+        stop = [e for e in set(list(LIMIT) + list(USD_LIMIT)) if state(e, d)[0] == "STOP"]
+        print("\nตัดวันนี้:", ", ".join(sorted(stop)) if stop else "ไม่มี")
+        print("คืนสถานะอัตโนมัติ: 00:00 ICT (ไฟล์รายวันใหม่)")
         return 0
-    print("unknown command"); return 2
+
+    if cmd == "skipfile":
+        skip = [e for e in set(list(LIMIT) + list(USD_LIMIT)) if state(e, d)[0] == "STOP"]
+        f = BASE / "skip.txt"
+        f.write_text("\n".join(sorted(skip)) + ("\n" if skip else ""), encoding="utf-8")
+        print(f"เขียน {f}: {', '.join(sorted(skip)) if skip else '(ว่าง)'}")
+        return 0
+
+    print(__doc__)
+    return 2
+
 
 if __name__ == "__main__":
     sys.exit(main())
