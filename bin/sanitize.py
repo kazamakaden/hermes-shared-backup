@@ -20,6 +20,13 @@ RULES = [
 ]
 
 
+def strip_foreign(text):
+    """ลบอักขระต่างประเทศ (จีน/ญี่ปุ่น/เกาหลี/ซีริลลิก/อาหรับ) ที่หลุดมาจากแหล่งข้อมูล"""
+    import re as _re
+    cleaned, n = _re.subn(r"[\u3000-\u9fff\uac00-\ud7af\u0400-\u04ff\u0600-\u06ff]", "", text)
+    return cleaned, n
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("file")
@@ -28,6 +35,10 @@ def main():
     p = pathlib.Path(a.file)
     t = p.read_text(encoding="utf-8")
     n = 0
+    t, nf = strip_foreign(t)
+    if nf:
+        print(f"ลบอักขระต่างประเทศ {nf} ตัว")
+        n += nf
     for pat, rep in RULES:
         t2, k = re.subn(pat, rep, t)
         if k:

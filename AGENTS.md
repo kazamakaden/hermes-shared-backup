@@ -39,3 +39,4 @@
 - คุยปกติ (ไม่มีคำว่า call team) = Agent Ka ตอบคนเดียว ห้ามเปิด squad ห้ามรัน ORDER
 - "call team" / "team research" / "team coding" = ต้องลงมือทำงานจริง: เขียน ORDER -> preflight PASS -> รัน engine -> gate -> ส่งผลลัพธ์พร้อมหลักฐาน (ไม่ใช่ตอบเป็นข้อความเฉย ๆ)
 - ถ้าคำสั่งกว้าง ให้ Agent Ka เลือกงานที่วัดผลได้ 1 อย่างแล้วทำทันที ไม่ถามกลับ
+- TEAM RESEARCH (15 พ.ย. 2026): งานวิจัยทุกงานต้อง "ค้นก่อนเขียน" — ใช้ `python3 bin/deep_team.py --q "<คำถาม>"` (SEARCHER = parallel_mcp + exa_mcp, ไม่ต้องมีคีย์) → ได้ 15-18 แหล่ง/รอบ แล้ว WRITER เขียน + CRITIC ตรวจ (gate_text → sanitize → fix_numbers → critic_run) ห้ามนั่งรอ digest จากคนอื่น

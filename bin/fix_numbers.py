@@ -14,14 +14,20 @@ def allowed(path):
 
 
 def find(text, allow):
+    """คืนรายการตัวเลขที่ไม่มีในแหล่ง — ยกเว้นเลขลำดับ/เลขหัวข้อ (1-99, 3.1, 4.2)"""
     bad = []
     for m in re.finditer(r"\d+(?:[.,]\d+)*", text):
         tok = m.group(0)
         c = tok.replace(",", "")
         if c in allow:
             continue
-        if len(c) <= 2 and c.isdigit():   # เลขลำดับ 1-99 ปล่อยผ่าน
+        if len(c) <= 2 and c.isdigit():                     # เลขลำดับ 1-99
             continue
+        if re.fullmatch(r"\d{1,2}[.]\d{1,2}", c):            # เลขหัวข้อ 3.1 / 4.2
+            line_start = text.rfind("\n", 0, m.start()) + 1
+            head = text[line_start:m.start()].strip()
+            if head in ("", "#", "##", "###", "-", "*", "•", "|", "(") or head.endswith("#"):
+                continue
         bad.append(tok)
     return bad
 

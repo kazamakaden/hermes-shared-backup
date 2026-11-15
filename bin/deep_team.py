@@ -17,14 +17,31 @@ HOST_SH = "/root/hermes_shared"
 HOST = "root@172.17.0.1"
 
 
-def search(provider, q):
+def _one(provider, q):
     if provider == "exa_mcp":
         txt, sec = dr.mcp_call("https://mcp.exa.ai/mcp", "web_search_exa", {"query": q, "numResults": 8})
     else:
         txt, sec = dr.mcp_call("https://mcp.parallel.ai/mcp", "web_search",
                                {"objective": q, "search_queries": [q]})
-    urls = sorted(set(re.findall(r"https?://[^\s\"'\\)]+", txt)))
-    return txt, sec, urls
+    return txt, sec
+
+
+def search(provider, q):
+    """provider = exa_mcp | parallel_mcp | both (ค่าเริ่มต้น) — รวมผลจาก 2 แหล่งและตัด URL ซ้ำ"""
+    provs = ["exa_mcp", "parallel_mcp"] if provider == "both" else [provider]
+    parts, total_sec, all_urls = [], 0.0, set()
+    for pv in provs:
+        try:
+            txt, sec = _one(pv, q)
+        except Exception as e:            # noqa: BLE001 - ถ้าตัวหนึ่งล่ม ยังใช้ตัวที่เหลือ
+            print(f"  ({pv} ล้ม: {str(e)[:60]})")
+            continue
+        total_sec = round(total_sec + sec, 2)
+        if not txt:
+            continue
+        all_urls |= set(re.findall(r"https?://[^\s\"'\\)]+", txt))
+        parts.append(f"### แหล่ง: {pv} ({sec}s)\n{txt}")
+    return "\n\n".join(parts), total_sec, sorted(all_urls)
 
 
 def host_run(brief, digest, out, timeout=600):
@@ -49,7 +66,7 @@ def host_run(brief, digest, out, timeout=600):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--q", required=True)
-    ap.add_argument("--provider", default="parallel_mcp")
+    ap.add_argument("--provider", default="both", help="exa_mcp | parallel_mcp | both (default)")
     ap.add_argument("--slug", default="")
     a = ap.parse_args()
     slug = a.slug or f"deep_{datetime.datetime.now().strftime('%H%M%S')}"
