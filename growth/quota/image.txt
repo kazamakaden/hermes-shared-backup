@@ -1,0 +1,1 @@
+/root/hermes_shared/out/vision_test.png

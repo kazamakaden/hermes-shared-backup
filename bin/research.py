@@ -6,7 +6,7 @@ Engines in order: gemini (CODER/RESEARCHER, 20 req/day free) -> groq (free, fast
 -> openrouter (free router). A 429 on Gemini must NOT kill a research run.
 Writes the report with whichever engine answered and prints which one it was.
 """
-import json, os, subprocess, sys, pathlib, time
+import base64, json, os, subprocess, sys, pathlib, time
 
 ENV = "/root/.hermes/.env"
 
@@ -115,7 +115,24 @@ def deepseek(prompt):
             eff = "low" if n < 50 else ("max" if n >= 100 else "high")
         elif raw in ("low", "high", "max"):
             eff = raw
-    body = {"model": model, "messages": [{"role": "user", "content": prompt}]}
+    # multimodal: ถ้ามี growth/quota/image.txt ชี้ไฟล์รูป จะแนบไปด้วย (base64 data URL)
+    img_note = ""
+    imgf = pathlib.Path("/root/hermes_shared/growth/quota/image.txt")
+    if imgf.is_file():
+        ipath = pathlib.Path(imgf.read_text(encoding="utf-8").strip())
+        base = pathlib.Path("/root/hermes_shared")
+        if ipath.is_file() and str(ipath.resolve()).startswith(str(base) + "/") and ipath.stat().st_size <= 8 * 1024 * 1024:
+            raw = ipath.read_bytes()
+            mt = "image/png" if raw[:4] == b"\x89PNG" else ("image/jpeg" if raw[:2] == b"\xff\xd8" else "image/webp")
+            b64 = base64.b64encode(raw).decode()
+            content = [{"type": "text", "text": prompt},
+                       {"type": "image_url", "image_url": {"url": f"data:{mt};base64,{b64}"}}]
+            body = {"model": model, "messages": [{"role": "user", "content": content}]}
+            img_note = f" [image {ipath.name} {len(raw)}b]"
+        else:
+            body = {"model": model, "messages": [{"role": "user", "content": prompt}]}
+    else:
+        body = {"model": model, "messages": [{"role": "user", "content": prompt}]}
     if eff is not None:
         body["reasoning_effort"] = eff
     # max_tokens: คุมความยาวคำตอบ (ลด token ขาออก)
