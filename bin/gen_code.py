@@ -50,6 +50,9 @@ def main():
     tin = int((len(spec) + len(task) + 200) / 3.5); tout = int(len(body) / 3.5)
     cost = tin * 0.15 / 1e6 + tout * 0.60 / 1e6
     print(f"engine={eng} · {dur}s · {len(body)} chars · tokens≈{tin+tout} · ${cost:.5f}")
+    subprocess.run([sys.executable, str(SH / "bin" / "usage_log.py"), "--kind", "code", "--engine", eng,
+                    "--in", str(tin), "--out", str(tout), "--gate", "n/a",
+                    "--note", f"lang={lang} spec={len(spec)}b"], capture_output=True, text=True)
     print(f"→ {out}")
     return 0
 
