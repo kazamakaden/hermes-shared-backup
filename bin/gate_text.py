@@ -14,9 +14,12 @@ def degenerate(text, min_len=80):
     cjk = len(re.findall(r"[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]", text))
     if cjk > 10:
         reasons.append(f"อักขระ CJK {cjk} ตัว (ไม่ควรมีในงานไทย/อังกฤษ)")
-    # ซ้ำ ๆ: n-gram 2-4 ตัวอักษรที่เกิดติดกันเกิน 4 ครั้ง
-    if re.search(r"(.{2,4})\1{3,}", text):
-        reasons.append("มีข้อความซ้ำติดกัน (repetition collapse)")
+    # ซ้ำ ๆ: n-gram 2-4 ตัวอักษรที่เกิดติดกันเกิน 4 ครั้ง (ยกเว้นเส้นคั่น markdown ล้วน ๆ)
+    for m in re.finditer(r"(.{2,4})\1{3,}", text):
+        unit = m.group(1)
+        if re.search(r"[A-Za-z\u0e00-\u0e7f0-9]", unit):
+            reasons.append("มีข้อความซ้ำติดกัน (repetition collapse)")
+            break
     # replacement/control chars
     bad = len(re.findall(r"[\ufffd\x00-\x08\x0b\x0c\x0e-\x1f]", text))
     if bad > 0:
