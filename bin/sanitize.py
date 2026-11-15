@@ -25,6 +25,12 @@ RULES = [
 ]
 
 
+def collapse_number_spaces(text):
+    """'6 000' / '1 500' -> '6000' / '1500' (กันตัวเลขแตกเป็นสอง token)"""
+    import re as _re
+    return _re.sub(r"(?<=\d) (?=\d{3}\b)", "", text)
+
+
 def strip_foreign(text):
     """ลบอักขระต่างประเทศ (จีน/ญี่ปุ่น/เกาหลี/ซีริลลิก/อาหรับ) ที่หลุดมาจากแหล่งข้อมูล"""
     import re as _re
@@ -40,6 +46,7 @@ def main():
     p = pathlib.Path(a.file)
     t = p.read_text(encoding="utf-8")
     n = 0
+    t = collapse_number_spaces(t)
     t, nf = strip_foreign(t)
     if nf:
         print(f"ลบอักขระต่างประเทศ {nf} ตัว")
