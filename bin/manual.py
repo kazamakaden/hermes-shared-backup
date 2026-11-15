@@ -37,9 +37,14 @@ def spec_text(lang):
     return f.read_text(encoding="utf-8") if f.is_file() else ""
 
 
-def load_manual(lang="", extra_specs=()):
+def load_manual(lang="", extra_specs=(), mode="full"):
+    """mode=full: HOUSE_RULES + spec ภาษา (งานโค้ด) · mode=minimal: เฉพาะกฎรายงาน (งานเขียน/วิจัย)"""
     parts = []
     house = SPEC / "HOUSE_RULES.md"
+    if mode == "minimal" and house.is_file():
+        txt = house.read_text(encoding="utf-8")
+        i = txt.find("## 6)")
+        return txt[i:i + 1200] if i != -1 else ""
     if house.is_file():
         parts.append("=== กฎเหล็กของทีม (ต้องทำตามทุกข้อ) ===\n" + house.read_text(encoding="utf-8"))
     if lang:

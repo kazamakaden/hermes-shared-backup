@@ -57,7 +57,7 @@ def main():
 
     roles = [r.strip().upper() for r in a.roles.split(",") if r.strip()]
     t0 = time.time()
-    ext = load_manual("")   # กฎเหล็กทีม: ทุกบทอ่านก่อนทำงาน
+    ext = load_manual("", mode="minimal")   # งานเขียน: เฉพาะกฎรายงาน (ประหยัด token)
     
     if a.digest and pathlib.Path(a.digest).is_file():
         ext = pathlib.Path(a.digest).read_text(encoding="utf-8")
