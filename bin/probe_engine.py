@@ -70,8 +70,13 @@ def main():
         print("selftest rules:", grade_rules("1) BANANA ok\nbuy now IV"), "(ต้อง 6/6)")
         return 0
     key = env(keyname)
+    if not key:                                   # ทางสำรอง: อ่านจากไฟล์ใน kb (ไม่ต้องแตะ .env)
+        kf = SH / "kb" / f"{a.engine}.key"
+        if kf.is_file():
+            raw = kf.read_text(encoding="utf-8").strip().splitlines()[-1]
+            key = raw.split("=", 1)[1].strip().strip('"').strip("'") if "=" in raw else raw.strip()
     if not key:
-        print(f"ขาดคีย์ {keyname} — เขียนลง /root/hermes_shared/kb/{a.engine}.key แล้ว cat >> /root/.hermes/.env")
+        print(f"ขาดคีย์ {keyname} — วางไฟล์ที่ /root/hermes_shared/kb/{a.engine}.key (บรรทัด {keyname}=...)")
         return 2
     order = (SH / "orders" / "fight-parse-duration.md").read_text(encoding="utf-8")
     tests = [("code", "CODE_TASK:\n" + order, None),
@@ -98,7 +103,7 @@ def main():
     print(f"engine={a.engine} model={a.model} base={base}")
     for tag, res, dur in rows:
         print(f"  {tag:<6} {res:<10} {dur}s")
-    ok = all(r[1].split("/")[0] == r[1].split("/")[-1] for r in rows if "/" in r[1])
+    ok = all("/" in r[1] and r[1].split("/")[0] == r[1].split("/")[-1] for r in rows)
     print(f"สรุป: {'ผ่านทุกข้อ — ใช้กับสแตกได้' if ok else 'ยังไม่ผ่านทุกข้อ — ห้ามขึ้น chain'} · รวม {round(t_all,1)}s")
     return 0 if ok else 1
 
