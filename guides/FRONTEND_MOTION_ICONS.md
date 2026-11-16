@@ -18,8 +18,7 @@ _อัปเดต 16 พ.ย. 2026 · ตรวจโดย Agent Ka · ทุ
 | งานฉลอง (ใช้น้อย) | 400–1000 ms | ease-out | webiano.digital 2026 |
 | **exit** ทุกกรณี | 60–75% ของ enter | — | hallmark reference |
 
-- ตอบสนองภายใน 100 ms จึงรู้สึก "เกิดขึ้นทันที"; **500 ms ขึ้นไปเริ่มรู้สึกหน่วง**
-- focus ring / keyboard nav = **0 ms** (ห้ามหน่วง)
+- ตอบสนองภายใน 100 ms จึงรู้สึก "เกิดขึ้นทันที"; **500 ms ขึ้นไปเริ่มรู้สึกหน่วง** · focus ring / keyboard nav = **0 ms** (ห้ามหน่วง)
 
 ## 3) ติดตั้ง registry ที่ใช้กับ shadcn/ui (คำสั่งที่ตรวจแล้ว)
 | ชุด | คำสั่ง | หมายเหตุ |
@@ -81,8 +80,7 @@ export function ActionButton({ label }: { label: string }) {
 - `prefers-reduced-motion: reduce` → ยุบการเคลื่อนที่เหลือ opacity (ไม่ใช้ `transition: none` เพราะ `transitionend` ไม่เกิด)
 - ปุ่มที่ animation = ต้องมี `aria-label` ถ้าเป็นไอคอนล้วน
 - สถานะโหลด/สำเร็จ → ใส่ `role="status"` หรือ `aria-live="polite"`
-- focus ring ต้องมองเห็นตลอดเวลา (`focus-visible:ring-2 focus-visible:ring-offset-2`)
-- อย่าใช้: flashing/strobe, parallax, autoplay video, infinite loop ที่ไม่มีข้อมูลเปลี่ยน
+- focus ring ต้องมองเห็นตลอดเวลา (`focus-visible:ring-2 focus-visible:ring-offset-2`) · ห้ามใช้ flashing/strobe, parallax, autoplay video, infinite loop
 
 ## 7) เช็กลิสต์ก่อนส่งงานหน้าเว็บ
 - [ ] ทุก element ที่กดได้ มี hover + focus + active ครบ 3 สถานะ
