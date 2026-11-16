@@ -33,7 +33,7 @@ def scan(path=None, text=""):
         s = raw.strip()
         if (not s or s.startswith("|") or s.startswith("```") or "❌" in s or "✅" in s
                 or "ห้ามใช้คำ" in s or s.startswith("- ห้าม")
-                or s.startswith("#") and "ทำไม" in s or s.endswith("?")):   # ข้อห้าม/หัวข้อคำถาม ไม่ใช่ข้อความยืนยัน
+                or "ทำไม" in s or s.endswith("?")):   # ข้อห้าม/หัวข้อคำถาม ไม่ใช่ข้อความยืนยัน
             continue                      # ตาราง/โค้ด = บริบทตัวอย่าง ไม่ใช่ข้อความส่งงาน
         clean = re.sub(r"`[^`]*`|“[^”]*”|\"[^\"]*\"", "", raw)   # คำในเครื่องหมายคำพูด = ตัวอย่าง ไม่ใช่ข้อความส่งงาน
         for word, fix in BANNED:
