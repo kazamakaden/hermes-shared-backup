@@ -109,10 +109,15 @@ def main():
         return 0
 
     if cmd == "skipfile":
-        skip = [e for e in set(list(LIMIT) + list(USD_LIMIT)) if state(e, d)[0] == "STOP"]
+        skip = {e for e in set(list(LIMIT) + list(USD_LIMIT)) if state(e, d)[0] == "STOP"}
+        # merge dead list (429/ปิดตามสั่ง) — ไม่งั้น research.py จะยิง engine ที่ตายแล้วซ้ำทุกรอบ
+        dead_f = BASE / "dead.txt"
+        if dead_f.is_file():
+            skip |= {ln.split("|", 1)[0].strip() for ln in dead_f.read_text(encoding="utf-8").splitlines() if ln.strip()}
+        skip = sorted(skip)
         f = BASE / "skip.txt"
-        f.write_text("\n".join(sorted(skip)) + ("\n" if skip else ""), encoding="utf-8")
-        print(f"เขียน {f}: {', '.join(sorted(skip)) if skip else '(ว่าง)'}")
+        f.write_text("\n".join(skip) + ("\n" if skip else ""), encoding="utf-8")
+        print(f"เขียน {f}: {', '.join(skip) if skip else '(ว่าง)'}")
         return 0
 
     print(__doc__)
