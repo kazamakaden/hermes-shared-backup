@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # gate.sh — ด่านตรวจก่อนส่งงาน: ตัวเลข/ภาษาเพี้ยน (check_output) + คำฟุ่มเฟือยไทย (check_style_th)
 # ไม่แก้ check_output.py เพราะไฟล์นั้นถูก pin ใน host_exec manifest (แก้แล้ว bridge พังทันที)
+# ทุกครั้งที่เรียกจะบันทึกลง growth/style_gate.jsonl เพื่อวัดภายหลังว่าด่านนี้มีประโยชน์จริงไหม
 # usage: bin/gate.sh "ข้อความ" --nums 3 --nums 67
 #        bin/gate.sh --file research/x.md --nums 12
 set -uo pipefail
 SH="$(cd "$(dirname "$0")/.." && pwd)"
-FILE=""; TEXT=()
-args=("$@"); i=0
+FILE=""; TEXT=(); args=("$@"); i=0
 while [ $i -lt ${#args[@]} ]; do
   case "${args[$i]}" in
     --nums) i=$((i + 2)) ;;
@@ -16,10 +16,11 @@ while [ $i -lt ${#args[@]} ]; do
 done
 RC=0
 python3 "$SH/bin/check_output.py" "$@" || RC=1
-if [ -n "$FILE" ]; then
-  python3 "$SH/bin/check_style_th.py" --file "$FILE" || RC=1
-elif [ ${#TEXT[@]} -gt 0 ]; then
-  python3 "$SH/bin/check_style_th.py" "${TEXT[@]}" || RC=1
-fi
+SRC="${FILE:-text}"; SRC="${SRC#"$SH"/}"
+python3 "$SH/bin/check_style_th.py" ${FILE:+--file "$FILE"} ${TEXT[@]+"${TEXT[@]}"} > /tmp/_style.out 2>&1 || RC=1
+cat /tmp/_style.out
+SFAIL=$(grep -c '^  บรรทัด' /tmp/_style.out || true)
+printf '{"ts":"%s","rc":%d,"style":%d,"src":"%s"}\n' "$(date -Iseconds)" "$RC" "${SFAIL:-0}" "$SRC" \
+  >> "$SH/growth/style_gate.jsonl"
 if [ $RC -eq 0 ]; then echo "GATE: PASS"; else echo "GATE: FAIL"; fi
 exit $RC
