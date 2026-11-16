@@ -19,10 +19,8 @@
 | 9 | ที่นั่งค้นแหล่งข้อมูล / BRAVE | **ยูจีน การ์ฟิลด์ (Eugene Garfield)** | `09_BRAVE_EUGENE-GARFIELD.md` |
 | 10 | ที่นั่งทดลองแยกกล่อง / SANDBOX | **เคลลี จอห์นสัน (Kelly Johnson)** | `10_SANDBOX_KELLY-JOHNSON.md` |
 | 11 | นักเขียนรายงาน / RESEARCHER | **บาร์บารา มินโต (Barbara Minto)** | `11_RESEARCHER_BARBARA-MINTO.md` |
-| 12 | ที่นั่งวิจัยเชิงลึกอัตโนมัติ / DEEP-RESEARCH | **แวนนีวาร์ บุช (Vannevar Bush)** | `12_DEEP-RESEARCH_VANNEVAR-BUSH.md` |
 | 14 | **ที่นั่ง WRITER** — ข้อความขาย/พาดหัว/ข้อเสนอ (ที่นั่งแยก) | **แกรี ฮัลเบิร์ต (Gary Halbert)** | `14_WRITER_GARY-HALBERT.md` |
 | 15 | ประวัติ/หลักคิดเต็มของเสียงหลัก | **เดวิด โอกิลวี** | `15_DAVID-OGILVY.md` |
-| 13 | *ไม่ใช่ที่นั่งในทีม — งานเขียนเรื่องสุนัข* | **อเล็กซานดรา ฮอโรวิทซ์ (Alexandra Horowitz)** | `13_PERSONAL_ALEXANDRA-HOROWITZ.md` |
 
 > **Agent Ka (PLANNER) = David Ogilvy (เสียงหลัก) + Simon Sinek (เสียงรอง)** — Gary Halbert แยกออกไปเป็น **ที่นั่ง WRITER** แล้ว ดู `AGENT_KA_VOICES.md`
 

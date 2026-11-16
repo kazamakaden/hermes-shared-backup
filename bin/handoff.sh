@@ -15,7 +15,7 @@ done
 # --- kill-switch: ห้ามใช้ engine ที่จ่ายเงิน (Kamin: free only) ---
 if [ "${PAID_DISABLED:-0}" = "1" ]; then
   case "$ENGINE" in
-    dsh|dsh-pro|deepseek*)
+    dsh|dsh-pro|deepseek*|samba)
       echo "[handoff] BLOCKED: $ENGINE เป็น engine จ่ายเงิน (PAID_DISABLED=1) -> ใช้ตัวฟรี" >&2
       exit 7 ;;
   esac
@@ -118,6 +118,14 @@ PYOR
     [ -n "${CF_ACCOUNT_ID:-}" ] && [ -n "${CF_API_TOKEN:-}" ] || { echo "CF creds missing" >&2; exit 4; }
     cd "$WORKDIR" || exit 2
     timeout "${CF_TIMEOUT:-180}" python3 /root/hermes_shared/bin/cf_engine.py "$ORDER" 2>&1 | tee "$LOG"
+    ;;
+  samba)
+    # SambaNova Cloud (จ่ายเงิน) — probe 16 พ.ย. 2026: matrix 22/22 · agent 3 ขั้น PASS · 0.7-1.9s/งาน
+    if [ -z "${SAMBANOVA_API_KEY:-}" ] && [ ! -f "$(dirname "$0")/../kb/samba.key" ] && [ ! -f /root/hermes_shared/kb/samba.key ]; then
+      echo "SAMBANOVA_API_KEY missing (วางที่ /root/hermes_shared/kb/samba.key)" >&2; exit 4
+    fi
+    cd "$WORKDIR" || exit 2
+    timeout "${SAMBA_TIMEOUT:-240}" python3 "$(dirname "$0")/samba_engine.py" "$ORDER" 2>&1 | tee "$LOG"
     ;;
   dsh|dsh-pro)
     command -v dsh >/dev/null || { echo "dsh not found" >&2; exit 3; }

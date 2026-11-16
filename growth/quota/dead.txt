@@ -1,2 +1,2 @@
-gemini|2026-11-15 429 daily quota (RESOURCE_EXHAUSTED)
-deepseek|2026-11-15 Kamin สั่งปิดวันนี้ (ประหยัด token)
+deepseek|2026-11-16 2026-11-16 Kamin: peak 2x -> deepseek rest, ทีมใช้ฟรีเท่านั้น
+gemini|2026-11-16 429 RESOURCE_EXHAUSTED 16 พ.ย. 14:00 ICT โควตารายวันหมด

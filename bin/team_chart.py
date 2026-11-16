@@ -19,7 +19,6 @@ SEATS = [
     ("09", "BRAVE", "ค้นเว็บให้ทีมวิจัย", "Brave Search API", "active", "เครื่องมือ"),
     ("10", "SANDBOX", "รัน/ทดสอบใน container", "Docker", "active", "เครื่องมือ"),
     ("11", "RESEARCHER", "เขียนรายงานไทย + อ้างอิง", "gemini → groq → deepseek", "active", "งานวิจัย"),
-    ("12", "DEEP-RESEARCH", "ทีม 3 บท: ค้น(MCP) → เขียน → ตรวจ", "exa MCP 0.5s / parallel 1.3s → deepseek", "active", "งานวิจัย"),
     ("14", "WRITER", "พาดหัว · ข้อเสนอ · ข้อความขาย", "groq → gemini", "active", "งานเบา"),
 ]
 
@@ -45,7 +44,7 @@ def write_md(path):
     L = []
     L.append("# TEAM INFO — ทีม Agent Ka (ข้อมูลจริง 15 พ.ย. 2026)\n")
     L.append(f"- **ที่นั่งทีมทั้งหมด:** {len(SEATS) - extra} (ใช้งาน **{active}** · ปลด **{retired}** · ปิด **{blocked}**)")
-    L.append(f"- **บทเพิ่มที่ไม่นับเป็นที่นั่ง:** {extra}" + (" (PERSONAL ถูกปลด 15 พ.ย. 2026 ตามคำสั่ง Kamin)" if extra == 0 else " (PERSONAL — เขียนเรื่องสุนัข)"))
+    L.append("- **บทเสริมนอกทีม:** ไม่มี — ปลดครบแล้ว (OPENROUTER 15 พ.ย. · DEEP-RESEARCH และ PERSONAL/บทนักเขียนเรื่องสุนัข 16 พ.ย. 2026)")
     nc = len(list((SH / "agents").glob("*.md")))
     L.append(f"- **การ์ดรายบุคคล:** {nc} ไฟล์ใน `agents/` (รวม engine cards E_CER/E_CF/E_ZAI และ H01/H02)")
     L.append("- **ทีมย่อย:** TEAM CODING + TEAM RESEARCH · PLANNER ใช้ร่วมกัน")
@@ -147,7 +146,7 @@ def write_html(path):
   <div class="grid">{''.join(cards)}</div>
   <h2>การแบ่งชั้นงาน (60% จ่าย / 40% ฟรี)</h2>
   <div class="tiers">{tier_cards}</div>
-  <h2 style="margin-top:20px">ทีมย่อยของ DEEP-RESEARCH (4 บท ทำงานต่อกัน)</h2>
+  <h2 style="margin-top:20px">ขั้นตอนงานวิจัยของ RESEARCHER (ค้น → เขียน → ตรวจ)</h2>
   <div class="subs">
     <div class="sub"><b>SEARCHER · exa MCP</b><span class="m">web_search_exa</span><span>0.43–0.76s · 8 แหล่ง · ฟรี</span></div>
     <div class="sub"><b>SEARCHER · parallel MCP</b><span class="m">web_search</span><span>0.77–0.89s · 10 แหล่ง · ฟรี</span></div>

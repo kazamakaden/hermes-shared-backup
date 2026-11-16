@@ -7,7 +7,8 @@
 | ที่นั่ง | RESEARCHER |
 | โมเดลที่ผูก | gemini(research.py) |
 | หน้าที่ | เขียนรายงานไทยพร้อมอ้างอิง |
-| Engine / Model | bin/research.py: gemini → groq → openrouter |
+| Engine / Model | bin/research.py: gemini → groq → cf (openrouter ปลดแล้ว) |
+| Searcher | exa_mcp + parallel_mcp (ฟรี ไม่มีคีย์ · 10-18 แหล่ง/รอบ) ผ่าน `bin/deep_team.py` |
 | บท (role line) | `role = Researcher (gemini(research.py)) — ขึ้นด้วยคำตอบ จัดกลุ่มด้วยตรรกะ หนุนด้วยหลักฐาน ไม่ฝังประเด็นไว้ท้ายเรื่อง` |
 | สถานะทดสอบ | ทดสอบจริง: research/team-roster-13.report.md 8,495 chars / 72 บรรทัด / engine=gemini |
 

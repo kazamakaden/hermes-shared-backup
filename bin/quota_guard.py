@@ -24,7 +24,7 @@ LIMIT = {
 USD_LIMIT = {
     "deepseek": float(os.environ.get("DEEPSEEK_DAILY_USD", "0.50")),
     "novita": float(os.environ.get("NOVITA_DAILY_USD", "0.02")),
-    "samba": float(os.environ.get("SAMBANOVA_DAILY_USD", "0.02")),
+    "samba": float(os.environ.get("SAMBANOVA_DAILY_USD", "0.10")),   # HEAD CODING: งานโค้ดใหญ่ ~$0.001-0.008/งาน
 }
 BLOCK_AT = float(os.environ.get("BLOCK_AT", "0.8"))
 WARN_AT = float(os.environ.get("WARN_AT", "0.7"))

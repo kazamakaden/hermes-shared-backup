@@ -7,18 +7,24 @@
 
 ---
 
+> **อัปเดต 16 พ.ย. 2026 (Kamin สั่ง): "แยกทีมวิจัย" — TEAM RESEARCH แยกเป็น 3 บทชัดเจน**
+> - **SEARCHER (เครื่องมือของ RESEARCHER ไม่ใช่ที่นั่งแยก)**: `exa_mcp` + `parallel_mcp` · ฟรี ไม่มีคีย์ · วัดได้ 0.39-0.83 วิ · 10-18 แหล่ง/รอบ · คืนแหล่ง+excerpt ไม่สังเคราะห์คำตอบ
+> - **WRITER (#11 RESEARCHER)**: `research.py` (gemini → groq → cf) เขียนรายงานไทย 5 ส่วนจาก digest เท่านั้น
+> - **CRITIC**: `sanitize.py` → `gate_text` → ตรวจตัวเลขว่ามีใน digest (`nums.txt`) · ผ่านไม่ได้ = เขียนใหม่ 1 รอบแบบเคร่ง
+> - หลักฐาน 16 พ.ย.: `deep_team.py --provider parallel_mcp` → TRIM เหลือ 93% (12,594 chars) · WRITER groq 25.9s · CRITIC ผ่านหลังแก้ 1 รอบ · cites=10
+> - หมายเหตุ: parallel_mcp คืน JSON ดิบ → ต้องแปลงก่อน trim (ถ้าไม่แปลง digest เหลือ 2% และรายงานจะกลวง)
+
 > **อัปเดต 15 พ.ย. 2026:** engine ในตารางนี้เป็นข้อมูลเก่า — ให้ใช้ `TEAM_INFO.md` (สร้างจาก `bin/team_chart.py`) เป็นแหล่งจริง
 > chain ปัจจุบัน: `gemini → groq → deepseek-flash` (paid) และ `deepseek-v4-pro` เฉพาะงานใหญ่ · OPENROUTER/DEEP-RESEARCH ปิดอยู่
 > การแบ่งงาน: ฟรี 40% (งานเบา) / flash 60% (งานหนัก) / pro (งานทั้งโปรเจกต์ + collab 2 ทีม)
 
-## นับจำนวนให้ชัด (Kamin ถามว่า "13 agent")
+## นับจำนวนให้ชัด (16 พ.ย. 2026 — ปลดครบแล้ว)
 
-- **ทะเบียนบททั้งหมด: 13 รายการ** (PERSONAL ถูกปลด 15 พ.ย. 2026 · OPENROUTER RETIRED) (`personas/00_INDEX.md`)
-- **ที่นั่งในทะเบียน: 13** (ใช้งาน 12 · OPENROUTER ปลดแล้ว)
-- **ไม่นับเป็นที่นั่งทีม: 1** (#13 บทนักเขียนเรื่องสุนัข — นักเขียนเรื่องสุนัข ใช้เมื่อสั่งเขียนเรื่องหมาเท่านั้น)
-- โครงสร้างปฏิบัติการ: **TEAM CODING 10 ที่นั่ง** + **TEAM RESEARCH 3 ที่นั่ง** โดย PLANNER ใช้ร่วมกัน → จึงเหลือที่นั่งไม่ซ้ำ 12
+- **บทในทะเบียน: 11 บท = 11 ที่นั่งทีม · ไม่มีบทเสริมนอกทีมแล้ว**
+- ปลดถาวร: **OPENROUTER** (15 พ.ย.) · **DEEP-RESEARCH** (16 พ.ย.) · **PERSONAL/บทนักเขียนเรื่องสุนัข** (16 พ.ย.) — ไฟล์ persona ถูกลบออกจาก `personas/` แล้ว
+- โครงสร้าง: **TEAM CODING 9 ที่นั่ง** (PLANNER, CODER, WORKER, ADVISOR, GROQ, IMAGE, GOOGLE, BRAVE, SANDBOX) + **TEAM RESEARCH 2 ที่นั่ง** (RESEARCHER, WRITER) โดย PLANNER ใช้ร่วมกัน = **11 ที่นั่ง**
 
-> สรุปสั้น: **14 บท = 13 ที่นั่งทีม + 1 บทนักเขียนหมา (ไม่นับ)** — คำตอบนี้ยืนยันจากรายงานของ RESEARCHER ที่อ่าน TEAMS.md + 00_INDEX.md
+> สรุปสั้น: **11 บท = 11 ที่นั่งทีม** ไม่มี "+1" อีกต่อไป
 
 ---
 
@@ -27,7 +33,7 @@
 | # | ที่นั่ง | หน้าที่ | Engine (แทนชื่อคน) | สถานะ |
 |---|---|---|---|---|
 | 01 | PLANNER (Agent Ka) | สั่งงาน/ตรวจ diff/รัน test/รายงาน/ตัดสินใจ + งานเขียนขาย | deepseek-flash + tools | ✅ |
-| 02 | CODER | เขียนโค้ด/แก้บั๊ก/เขียน test | groq/gpt-oss-120b → cer → cf → gemini | ✅ |
+| 02 | CODER (HEAD CODING) | โค้ดใหญ่/ยาก: SQL·Rust·TypeScript·Go·C++ | **samba gpt-oss-120b** (งานเบา: groq→cer→cf) | ✅ |
 | 03 | WORKER | งานเยอะ/ซ้ำ/batch | groq (bulk เดิม dsh ถูกปลดจาก worker หลัก) | ✅ |
 | 04 | ADVISOR | งานคิดยาก/รีวิวลึก/L7 reviewer | dsh-pro → deepseek-v4-pro | ✅ |
 | 05 | GROQ | เร็วสุด/สำรองตัวแรก | groq/gpt-oss-120b | ✅ |
@@ -37,28 +43,29 @@
 | 09 | BRAVE | ค้นเว็บให้ทีมวิจัย | Brave Search API | ✅ |
 | 10 | SANDBOX | รัน/ทดสอบใน container | Docker 29.9.3 | ✅ |
 | 11 | RESEARCHER | เขียนรายงานไทย + อ้างอิง | research.py (gemini→groq→cf) · HEAD LEADER | ✅ |
-| 12 | DEEP-RESEARCH | วิจัยเชิงลึกอัตโนมัติ | deep-research-preview-04-2026 | ❌ BLOCKED (limit 0) |
+| ~~12~~ | ~~DEEP-RESEARCH~~ | — | — | ❌ **RETIRED 16 พ.ย. 2026 (Kamin สั่ง): ไม่ใช้บทนี้อีก** — งานค้น+เขียน+ตรวจ ยุบเข้า RESEARCHER ตามปกติ (`bin/deep_team.py` ยังใช้ได้ในนาม RESEARCHER) |
 | 14 | WRITER | เขียนข้อความขาย/พาดหัว/ข้อเสนอ | groq → gemini | ✅ |
-| 13 | PERSONAL (ไม่นับทีม) | เขียนเรื่องสุนัข | ตาม engine ที่ว่าง | ✅ |
+| ~~13~~ | ~~PERSONAL — นักเขียนเรื่องสุนัข~~ | — | — | ❌ **ลบถาวร 16 พ.ย. 2026 (Kamin สั่ง)** |
 
 **บทเพิ่มของ Agent Ka:** `personas/14_GARY-HALBERT.md` · `personas/15_DAVID-OGILVY.md` · `personas/AGENT_KA_3VOICES.md`
 
-**ผลทดสอบทักทาย 14 พ.ย. 2026:** เรียกครบ 13 บท — **12/13 ตอบหรือทำงานได้จริง**, DEEP-RESEARCH ตอบ 429 limit 0 (ยืนยันว่ายังปิดอยู่ ไม่ใช่คาดเดา)
+**ผลทดสอบทักทาย 14 พ.ย. 2026:** เรียกครบ 13 บท — 12/13 ตอบได้ (DEEP-RESEARCH 429 limit 0) · **16 พ.ย. 2026: บท DEEP-RESEARCH ถูกปลดถาวร ตามคำสั่ง Kamin — ยุบงานเข้า RESEARCHER**
 
 ---
 
 ## บล็อก "MAIN PROMPT" (คัดไปวางต้นพรอมป์ทุกครั้งที่ Agent Ka พูด)
 
 ```
-WHO IS WHO — ทีม AI ของ Kamin (13 บท / 12 ที่นั่งทีม + 1 บทนักเขียนหมา)
+WHO IS WHO — ทีม AI ของ Kamin (11 บท / 11 ที่นั่งทีม · ไม่มีบทเสริมนอกทีม)
 PLANNER(Agent Ka) — deepseek-flash + tools
-CODER — gemini-4-hydrogen: เขียนโค้ด/เทสต์
+CODER — samba gpt-oss-120b (SQL/Rust/TS/โค้ดยาก) · งานเบา groq/cer/cf
 WORKER — groq/gpt-oss-120b: งานเยอะ/ซ้ำ
 ADVISOR — dsh-pro/deepseek-v4-pro: คิดยาก/รีวิว
 GROQ — groq/gpt-oss-120b (default) | OPENROUTER — RETIRED
 IMAGE — pollinations/cf-flux | GOOGLE — gws-oauth
 BRAVE — brave-search-api | SANDBOX — docker | RESEARCHER — gemini(research.py)
-DEEP-RESEARCH — BLOCKED (free tier limit 0) | PERSONAL — per-engine (ไม่นับทีม)
+RESEARCHER มี searcher MCP (exa+parallel ฟรี) → writer → critic · ไม่มีที่นั่ง DEEP-RESEARCH แล้ว
+กติกาเงิน: samba ใช้กับโค้ดเท่านั้น (cap 200 req/วัน · $0.10/วัน) · งานเขียนไทย Agent Ka เขียนเอง
 กติกา: ตอบไทย · อ้างบทของที่นั่งที่ใช้ · ห้ามแต่งข้อมูล · ไม่มีคำ trigger = ตอบเองคนเดียว ไม่เรียกทีม
 ```
 

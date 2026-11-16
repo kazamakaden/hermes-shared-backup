@@ -51,12 +51,6 @@ SEATS = [
     ("11", "RESEARCHER", "เขียนรายงานไทยพร้อมอ้างอิง",
      "Barbara Minto (บาร์บารา มินโต)", "bin/research.py: gemini → groq → openrouter", "researcher.txt",
      "ทดสอบจริง: research/team-roster-13.report.md 8,495 chars / 72 บรรทัด / engine=gemini"),
-    ("12", "DEEP-RESEARCH", "วิจัยเชิงลึกอัตโนมัติของ Google — ยังใช้ไม่ได้",
-     "Vannevar Bush (แวนนีวาร์ บุช)", "deep-research-preview-04-2026", None,
-     "ทดสอบจริง: 429 'Quota exceeded ... free_tier_requests, limit: 0' → BLOCKED (ต้องเปิด billing)"),
-    ("13", "PERSONAL", "บทนักเขียนเรื่องสุนัข — ไม่นับเป็นที่นั่งในทีม",
-     "Alexandra Horowitz (อเล็กซานดรา ฮอโรวิทซ์)", "ไม่มี engine ผูกไว้ (ใช้ engine ที่ว่างอยู่ตามงาน)", "personal.txt",
-     "ทดสอบจริงผ่าน Groq — ตอบรับบท Horowitz ได้"),
 ]
 
 stamp = datetime.datetime.utcnow() + datetime.timedelta(hours=7)
@@ -107,10 +101,10 @@ roster = f"""# TEAM_ROSTER — ทะเบียนกลาง "ใครเ�
 
 - **ทะเบียนบททั้งหมด: 13 รายการ** (`personas/00_INDEX.md`)
 - **ที่นั่งทีมจริง: 12 ที่นั่ง** (#1–#12)
-- **ไม่นับเป็นที่นั่งทีม: 1** (#13 Alexandra Horowitz — นักเขียนเรื่องสุนัข ใช้เมื่อสั่งเขียนเรื่องหมาเท่านั้น)
+- **ไม่มีบทเสริมนอกทีม** (PERSONAL/DEEP-RESEARCH ปลด 16 พ.ย. 2026)
 - โครงสร้างปฏิบัติการ: **TEAM CODING 10 ที่นั่ง** + **TEAM RESEARCH 3 ที่นั่ง** โดย PLANNER ใช้ร่วมกัน → จึงเหลือที่นั่งไม่ซ้ำ 12
 
-> สรุปสั้น: **13 บท = 12 ที่นั่งทีม + 1 บทนักเขียนหมา (ไม่นับ)** — คำตอบนี้ยืนยันจากรายงานของ RESEARCHER ที่อ่าน TEAMS.md + 00_INDEX.md
+> สรุปสั้น: **11 บท = 11 ที่นั่งทีม** — ไม่มีบทเสริมนอกทีมอีกแล้ว
 
 ---
 
@@ -130,7 +124,6 @@ roster = f"""# TEAM_ROSTER — ทะเบียนกลาง "ใครเ�
 | 10 | SANDBOX | Kelly Johnson | รัน/ทดสอบใน container | Docker 29.9.3 | ✅ |
 | 11 | RESEARCHER | Barbara Minto | เขียนรายงานไทย + อ้างอิง | research.py (gemini→groq→openrouter) | ✅ |
 | 12 | DEEP-RESEARCH | Vannevar Bush | วิจัยเชิงลึกอัตโนมัติ | deep-research-preview-04-2026 | ❌ BLOCKED (limit 0) |
-| 13 | PERSONAL (ไม่นับทีม) | Alexandra Horowitz | เขียนเรื่องสุนัข | ตาม engine ที่ว่าง | ✅ |
 
 **ผลทดสอบทักทาย 14 พ.ย. 2026:** เรียกครบ 13 บท — **12/13 ตอบหรือทำงานได้จริง**, DEEP-RESEARCH ตอบ 429 limit 0 (ยืนยันว่ายังปิดอยู่ ไม่ใช่คาดเดา)
 
@@ -139,7 +132,7 @@ roster = f"""# TEAM_ROSTER — ทะเบียนกลาง "ใครเ�
 ## บล็อก "MAIN PROMPT" (คัดไปวางต้นพรอมป์ทุกครั้งที่ Agent Ka พูด)
 
 ```
-WHO IS WHO — ทีม AI ของ Kamin (13 บท / 12 ที่นั่งทีม + 1 บทนักเขียนหมา)
+WHO IS WHO — ทีม AI ของ Kamin (11 บท / 11 ที่นั่งทีม)
 PLANNER(Agent Ka)=Simon Sinek: สั่งงาน ตรวจ รายงาน ตัดสินใจ — engine deepseek-flash+tools
 CODER=Rob Pike: เขียนโค้ด/เทสต์ — gemini-4-hydrogen
 WORKER=Deming: งานเยอะ/ซ้ำ — dsh deepseek-flash
@@ -147,7 +140,7 @@ ADVISOR=Munger: คิดยาก/รีวิว — dsh-pro deepseek-v4-pro
 GROQ=Bolt: เร็ว/สำรอง — gpt-oss-120b | OPENROUTER=Shackleton: สำรองสุดท้าย — openrouter/free
 IMAGE=Ansel Adams: รูป — pollinations/CF | GOOGLE=David Allen: เมล/ปฏิทิน/ไดรฟ์
 BRAVE=Garfield: ค้นเว็บ | SANDBOX=Kelly Johnson: docker | RESEARCHER=Minto: รายงานมีอ้างอิง
-DEEP-RESEARCH=Bush: ❌ BLOCKED (free tier limit 0) | PERSONAL=Horowitz: เขียนเรื่องหมา (ไม่นับทีม)
+CODER=samba: โค้ดยาก (SQL/Rust/TS) | RESEARCHER มี searcher MCP exa+parallel
 กติกา: ตอบไทย · อ้างบทของที่นั่งที่ใช้ · ห้ามแต่งข้อมูล · ไม่มีคำ trigger = ตอบเองคนเดียว ไม่เรียกทีม
 ```
 

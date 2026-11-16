@@ -1,0 +1,2 @@
+{"ts": "2026-11-16 06:55", "slug": "state1", "searcher": "both", "writer": "groq", "cites": "18", "nums": "119", "status": "FAIL", "note": "trim=13339chars"}
+{"ts": "2026-11-16 06:56", "slug": "state2", "searcher": "both", "writer": "groq", "cites": "18", "nums": "128", "status": "FAIL", "note": "trim=13123chars"}
