@@ -51,7 +51,7 @@ _Use with `spec/HOUSE_RULES.md` §6 (Deliverables) · updated 16 Nov 2026_
 - Never write "guaranteed", "risk-free", "100% accurate" without a test that proves it.
 
 ## 7) Before you send
-1. `python3 bin/check_output.py --file <file> --nums <allowed>` must print PASS.
+1. `bash bin/gate.sh --file <file> --nums <allowed>` must print `GATE: PASS` (numbers + Thai filler words).
 2. Read it aloud; every sentence you stumble on gets rewritten.
 3. Re-check names, numbers and file paths against the source once.
 4. End with: did / got / stuck / next.
