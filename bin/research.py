@@ -83,6 +83,31 @@ def openrouter(prompt):
                         key, env("OPENROUTER_MODEL") or "openrouter/free", prompt, 170)
 
 
+def script_engine(name, script, prompt, timeout=240):
+    """เรียก engine ที่มีสคริปต์อยู่แล้ว (cer/cf) — รับ prompt ทางไฟล์ คืนเฉพาะ stdout
+    ทั้งสองสคริปต์พิมพ์ metadata ลง stderr จึงไม่ต้องกรอง """
+    here = pathlib.Path(__file__).resolve().parent
+    arg = pathlib.Path(f"/tmp/research_{name}_{os.getpid()}.md")
+    arg.write_text(prompt, encoding="utf-8")
+    try:
+        p = subprocess.run(["python3", str(here / script), str(arg)],
+                           capture_output=True, text=True, timeout=timeout)
+    finally:
+        arg.unlink(missing_ok=True)
+    out = (p.stdout or "").strip()
+    if p.returncode != 0 or not out:
+        raise RuntimeError(f"{name} exit={p.returncode} " + (p.stderr or "empty").strip()[-200:])
+    return out
+
+
+def cer(prompt):
+    return script_engine("cer", "cerebras_engine.py", prompt)
+
+
+def cf(prompt):
+    return script_engine("cf", "cf_engine.py", prompt)
+
+
 def curl_json(url, key, body, timeout):
     """POST JSON คืน (dict, sec) — curl เพราะ urllib ค้างบน VPS นี้"""
     t0 = time.time()
@@ -151,7 +176,7 @@ def deepseek(prompt):
     return out["choices"][0]["message"]["content"].strip()
 
 
-ENGINES = [("gemini", gemini), ("groq", groq), ("deepseek", deepseek)]  # openrouter ถูกปลด
+ENGINES = [("gemini", gemini), ("groq", groq), ("cer", cer), ("cf", cf), ("deepseek", deepseek)]
 
 
 def main():
@@ -191,6 +216,12 @@ def main():
             continue
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(text, encoding="utf-8")
+        # นับโควตาจริง: ไม่มีบรรทัดนี้ ตัวเลขใน quota_guard จะเป็น 0 ตลอดและเพดานรายวันไม่เคยทำงาน
+        try:
+            subprocess.run(["python3", str(pathlib.Path(__file__).resolve().parent / "quota_guard.py"),
+                            "add", name], capture_output=True, text=True, timeout=30)
+        except Exception:                                  # noqa: BLE001 - การนับห้ามทำให้งานล้ม
+            pass
         print(f"report: {out} (engine={name}, {len(text)} chars, {text.count(chr(10))} lines)")
         return
     raise SystemExit("all researcher engines failed: " + " | ".join(errors))

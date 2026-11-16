@@ -6,7 +6,9 @@
 usage:
   python3 bin/deep_team.py --q "คำถาม" [--provider parallel_mcp|exa_mcp] [--slug deep1]
 """
-import argparse, datetime, json, pathlib, re, subprocess, sys, time
+import argparse, datetime, json, os, pathlib, re, subprocess, sys, time
+
+MAX_REWRITES = int(os.environ.get("MAX_REWRITES", "2"))   # จำนวนรอบเขียนใหม่สูงสุดเมื่อ critic ไม่ผ่าน
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -168,32 +170,43 @@ def main():
     nums = {t.replace(",", "") for t in re.findall(r"\d+(?:[.,]\d+)*", digest.read_text(encoding="utf-8"))} | {"0", "1", "2", "3", "4", "5"}
     nf = SH / "research" / f"{slug}.nums.txt"
     nf.write_text(" ".join(sorted(nums)), encoding="utf-8")
-    # sanitize ก่อนตรวจ: ลบอักขระต่างประเทศ + คำเปรียบเทียบ → ลด retry ที่ไม่จำเป็น
-    san = subprocess.run([sys.executable, str(SH / "bin" / "sanitize.py"), str(SH / "research" / f"{slug}.report.md"), "--write"],
-                         capture_output=True, text=True)
-    if "แก้" in (san.stdout or ""):
-        print("[3/3 CRITIC] sanitize ก่อนตรวจ: " + san.stdout.strip().splitlines()[-1][:70])
-    gt = subprocess.run([sys.executable, str(SH / "bin" / "gate_text.py"), str(SH / "research" / f"{slug}.report.md")],
-                        capture_output=True, text=True)
-    cr = subprocess.run([sys.executable, str(SH / "bin" / "critic_run.py"), str(SH / "research" / f"{slug}.report.md"),
-                         "--nums-file", str(nf)], capture_output=True, text=True)
-    if '"verdict": "PASS"' not in cr.stdout and "number not allowed" in cr.stdout:
-        why = "ตัวเลข/คำเปรียบเทียบ/อักขระ" if "number not allowed" in cr.stdout else ("คำเปรียบเทียบ" if "comparative" in cr.stdout else "อักขระต่างประเทศหรือรูปแบบ")
-        print(f"[3/3 CRITIC] ไม่ผ่าน ({why}) → เขียนใหม่รอบเดียวแบบเคร่ง")
-        write_brief(brief, "เขียนรายงานวิจัยภาษาไทย 5 ส่วน สั้นกระชับ: (1) สรุป 3 บรรทัด (2) ข้อค้นพบ 4 ข้อ "
-                         "(3) ตัวเลขที่พบ (คัดลอกตัวเลขจาก digest ตามเดิมเท่านั้น ห้ามคำนวณใหม่ ห้ามปัดเศษ) "
-                         "(4) ข้อจำกัด (5) แหล่งอ้างอิง URL 3 แหล่งขึ้นไป "
-                         "ถ้าตัวเลขใดไม่ปรากฏใน digest ให้เขียนว่าไม่พบข้อมูล ห้ามเดา\n", encoding="utf-8")
-        dur2, eng2, body2, err2 = host_run(brief.name, digest.name, f"{slug}.report.md")
-        if body2:
-            cr = subprocess.run([sys.executable, str(SH / "bin" / "critic_run.py"), str(SH / "research" / f"{slug}.report.md"),
-                                 "--nums-file", str(nf)], capture_output=True, text=True)
-    verdict = "PASS" if '"verdict": "PASS"' in cr.stdout else "FAIL"
-    print(f"[3/3 CRITIC] gate_text={gt.stdout.strip().split(':')[0]} · critic={verdict} · cites={len(urls)}")
+    def check():
+        """sanitize → gate_text → critic (ทำทุกครั้งหลังเขียน ไม่ว่าจะรอบแรกหรือรอบเขียนใหม่)"""
+        subprocess.run([sys.executable, str(SH / "bin" / "sanitize.py"),
+                        str(SH / "research" / f"{slug}.report.md"), "--write"],
+                       capture_output=True, text=True)
+        g = subprocess.run([sys.executable, str(SH / "bin" / "gate_text.py"), str(SH / "research" / f"{slug}.report.md")],
+                           capture_output=True, text=True)
+        c = subprocess.run([sys.executable, str(SH / "bin" / "critic_run.py"), str(SH / "research" / f"{slug}.report.md"),
+                            "--nums-file", str(nf)], capture_output=True, text=True)
+        return g, c
 
-    log = f"deep_team:{slug} search={a.provider} search_sec={sec} urls={len(urls)} engine={eng} writer_sec={dur} critic={verdict}"
+    STRICT = ("เขียนรายงานวิจัยภาษาไทย 5 ส่วน สั้นกระชับ: (1) สรุป 3 บรรทัด (2) ข้อค้นพบ 4 ข้อ "
+              "(3) ตัวเลขที่พบ (คัดลอกตัวเลขจาก digest ตามเดิมเท่านั้น ห้ามคำนวณใหม่ ห้ามปัดเศษ ห้ามแปลงเป็นเปอร์เซ็นต์) "
+              "(4) ข้อจำกัด (5) แหล่งอ้างอิง URL 3 แหล่งขึ้นไป "
+              "ถ้าตัวเลขใดไม่ปรากฏใน digest ให้เขียนว่าไม่พบข้อมูล ห้ามเดา\n")
+
+    gt, cr = check()
+    rewrites = 0
+    while '"verdict": "PASS"' not in cr.stdout and rewrites < MAX_REWRITES:
+        rewrites += 1
+        why = ("ตัวเลขที่ไม่มีในแหล่ง" if "number not allowed" in cr.stdout
+               else "คำเปรียบเทียบ" if "comparative" in cr.stdout else "รูปแบบ/อักขระ")
+        print(f"[3/3 CRITIC] ไม่ผ่าน ({why}) → เขียนใหม่รอบ {rewrites}/{MAX_REWRITES}")
+        write_brief(brief, STRICT)
+        dur2, eng2, body2, err2 = host_run(brief.name, digest.name, f"{slug}.report.md")
+        if not body2:
+            print("  เขียนใหม่ไม่ได้ผล:", str(err2)[:120])
+            break
+        eng = eng2 or eng
+        gt, cr = check()
+    verdict = "PASS" if '"verdict": "PASS"' in cr.stdout else "FAIL"
+    print(f"[3/3 CRITIC] gate_text={gt.stdout.strip().split(':')[0]} · critic={verdict} · cites={len(urls)} · rewrite={rewrites}")
+
+    log = (f"deep_team:{slug} search={a.provider} search_sec={sec} urls={len(urls)} engine={eng} "
+           f"writer_sec={dur} critic={verdict} rewrite={rewrites}")
     subprocess.run([sys.executable, str(SH / "bin" / "order_log.py"), "add", "--slug", slug, "--seat", "RESEARCHER",
-                    "--engine", eng, "--attempts", "0", "--tests", f"urls={len(urls)} critic={verdict}",
+                    "--engine", eng, "--attempts", str(rewrites), "--tests", f"urls={len(urls)} critic={verdict}",
                     "--note", log], capture_output=True, text=True)
     state_add(slug, a.provider, eng, len(urls), len(nums), verdict, f"trim={len(digest.read_text(encoding='utf-8'))}chars")
     print(f"[files] research/{slug}.report.md · digest research/{slug}.nums.txt")

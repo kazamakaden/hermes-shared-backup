@@ -1,2 +1,2 @@
-deepseek|2026-11-16 2026-11-16 Kamin: peak 2x -> deepseek rest, ทีมใช้ฟรีเท่านั้น
-gemini|2026-11-16 429 RESOURCE_EXHAUSTED 16 พ.ย. 14:00 ICT โควตารายวันหมด
+deepseek|PERMANENT Kamin 16 พ.ย.: ทีมใช้ฟรีเท่านั้น (deepseek พัก / peak 2x)
+gemini|2026-11-17 429 RESOURCE_EXHAUSTED free tier 20/day

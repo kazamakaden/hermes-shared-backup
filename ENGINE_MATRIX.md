@@ -68,3 +68,11 @@
 - **เครดิต $100** (ทำแบบสอบถาม ไม่ใช้บัตร) ใช้กับ **sandbox/compute** ตามเอกสาร
 - **LLM API ของ Novita** (ตัวตอบคำถาม) **ยังคิดเงิน** $0.30 in / $1.20 out ต่อ 1M = เท่า DeepSeek
 ⇒ ถ้าพี่จะเอา เราได้ **ที่รันเทสต์ฟรี** ไม่ได้ "สมองเพิ่ม" — ผมยังไม่แนะนำให้เสียเวลาสมัคร เว้นแต่ Docker บน VPS จะตัน
+
+## อัปเดต 17 พ.ย. 2026 (Agent Ka) — chain ของ TEAM RESEARCH เปลี่ยน
+- `bin/research.py` ENGINES = **gemini → groq → cer → cf → deepseek**
+  - เพิ่ม `cer` (cerebras_engine.py) และ `cf` (cf_engine.py) เป็น fallback ฟรี
+  - ทดสอบจริง: ตัด gemini/groq/deepseek → `engine=cer` 2.1s · ตัดเพิ่ม cer → `engine=cf` 13.6s · critic PASS ทั้งคู่
+- `deepseek` ถูกตั้ง `PERMANENT` ใน `growth/quota/dead.txt` (ตามกฎใช้ฟรีเท่านั้น)
+- `dead.txt` ลงวันที่ = หมดอายุเองเที่ยงคืน ICT · ใช้ `quota_guard.py dead <engine> <reason> [--permanent]` ห้ามแก้มือ
+- งานขนานให้ใช้ `bin/team_parallel.sh <topics.txt> 2` (คิวสูงสุด 2 · 5 งานพร้อมกันเดิมทำ groq ชน TPM)

@@ -8,9 +8,23 @@ usage:
 ลิมิต: GEMINI_DAILY_LIMIT=20 · GROQ_DAILY_LIMIT=300 · DEEPSEEK_DAILY_USD=0.50 · BLOCK_AT=0.8 · WARN_AT=0.7
 เก็บที่ growth/quota/<YYYY-MM-DD>.json (รีเซ็ตเองเมื่อขึ้นวันใหม่)
 """
-import json, os, pathlib, sys, datetime
+import json, os, pathlib, re, sys, datetime
 
-BASE = pathlib.Path("/shared/growth/quota") if pathlib.Path("/shared").is_dir() else pathlib.Path("/root/hermes_shared/growth/quota")
+DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
+
+def _base():
+    """เลือกโฟลเดอร์โควตาให้ทั้ง host และ sandbox ชี้ไฟล์เดียวกัน
+    - บน host: /root/hermes_shared/growth/quota คือของจริง (host มี /shared เป็นโฟลเดอร์อื่น ห้ามใช้)
+    - ใน sandbox: /shared คือ bind mount ของ /root/hermes_shared (ส่วน /root/hermes_shared ใน container เป็นสำเนาเก่า)
+    """
+    in_container = pathlib.Path("/.dockerenv").exists()  # ห้ามใช้ /workspace: host ก็มีโฟลเดอร์นี้
+    if in_container and pathlib.Path("/shared").is_dir():
+        return pathlib.Path("/shared/growth/quota")
+    live = pathlib.Path("/root/hermes_shared/growth/quota")
+    return live if live.parent.is_dir() else pathlib.Path("/shared/growth/quota")
+
+
+BASE = _base()
 QUOTA_ROOT = BASE.parent  # ให้ patch ฝั่ง host อ่านไฟล์เดียวกัน
 LIMIT = {
     "gemini": int(os.environ.get("GEMINI_DAILY_LIMIT", "20")),
@@ -19,6 +33,8 @@ LIMIT = {
     # engine ที่สมัครใหม่: ยังไม่ขึ้น chain จนกว่าจะชนะ matrix — แต่คุมเพดานไว้ล่วงหน้าแล้ว
     "novita": int(os.environ.get("NOVITA_DAILY_LIMIT", "100")),
     "samba": int(os.environ.get("SAMBANOVA_DAILY_LIMIT", "200")),
+    "cer": int(os.environ.get("CEREBRAS_DAILY_LIMIT", "100")),
+    "cf": int(os.environ.get("CF_DAILY_LIMIT", "200")),
     "dsh-pro": 10 ** 9, "dsh": 10 ** 9,
 }
 USD_LIMIT = {
@@ -55,6 +71,28 @@ def used(d, eng):
 
 def usd(d, eng):
     return d.get(f"{eng}_usd", 0) or 0
+
+
+def dead_active():
+    """คืน (engine ที่ยังตายจริง, บรรทัดที่หมดอายุ) จาก growth/quota/dead.txt
+    รูปแบบบรรทัด: <engine>|<YYYY-MM-DD หรือ PERMANENT> <เหตุผล>
+    กติกา: มีวันที่ที่ไม่ใช่วันนี้ = หมดอายุ (โควตารายวันคืนสถานะเอง) · ไม่มีวันที่ = ตายถาวรจนสั่งแก้
+    """
+    dead_f = BASE / "dead.txt"
+    if not dead_f.is_file():
+        return set(), []
+    live, stale = set(), []
+    for ln in dead_f.read_text(encoding="utf-8").splitlines():
+        ln = ln.strip()
+        if not ln or "|" not in ln:
+            continue
+        eng, rest = ln.split("|", 1)
+        m = DATE_RE.search(rest)
+        if m and m.group(0) != day():
+            stale.append(ln)
+            continue
+        live.add(eng.strip())
+    return live, stale
 
 
 def pct(eng, d):
@@ -100,6 +138,19 @@ def main():
         print(f"{eng}: {used(d, eng)} ครั้ง ({p*100:.0f}%) → {s}")
         return 0 if s != "STOP" else 3
 
+    if cmd == "dead":
+        # dead <engine> <เหตุผล> [--permanent] : บันทึกว่า engine ตายวันนี้ (หมดอายุเองเที่ยงคืน ICT)
+        reason = " ".join(sys.argv[3:]).strip() or "-"
+        tag = "PERMANENT" if "--permanent" in reason else day()
+        reason = reason.replace("--permanent", "").strip() or "-"
+        dead_f = BASE / "dead.txt"
+        old = [ln for ln in (dead_f.read_text(encoding="utf-8").splitlines() if dead_f.is_file() else [])
+               if ln.split("|", 1)[0].strip() != eng]
+        old.append(f"{eng}|{tag} {reason}")
+        dead_f.write_text("\n".join(old) + "\n", encoding="utf-8")
+        print(f"dead.txt: {eng} -> {tag} {reason[:60]}")
+        return 0
+
     if cmd == "status":
         print(f"วันนี้ {day()} · เกณฑ์: เตือน {WARN_AT*100:.0f}% · ตัด {BLOCK_AT*100:.0f}%")
         rows = []
@@ -118,9 +169,11 @@ def main():
     if cmd == "skipfile":
         skip = {e for e in set(list(LIMIT) + list(USD_LIMIT)) if state(e, d)[0] == "STOP"}
         # merge dead list (429/ปิดตามสั่ง) — ไม่งั้น research.py จะยิง engine ที่ตายแล้วซ้ำทุกรอบ
-        dead_f = BASE / "dead.txt"
-        if dead_f.is_file():
-            skip |= {ln.split("|", 1)[0].strip() for ln in dead_f.read_text(encoding="utf-8").splitlines() if ln.strip()}
+        live, stale = dead_active()
+        skip |= live
+        if stale:
+            print("หมดอายุ dead " + str(len(stale)) + " รายการ (คืนสถานะแล้ว): "
+                  + ", ".join(x.split("|", 1)[0] for x in stale))
         skip = sorted(skip)
         f = BASE / "skip.txt"
         f.write_text("\n".join(skip) + ("\n" if skip else ""), encoding="utf-8")
