@@ -52,6 +52,12 @@ def main():
     if icons and labels == 0:
         bad.append(f"มีไอคอน {icons} ตัวแต่ไม่มี aria-label เลย")
 
+    if not re.search(r"@media[^{]*max-width", css):
+        bad.append("ไม่มี @media (max-width…) — มือถือจะแตก (ต้องมี breakpoint)")
+    inline = len(re.findall(r'\sstyle="', html))
+    if inline > 3:
+        bad.append(f"inline style {inline} จุด (เกิน 3) — ย้ายเข้า CSS class")
+
     if not re.search(r"<h1\b", html):
         bad.append("ไม่มี <h1>")
     if "lang=" not in html:
