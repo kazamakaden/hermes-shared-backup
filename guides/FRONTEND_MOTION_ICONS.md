@@ -2,8 +2,7 @@
 _อัปเดต 16 พ.ย. 2026 · ตรวจโดย Agent Ka · ทุกคำสั่งติดตั้งด้านล่างตรวจจากเอกสารทางการแล้ว_
 
 ## 1) กติกาเหล็ก 4 ข้อ
-1. **ทุก hover/focus ต้องมี transition** — ไม่มีข้อยกเว้น (ปุ่ม, ลิงก์, การ์ด, ไอคอน)
-2. **ไอคอนที่สื่อการกระทำต้องขยับ** ตอน hover/press (เช่น download, send, bell, chevron)
+1. **ทุก hover/focus ต้องมี transition** — ไม่มีข้อยกเว้น (ปุ่ม, ลิงก์, การ์ด, ไอคอน) · ไอคอนที่สื่อการกระทำต้องขยับตอน hover/press (download, send, bell, chevron)
 3. **ห้ามให้ animation เป็นช่องทางเดียว** ในการบอกสถานะ — ต้องมีข้อความ/ไอคอน/`aria-live` กำกับ
 4. **ทุก animation ต้องมีคู่ `prefers-reduced-motion: reduce`** ที่ยุบเหลือ opacity
 
@@ -87,9 +86,8 @@ export function ActionButton({ label }: { label: string }) {
 - [ ] ระยะเวลา animation ตรงตารางข้อ 2 (ไม่เกิน 300 ms ยกเว้นงานฉลอง)
 - [ ] ไอคอนที่สื่อการกระทำ มี animation ตอน hover/press
 - [ ] มีบล็อก `prefers-reduced-motion` ในไฟล์ CSS
-- [ ] ไม่มี animation เล่นเองเกิน 2 อย่างต่อหน้า
+- [ ] ไม่มี animation เล่นเองเกิน 2 อย่างต่อหน้า · วัด CLS ≤ 0.1
 - [ ] ผ่าน `npx tsc --noEmit` และ `npm run build`
-- [ ] วัด CLS ≤ 0.1
 
 ## 8) แหล่งอ้างอิง
 - NN/g ผ่าน learnhypersheets — https://learnhypersheets.com/en/learn/ui-ux/microinteractions-animation
