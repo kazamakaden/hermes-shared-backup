@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="th" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<title>Quiet Luxury – Landing Page</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --bg:#faf9f7;
+  --text:#1c1a17;
+  --accent:#7a5c3e;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{font-family:system-ui;color:var(--text);background:var(--bg);line-height:1.6;}
+a{color:inherit;text-decoration:none;}
+.container{max-width:1120px;margin:auto;padding:0 1rem;}
+nav{
+  position:fixed;top:0;width:100%;background:rgba(255,255,255,.5);
+  backdrop-filter:blur(8px);transition:border 300ms;
+}
+nav.scrolled{border-bottom:1px solid #ddd;}
+nav .inner{display:flex;align-items:center;justify-content:space-between;height:64px;}
+nav .logo{font-weight:600;font-size:1.2rem;}
+nav ul{display:flex;gap:2rem;list-style:none;}
+nav a{font-size:.95rem;}
+nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+nav button{
+  background:var(--accent);color:#fff;padding:.5rem 1rem;
+  border:none;border-radius:4px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:.4rem;
+  transition:transform 150ms ease-out;
+}
+nav button:hover{transform:translateY(-2px);}
+nav button:active{transform:scale(.98);}
+nav button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+section{padding:96px 0;}
+section + section{padding-top:128px;}
+#hero{padding:160px 0 96px;}
+#features{margin-top:32px;}
+h1{font-size:2.5rem;margin-bottom:.5rem;}
+p{max-width:45ch;margin-bottom:1rem;}
+button, a.button{
+  background:var(--accent);color:#fff;padding:.6rem 1.2rem;
+  border:none;border-radius:4px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:.4rem;
+  transition:transform 150ms ease-out;
+}
+button:hover, a.button:hover{transform:translateY(-2px);}
+button:active, a.button:active{transform:scale(.98);}
+button:focus-visible, a.button:focus-visible{
+  outline:2px solid var(--accent);outline-offset:2px;
+}
+.icon{
+  width:1.2em;height:1.2em;stroke:currentColor;stroke-width:2;
+  fill:none;transition:transform 150ms ease-out;
+}
+.card{
+  background:#fff;padding:1.5rem;border-radius:8px;
+  box-shadow:0 2px 6px rgba(0,0,0,.05);
+  transition:transform 150ms ease-out,box-shadow 150ms ease-out;
+}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 12px rgba(0,0,0,.1);}
+.card:hover .icon{transform:translateY(-4px);}
+footer{background:#eee;padding:3rem 0;margin-top:96px;text-align:center;font-size:.9rem;}
+@media (prefers-reduced-motion:reduce){
+  *{transition:opacity 150ms linear !important;}
+  .icon{transform:none !important;opacity:.7;}
+}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <div class="container inner">
+    <div class="logo">Quiet Luxury</div>
+    <ul>
+      <li><a href="#hero">หน้าแรก</a></li>
+      <li><a href="#features">ผลิตภัณฑ์</a></li>
+      <li><a href="#footer">ติดต่อ</a></li>
+    </ul>
+    <button aria-label="สั่งซื้อเลย">
+      สั่งซื้อเลย
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l6 7-6 7"/></svg>
+    </button>
+  </div>
+</nav>
+
+<section id="hero" class="container">
+  <h1>สัมผัสความหรูหราแบบเงียบ</h1>
+  <p>คัดสรรวัสดุคุณภาพสูง ผสานกับดีไซน์เรียบง่าย เพื่อให้คุณได้สัมผัสประสบการณ์หรูหราโดยไม่ต้องพูดมาก</p>
+  <a href="#features" class="button">
+    สำรวจคอลเลกชัน
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l6 7-6 7"/></svg>
+  </a>
+  <a href="#details" class="button" style="background:none;color:var(--accent);margin-left:1rem;">
+    อ่านเพิ่มเติม
+  </a>
+</section>
+
+<section id="features" class="container">
+  <div style="display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
+    <div class="card">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15 8 22 9 17 14 18 21 12 18 6 21 7 14 2 9 9 8"/></svg>
+      <h2 style="margin-top:.8rem;">คุณภาพระดับพรีเมี่ยม</h2>
+      <p>วัสดุคัดสรรจากแหล่งผลิตที่เชื่อถือได้ เพื่อความทนทานและความงามที่ยาวนาน</p>
+    </div>
+    <div class="card">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>
+      <h2 style="margin-top:.8rem;">การออกแบบเรียบง่าย</h2>
+      <p>เส้นสายที่คมชัดและสัดส่วนที่สมดุล ทำให้ทุกชิ้นงานดูสง่างามโดยไม่ต้องตกแต่งเกินไป</p>
+    </div>
+    <div class="card">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C12 21 5 14 5 9a7 7 0 0114 0c0 5-7 12-7 12z"/></svg>
+      <h2 style="margin-top:.8rem;">รักในทุกรายละเอียด</h2>
+      <p>เราตระหนักถึงความสำคัญของทุกรายละเอียด ตั้งแต่การตัดเย็บจนถึงการบรรจุภัณฑ์</p>
+    </div>
+  </div>
+</section>
+
+<footer id="footer">
+  <div class="container">
+    © 2026 Quiet Luxury. สงวนลิขสิทธิ์ทุกประการ.
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>0);});
+</script>
+</body>
+</html>
