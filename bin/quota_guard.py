@@ -16,9 +16,16 @@ LIMIT = {
     "gemini": int(os.environ.get("GEMINI_DAILY_LIMIT", "20")),
     "groq": int(os.environ.get("GROQ_DAILY_LIMIT", "300")),
     "deepseek": int(os.environ.get("DEEPSEEK_DAILY_LIMIT", "500")),
+    # engine ที่สมัครใหม่: ยังไม่ขึ้น chain จนกว่าจะชนะ matrix — แต่คุมเพดานไว้ล่วงหน้าแล้ว
+    "novita": int(os.environ.get("NOVITA_DAILY_LIMIT", "100")),
+    "samba": int(os.environ.get("SAMBANOVA_DAILY_LIMIT", "200")),
     "dsh-pro": 10 ** 9, "dsh": 10 ** 9,
 }
-USD_LIMIT = {"deepseek": float(os.environ.get("DEEPSEEK_DAILY_USD", "0.50"))}
+USD_LIMIT = {
+    "deepseek": float(os.environ.get("DEEPSEEK_DAILY_USD", "0.50")),
+    "novita": float(os.environ.get("NOVITA_DAILY_USD", "0.02")),
+    "samba": float(os.environ.get("SAMBANOVA_DAILY_USD", "0.02")),
+}
 BLOCK_AT = float(os.environ.get("BLOCK_AT", "0.8"))
 WARN_AT = float(os.environ.get("WARN_AT", "0.7"))
 
