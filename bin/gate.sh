@@ -15,10 +15,14 @@ while [ $i -lt ${#args[@]} ]; do
   esac
 done
 RC=0
-python3 "$SH/bin/check_output.py" "$@" || RC=1
+case "$FILE" in
+  *.html|*.htm|*.css|*.js|*.ts|*.tsx|*.py|*.sh) : ;;      # ไฟล์โค้ด: ไม่ตรวจตัวเลข/คำพูด
+  *) python3 "$SH/bin/check_output.py" "$@" || RC=1 ;;
+esac
 SRC="${FILE:-text}"; SRC="${SRC#"$SH"/}"
 python3 "$SH/bin/check_style_th.py" ${FILE:+--file "$FILE"} ${TEXT[@]+"${TEXT[@]}"} > /tmp/_style.out 2>&1 || RC=1
 cat /tmp/_style.out
+[ -n "$FILE" ] && case "$FILE" in *.html|*.htm) python3 "$SH/bin/check_frontend.py" "$FILE" || RC=1 ;; esac
 SFAIL=$(grep -c '^  บรรทัด' /tmp/_style.out || true)
 printf '{"ts":"%s","rc":%d,"style":%d,"src":"%s"}\n' "$(date -Iseconds)" "$RC" "${SFAIL:-0}" "$SRC" \
   >> "$SH/growth/style_gate.jsonl"

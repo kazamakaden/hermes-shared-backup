@@ -82,7 +82,7 @@ export function ActionButton({ label }: { label: string }) {
 - focus ring ต้องมองเห็นตลอดเวลา (`focus-visible:ring-2 focus-visible:ring-offset-2`) · ห้ามใช้ flashing/strobe, parallax, autoplay video, infinite loop
 
 ## 7) เช็กลิสต์ก่อนส่งงานหน้าเว็บ
-- [ ] ทุก element ที่กดได้ มี hover + focus + active ครบ 3 สถานะ
+- [ ] `python3 bin/check_frontend.py <file.html>` ต้อง PASS (ตรวจ 7 ข้ออัตโนมัติ: hover/focus/active/reduce-motion/ms/autoplay/aria)
 - [ ] ระยะเวลา animation ตรงตารางข้อ 2 (ไม่เกิน 300 ms ยกเว้นงานฉลอง)
 - [ ] ไอคอนที่สื่อการกระทำ มี animation ตอน hover/press
 - [ ] มีบล็อก `prefers-reduced-motion` ในไฟล์ CSS
