@@ -1,0 +1,53 @@
+{
+ "fn": "parse_duration",
+ "cases": [
+  {
+   "arg": "90m",
+   "want": 5400
+  },
+  {
+   "arg": "1h30m",
+   "want": 5400
+  },
+  {
+   "arg": "45s",
+   "want": 45
+  },
+  {
+   "arg": "3h",
+   "want": 10800
+  },
+  {
+   "arg": "2d5h10m30s",
+   "want": 191430
+  },
+  {
+   "arg": "0s",
+   "want": 0
+  },
+  {
+   "arg": " 2h ",
+   "want": 7200
+  },
+  {
+   "arg": "",
+   "raises": "ValueError"
+  },
+  {
+   "arg": "30m1h",
+   "raises": "ValueError"
+  },
+  {
+   "arg": "1h30h",
+   "raises": "ValueError"
+  },
+  {
+   "arg": "1x",
+   "raises": "ValueError"
+  },
+  {
+   "arg": "1H",
+   "raises": "ValueError"
+  }
+ ]
+}
