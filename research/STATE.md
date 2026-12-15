@@ -1,3 +1,21 @@
 # SHARED STATE — RESEARCHER ↔ WRITER (auto-generated, อย่าแก้มือ)
-- 2026-11-16 06:56 · state2 · searcher=both · writer=groq · cites=18 · nums=128 · FAIL · trim=13123chars
-- 2026-11-16 06:55 · state1 · searcher=both · writer=groq · cites=18 · nums=119 · FAIL · trim=13339chars
+- 2026-11-17 00:55 · grit-04 · searcher=both · writer=cer · cites=18 · nums=74 · PASS · trim=13098chars
+- 2026-11-17 00:55 · grit-03 · searcher=both · writer=cer · cites=18 · nums=70 · PASS · trim=13063chars
+- 2026-11-17 00:54 · grit-02 · searcher=both · writer=cer · cites=17 · nums=36 · PASS · trim=13166chars
+- 2026-11-17 00:54 · grit-01 · searcher=both · writer=cer · cites=16 · nums=42 · PASS · trim=12960chars
+- 2026-11-16 23:42 · fix-check-01 · searcher=both · writer=groq · cites=19 · nums=33 · PASS · trim=13404chars
+- 2026-11-16 23:39 · appr-t2-05 · searcher=both · writer=cer · cites=18 · nums=35 · PASS · trim=13325chars
+- 2026-11-16 23:39 · appr-t2-05 · searcher=both · writer=cer · cites=18 · nums=38 · FAIL · trim=13330chars
+- 2026-11-16 23:39 · appr-t2-02 · searcher=both · writer=cf · cites=18 · nums=45 · PASS · trim=13400chars
+- 2026-11-16 23:39 · appr-t2-04 · searcher=both · writer=cer · cites=17 · nums=32 · PASS · trim=13196chars
+- 2026-11-16 23:39 · appr-t2-03 · searcher=both · writer=cer · cites=18 · nums=37 · PASS · trim=13265chars
+- 2026-11-16 23:39 · appr-t2-01 · searcher=both · writer=groq · cites=18 · nums=29 · PASS · trim=13455chars
+- 2026-11-16 23:36 · appr-par-05 · searcher=both · writer=gemini · cites=18 · nums=40 · PASS · trim=13282chars
+- 2026-11-16 23:35 · appr-par-04 · searcher=both · writer=cer · cites=17 · nums=33 · PASS · trim=13220chars
+- 2026-11-16 23:35 · appr-par-03 · searcher=both · writer=groq · cites=18 · nums=37 · PASS · trim=13241chars
+- 2026-11-16 23:35 · appr-par-02 · searcher=both · writer=groq · cites=18 · nums=34 · PASS · trim=13445chars
+- 2026-11-16 23:34 · appr-par-01 · searcher=both · writer=gemini · cites=18 · nums=34 · PASS · trim=13494chars
+- 2026-11-16 23:31 · fallback-cf · searcher=both · writer=cf · cites=18 · nums=41 · PASS · trim=13238chars
+- 2026-11-16 23:31 · fallback-test · searcher=both · writer=cer · cites=18 · nums=41 · PASS · trim=13238chars
+- 2026-11-16 23:27 · smokeq-01 · searcher=both · writer=gemini · cites=17 · nums=34 · FAIL · trim=13273chars
+- 2026-11-16 23:27 · smokeq-02 · searcher=both · writer=gemini · cites=17 · nums=42 · FAIL · trim=13225chars

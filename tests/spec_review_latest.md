@@ -1,44 +1,48 @@
 **บทสรุปผู้บริหาร**  
-- HOUSE_RULES.md กำหนดสแตคหลักของทีมเป็น **React + TypeScript** (frontend) และ **Rust + axum + sqlx** (backend) พร้อมกฎเข้มงวดเกี่ยวกับการใช้ `unwrap()` , `unsafe` และการตรวจสอบโค้ดด้วย `cargo clippy`/`ruff`/`eslint` [HOUSE_RULES.md]  
-- CPP_STACK.md ให้มาตรฐานการเขียน **C++20** พร้อมการบิลด์ด้วย CMake, lint ด้วย `clang‑tidy`/`cppcheck` และการทดสอบด้วย GoogleTest [CPP_STACK.md]  
-- มีความขัดแย้งในเรื่อง **ขอบเขตสแตคที่อนุญาต** (Rust vs C++) และการขาดกฎที่ครอบคลุม C++ ใน HOUSE_RULES ทำให้ผู้พัฒนาอาจสับสนเมื่อใช้ C++ ร่วมกับโปรเจกต์เดียวกัน  
+- HOUSE_RULES.md กำหนดสแตก Frontend React + TypeScript + Tailwind และ Backend Rust (axum) พร้อม SQLite → PostgreSQL เป็นเทคโนโลยีเดียวที่อนุญาต → ห้ามเพิ่ม dependency ที่ไม่จำเป็น  
+- CPP_STACK.md กำหนดมาตรฐานการพัฒนา C++20 (compiler ≥ GCC 11.1, Clang 13, MSVC 19.30) พร้อมกระบวนการ lint, test, coverage ≥ 80 % และข้อบังคับเกี่ยวกับ error‑handling, pointer, namespace ฯลฯ  
+- มีความขัดแย้งระหว่างไฟล์ : HOUSE_RULES ไม่อนุญาตให้ใช้ C++ เป็น backend แต่ CPP_STACK ให้รายละเอียดการพัฒนา C++20 → ต้องเลือกสแตกหรือปรับกฎให้สอดคล้อง  
 
 ---
 
 ### ข้อค้นพบสำคัญ  
 
-- **ขัดแย้งสแตค** – HOUSE_RULES ระบุ “Backend: **Rust (axum) + sqlx**” เท่านั้น ไม่ได้อธิบายหรืออนุญาตให้ใช้ C++ เป็น backend ขณะเดียวกัน CPP_STACK.md ให้มาตรฐาน C++20 สำหรับโค้ดที่อาจใช้ในโปรเจกต์เดียวกัน [HOUSE_RULES.md][CPP_STACK.md]  
-- **กฎการลินท์/ฟอร์แมตไม่สอดคล้อง** – HOUSE_RULES กำหนดให้ใช้ `cargo clippy`, `ruff`, `eslint` แต่ไม่ได้ระบุเครื่องมือสำหรับ C++ ส่วน CPP_STACK.md บังคับ `clang‑tidy`, `clang‑format`, `cppcheck` [HOUSE_RULES.md][CPP_STACK.md]  
-- **ขาดข้อกำหนดการทดสอบสำหรับ C++** – HOUSE_RULES มีขั้นต่ำ “≥3 `#[tokio::test]`” สำหรับ Rust แต่ไม่มีข้อกำหนดจำนวนหรือ coverage สำหรับ C++ ที่ระบุไว้ใน CPP_STACK.md (ต้อง ≥80 % coverage) [HOUSE_RULES.md][CPP_STACK.md]  
-- **ข้อกำหนดชื่อฟิลด์/สไตล์ที่ไม่สอดคล้อง** – HOUSE_RULES บังคับ `camelCase` สำหรับ TS และ `snake_case` สำหรับ DB/Rust, ส่วน CPP_STACK.md ไม่ได้กำหนดรูปแบบชื่อตัวแปร/ฟังก์ชัน จึงอาจทำให้โค้ดสองภาษาไม่มีมาตรฐานเดียวกัน [HOUSE_RULES.md]  
-- **ไม่มีการอ้างอิงตัวเลข/ราคา** – ทั้งสองไฟล์ไม่มีข้อมูลตัวเลขหรือราคาใด ๆ ที่ต้องอ้างอิงตามข้อ 5 ของ HOUSE_RULES [HOUSE_RULES.md]  
+- **สแตกที่อนุญาต** – HOUSE_RULES กำหนดให้ใช้ Rust (axum) + sqlx เป็น backend เท่านั้น [HOUSE_RULES.md]  
+- **ข้อห้ามใน Rust** – ห้าม `unwrap()/expect()` บนเส้นทางรับ input, `unsafe`, `console.log`/`print()` ฯลฯ [HOUSE_RULES.md]  
+- **มาตรฐาน C++20** – CPP_STACK ระบุเวอร์ชันคอมไพเลอร์ขั้นต่ำ, การบิลด์ด้วย CMake 3.20, การทดสอบด้วย GoogleTest ≥ 1.13 และต้องเปิด `-Wall -Wextra -Werror -pedantic` [CPP_STACK.md]  
+- **ข้อบังคับการจัดการ error** – C++ ต้องใช้ exception (หรือ `std::expected`) เป็นกลไกหลักและต้องใส่ comment ระบุชนิด exception [CPP_STACK.md]  
+- **ความต้องการด้าน test & coverage** – Rust ต้องมีอย่างน้อย 3 unit test (`#[tokio::test]`) [HOUSE_RULES.md] ; C++ ต้องมี coverage ≥ 80 % และ unit test ≥ 5 เคสต่อคลาส [CPP_STACK.md]  
+- **ความขัดแย้ง** – HOUSE_RULES ไม่กล่าวถึง C++ ในส่วนของสแตกและห้ามเพิ่ม dependency ใหม่โดยไม่ได้รับเหตุผล → การนำ CPP_STACK ไปใช้กับโปรเจกต์ที่ต้องปฏิบัติตาม HOUSE_RULES จะทำให้เกิดการขัดแย้ง [HOUSE_RULES.md] vs [CPP_STACK.md]  
 
 ---
 
 ### ตัวเลข / ราคา  
 
-- ไม่พบข้อมูลตัวเลขหรือราคาใน digest ทั้งสองไฟล์ [HOUSE_RULES.md][CPP_STACK.md]  
+- **C++ Compiler ขั้นต่ำ**: GCC ≥ 11.1, Clang ≥ 13.0, MSVC ≥ 19.30 [CPP_STACK.md]  
+- **CMake ขั้นต่ำ**: 3.20 [CPP_STACK.md]  
+- **GoogleTest ขั้นต่ำ**: 1.13 [CPP_STACK.md]  
+- **Coverage ขั้นต่ำ**: 80 % ของบรรทัดโค้ด [CPP_STACK.md]  
+- **Rust test ขั้นต่ำ**: ≥ 3 `#[tokio::test]` [HOUSE_RULES.md]  
+- **API response codes**: 200, 201, 404, 422, 500 [HOUSE_RULES.md]  
 
 ---
 
-### ข้อมูลที่ยังไม่ยืนยัน / ข้อขัดแย้ง  
+### ข้อมูลที่ยังไม่ยืนยัน หรือข้อขัดแย้ง  
 
-- **ความจำเป็นของ C++** – ไม่มีการอธิบายใน HOUSE_RULES.md ว่าโปรเจกต์ต้องใช้หรือไม่ต้องใช้ C++ จึงไม่แน่ใจว่าการรวม CPP_STACK.md เข้ากับโปรเจกต์นี้เป็นการขัดกันจริงหรือเป็นการเพิ่มสแตคเสริม [HOUSE_RULES.md][CPP_STACK.md]  
-- **การจัดการข้อผิดพลาด** – HOUSE_RULES ไม่ได้ระบุวิธีจัดการ error ใน Rust (ยกเว้นห้าม `unwrap()`/`expect()`), แต่ CPP_STACK.md กำหนดให้ใช้ exception หรือ `std::expected` สำหรับ C++ [HOUSE_RULES.md][CPP_STACK.md] – ความสอดคล้องของแนวทาง error handling ระหว่างสองภาษายังไม่ชัดเจน  
+- **ไม่มีข้อมูล** ใน HOUSE_RULES เกี่ยวกับการใช้ C++ หรือการกำหนดมาตรฐาน C++20 – ทำให้ไม่แน่ใจว่าองค์กรอนุญาตหรือห้ามใช้ C++ อย่างชัดเจน [HOUSE_RULES.md]  
+- **ขาดกฎ** ใน HOUSE_RULES ที่บังคับให้มีการตรวจสอบ code coverage หรือความต้องการของ unit test สำหรับภาษา C++ – จึงอาจทำให้การประเมินคุณภาพโค้ดของ C++ ไม่สอดคล้องกับข้อกำหนดของทีม [HOUSE_RULES.md] vs [CPP_STACK.md]  
 
 ---
 
 ### คำแนะนำเชิงปฏิบัติ  
 
-1. **กำหนดนโยบายสแตคที่ชัดเจน** – เพิ่มส่วนใน HOUSE_RULES.md ที่อธิบายว่า C++20 สามารถใช้ได้หรือไม่ (เช่น “Backend สามารถเขียนด้วย Rust หรือ C++20 ตามความต้องการของโมดูล”) เพื่อหลีกเลี่ยงความสับสน [HOUSE_RULES.md]  
-2. **รวมข้อกำหนด lint/format สำหรับ C++** – เพิ่มรายการเครื่องมือ `clang‑tidy`, `clang‑format`, `cppcheck` ลงในหัวข้อ 4 ของ HOUSE_RULES.md หรือสร้างไฟล์ RULES_Cpp.md แยกออกมา แล้วอ้างอิงใน HOUSE_RULES เพื่อให้ทุกคนตรวจสอบโค้ด C++ ด้วยมาตรฐานเดียวกัน [CPP_STACK.md]  
-3. **กำหนดเกณฑ์การทดสอบข้ามภาษา** – เพิ่มข้อกำหนดใน HOUSE_RULES.md ที่บังคับให้ทุกโค้ด (Rust หรือ C++) มี coverage ขั้นต่ำ ≥80 % และจำนวน test case ขั้นต่ำ (เช่น “Rust ≥3 test, C++ ≥5 test per public API”) เพื่อให้การรับรองคุณภาพเป็นมาตรฐานเดียวกัน [HOUSE_RULES.md][CPP_STACK.md]  
+1. **เลือกสแตกเดียว** – หากต้องปฏิบัติตาม HOUSE_RULES ให้ยุติการใช้ C++20 ในโปรเจกต์นี้ หรืออัปเดต HOUSE_RULES ให้รวมสแตก C++ พร้อมเงื่อนไขที่ชัดเจน (เช่น การ lint, coverage)  
+2. **เพิ่มกฎให้ครบ** – เพิ่มใน HOUSE_RULES ข้อกำหนดเกี่ยวกับ code coverage, จำนวน unit testขั้นต่ำ, และการจัดการ error สำหรับภาษาที่อาจเพิ่มเข้ามา (เช่น C++) เพื่อให้สเปกครบถ้วน [HOUSE_RULES.md]  
+3. **ทำเอกสารสอดคล้อง** – ทุกฟังก์ชัน public (Rust หรือ C++) ควรมี doc‑comment ตามมาตรฐานของแต่ละภาษา และต้องมีการตรวจสอบ lint/format ผ่าน CI (Rust → clippy + ruff/ESLint; C++ → clang‑tidy + clang‑format) [HOUSE_RULES.md] & [CPP_STACK.md]  
 
 ---
 
 ### แหล่งอ้างอิง  
 
-- HOUSE_RULES.md – กฎเหล็กของทีม (Rust/TS stack)  
-- CPP_STACK.md – มาตรฐานการเขียนโค้ด C++20  
-
-*หมายเหตุ: หากต้องการอ้างอิงเป็น URL จริง ให้แทนที่ชื่อไฟล์ด้วยลิงก์ที่เก็บไฟล์บน repository ของทีม*
+- HOUSE_RULES.md – กฎเหล็กของทีม (Frontend React + TS, Backend Rust + sqlx)  
+- CPP_STACK.md – มาตรฐานการเขียนโค้ด C++20 ของทีม Agent Ka

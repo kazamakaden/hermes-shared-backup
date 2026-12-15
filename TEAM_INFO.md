@@ -33,4 +33,4 @@
 
 `pick_mode` → `preflight` → `tier_route` → `critic_run` → `gate_text` → `sanitize` → `deliver.sh`
 
-_สร้างอัตโนมัติโดย `bin/team_chart.py` · 2026-11-16 05:53_
+_สร้างอัตโนมัติโดย `bin/team_chart.py` · 2026-11-17 00:48_
