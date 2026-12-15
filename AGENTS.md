@@ -65,3 +65,8 @@
   - ตรวจด้วย `python3 bin/check_order_std.py <order.md>` — ไม่ PASS ห้ามส่งงาน
   - แม่แบบ: `orders/_TEMPLATE.md` · `route.sh` ตรวจอัตโนมัติทุกครั้ง (เตือน; บล็อกถ้า `STRICT_ORDER=1`)
 - **FRONTEND (Kamin 16 พ.ย.):** kind `frontend|ui|css|html|react|vue|tailwind|landing` → **gemini-4-hydrogen** · ถ้า gemini ไม่ตอบ/ติด dead list → **deepseek-v4-pro อัตโนมัติ** (ไม่ใช่ groq)
+
+# BACKUP & RESTORE (15 ธ.ค. 2026 — VPS ปิด 25 ธ.ค.)
+- repo: `kazamakaden/hermes-shared-backup` (private) · master = /shared ทั้งหมด + `hermes/` (skills/sessions/config/cron/memories/dsh) · branch `state-db` = state.db.gz
+- เครื่องใหม่: clone repo → อ่าน `/shared/RESTORE.md` ทำตามข้อ 1-5
+- `.env` และ `dsh/bot/secrets.json` ไม่อยู่ใน git (Kamin เก็บสำเนาเอง)
