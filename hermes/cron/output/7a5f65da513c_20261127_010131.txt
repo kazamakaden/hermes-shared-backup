@@ -1,0 +1,43 @@
+Cronjob Response: World Impact Daily Brief (TH)
+(job_id: 7a5f65da513c)
+-------------
+
+@everyone 🌍 **WORLD IMPACT BRIEF — วันศุกร์ที่ 27 พ.ย. 2026**
+
+**1) ตลาดเด้งรับ "ภาษีเบากว่าคาด" — แต่จีนขู่ตอบโต้ และ truce เหลือ 6 สัปดาห์** (อัปเดต)
+ภาษี Section 301 14 ประเทศไม่มีผลทับซ้อนกับชุดเดือน ก.ค. ตลาดจึงมองผลกระทบจำกัด: STOXX 600 +1.8% (636.98) · Nikkei +1.6% · KOSPI +1.9% · TAIEX +1.4% · S&P/Nasdaq futures +0.5-0.7%
+จีนเรียก overcapacity ว่า "ข้ออ้างเท็จ" และขู่ใช้ "มาตรการจำเป็น" · ญี่ปุ่น/EU ค้านเป็นทางการ · สหรัฐฯ ต่อ truce กับจีนอีก 2 เดือน ถึง 10 ม.ค. 2027
+ทำไม: จุดตัดสินจริงคือ 10 ม.ค. — ถ้า truce หลุด ภาษีจีนกระโดดเป็น 40% ทับห่วงโซ่เอเชีย ขณะ core PCE สหรัฐฯ อยู่ที่ 3.3% แล้ว
+ตลาด: DXY 103.7 · EUR $1.097 · ทอง $3,570 (ต่ำสุดรอบปี, -8% พ.ย.)
+
+**2) เรือน้ำมัน 2 ลำชนทุ่นระเบิดใน Hormuz — หนึ่งเป็นซูเปอร์แทงเกอร์ 2 ล้านบาร์เรล** (อัปเดต)
+IRGC อ้างเรือแล่นนอกเส้นทางที่อนุญาตเหนือท่า Khasab (โอมาน) แล้วระเบิด/ไฟไหม้ · UKMTO แยกรายงานเหตุระเบิดใกล้เรือ west of Dubai
+ทำไม: การส่งออกอ่าวเปอร์เซียยังต่ำกว่า 22-24 ล้านบาร์เรล/วันก่อนสงครามมาก เหตุซ้ำ ๆ ดันเบี้ยประกันภัยเรือและค่าขนส่ง แม้ OPEC+/IEA มองเกินดุลปี 2027
+ตลาด: เบรนต์ ~$95-96 (+~1.5% วันที่ 3 ติด) · WTI $84.7
+
+**3) EU เลือก Pablo Hernández de Cos เป็นประธาน ECB คนต่อไป**
+ผู้นำ EU รับรองที่บรัสเซลส์ แทน Lagarde ที่ลง 7 ก.พ. 2027 · ยังต้องผ่าน EU Parliament และ Governing Council (คาดทางการ ธ.ค.)
+ทำไม: สัญญาณ "ต่อเนื่องนโยบาย" — ตลาดอ่านว่า ECB จะไม่รีบผ่อน ท่ามกลางเงินเฟ้อจากสงครามอิหร่านและต้นทุนหนี้รัฐบาลสูงของยุโรป · เป็นคนสเปนคนแรกที่คุม ECB
+
+**4) BOK ขึ้นดอกเบี้ยเป็น 3.25% — ปรับคาดการณ์ GDP 2027 ขึ้นเป็น 4.1%**
+ครั้งที่ 3 ของปี (สะสม +75bp) จากส่งออกชิป AI และเงินเฟ้อเหนือเป้า · GDP 2026 ปรับขึ้น 3.3%→3.9%, 2027 2.9%→4.1% (สูงสุดในรอบ 6 ปี) · มีเสียงค้าน 2/7
+ทำไม: เอเชียขึ้นดอกเบี้ยเพราะเศรษฐกิจแรง ไม่ใช่เงินเฟ้อซัพพลาย — ต่างจาก Fed ที่ขึ้นเพราะ PCE (price 96% สำหรับ +0.25% วันที่ 8-9 ธ.ค.)
+ตลาด: USD/KRW 1,343 · USD/JPY 159.35 หลัง Tokyo core CPI อ่อน — 160 คือเส้นที่ญี่ปุ่นเคยแทรกแซง 3 ครั้งในปีนี้
+
+**5) ยูเครน: เจรจาตันเรื่องดินแดน — รัสเซียเตรียมถล่มโครงข่ายไฟรอบใหม่**
+Kushner บอกคุย Putin แล้วเชื่อว่าอยากสงบ และยืนยันไม่ใช้ nuclear แต่ยอมรับติดเรื่องดินแดน · Zelensky เตือนรัสเซียเตรียมโจมตีพลังงาน/โลจิสติกส์ครั้งใหญ่ · มีแผนแลกตัวนักโทษครั้งใหญ่สุดของสงครามก่อนเทศกาล
+ทำไม: สันติภาพช้ากว่าที่ตลาดเคยคาด (ปิดดีลก่อน ม.ค.) → risk premium พลังงาน/ก๊าซยุโรปยังไม่คลาย
+
+**มุมมองวันนี้**
+• 29 พ.ย. OPEC+ เคาะโควตา 2027 — ถ้ายืนยันเพิ่มผลิต เบรนต์มีสิทธิ์ย้อนลง $88-90 แม้ Hormuz ยังเสี่ยง
+• ศุกร์นี้ตลาดสหรัฐฯ ปิดครึ่งวัน (1pm ET) สภาพคล่องบาง ราคาแกว่งง่าย
+• ทิศทาง: risk-on ชั่วคราวแต่เปราะ — ชนะเพราะข่าวภาษีไม่เลวร้าย ไม่ใช่เปลี่ยนเทรนด์; ของจริงคือ 10 ม.ค. (truce) และ Fed 8-9 ธ.ค.
+
+🔗 **แหล่งข่าว**
+1. https://www.reuters.com/world/china/global-markets-global-markets-2026-11-26/ | https://www.seattletimes.com/news/china-and-other-u-s-trading-partners-hit-back-at-trumps-new-tariff-plans/ | https://www.reuters.com/3fec1b0a85a0/world/china/trumps-new-tariffs-aim-prise-global-trade-chinas-grip-2026-11-26
+2. https://www.reuters.com/world/middle-east/irans-revolutionary-guards-say-two-oil-tankers-hit-sea-mines-near-omans-khasab-2026-11-26/ | https://www.centredaily.com/news/nation-world/national/article318262624.html
+3. https://apnews.com/article/d308b6cfbe6399b131255f2a678b10e4 | https://www.consilium.europa.eu/de/press/press-releases/2026/11/26/european-council-puts-forward-pablo-hernandez-de-cos-as-next-president-of-the-european-central-bank/
+4. https://www.bok.or.kr/eng/bbs/E0000634/view.do?nttId=11067086&menuNo=400423 | https://www.reuters.com/markets/asia/south-koreas-central-bank-resumes-tightening-with-quarter-point-hike-2026-11-26/ | https://www.tmgm.com/ms/analysis/market-news/article/japanese-yen-softens-after-soft-tokyo-core-cpi-inflation-data-202611270027
+5. https://apnews.com/article/122f7f187eea20d4d2b659692b4c4f1e | https://euromaidanpress.com/2026/11/26/ukraine-russia-could-hold-largest-prisoner-exchange-of-war/
+
+To stop or manage this job, send me a new message (e.g. "stop reminder World Impact Daily Brief (TH)").

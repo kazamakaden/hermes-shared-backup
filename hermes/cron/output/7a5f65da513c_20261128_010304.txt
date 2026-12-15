@@ -1,0 +1,44 @@
+Cronjob Response: World Impact Daily Brief (TH)
+(job_id: 7a5f65da513c)
+-------------
+
+@everyone 🌍 **WORLD IMPACT BRIEF — วันเสาร์ที่ 28 พ.ย. 2026**
+
+**1) S&P ประกาศทบทวนเครดิต AA ของ Nvidia ในทางลบ — แต่หุ้นโลกปิดสัปดาห์แรงสุดในรอบ 19 เดือน**
+S&P ตั้ง Nvidia เข้า CreditWatch negative จากปัญหา governance หลัง Jensen Huang ลาออกแล้วถูกดึงกลับโดยแรงกดดันทำเนียบขาว · ศุกร์: S&P 500 +1.6% (7,297) · Nasdaq +2.31% · สัปดาห์ +5.6% แรงสุดตั้งแต่ เม.ย. 2025
+ทำไม: Nvidia คือหัวใจของ circular financing ใน AI — เครดิตที่นี่ลากถึง neocloud/ดาต้าเซ็นเตอร์ · BOE เตือนหุ้น AI ยังแพง และหุ้นกู้ hyperscaler ปีนี้ทะลุ $305bn (~8% ของ IG ใหม่) ดัน real yield โลกขึ้น
+
+**2) Nvidia ระงับส่งเซิร์ฟเวอร์ AI เข้าไทย มาเลเซีย สิงคโปร์ อินโดนีเซีย**
+กฎ BIS ใหม่มีผล 19 พ.ย. ต้องขอไลเซนส์ · Nvidia สั่ง Dell/Supermicro หยุดออร์เดอร์ · คลาวด์มี 90 วัน (ถึงราว 17 ก.พ. 2027) พิสูจน์ว่าไม่มีลูกค้าจีน
+ทำไม: ปิดช่องเช่า GPU ผ่านดาต้าเซ็นเตอร์อาเซียน — กระทบแผนดาต้าเซ็นเตอร์ในไทยและห่วงโซ่ชิปทั้งภูมิภาคตรง ๆ
+
+**3) อ่าวเปอร์เซียยกระดับ: สหรัฐฯ ยิงเรือฝ่า blockade · อิหร่านลั่นไม่เปิด Hormuz · โดรนถล่มคูเวต**
+CENTCOM ยิง M/V Pacific Archer หลังออกจาก Bandar Abbas · ที่ปรึกษาผู้นำสูงสุดอิหร่าน: "จะไม่เปิด Hormuz และไม่ยอมให้ blockade คงอยู่" · โดรนโจมตีฐานทัพคูเวต เศษกระสุนจากการสกัดฆ่าช่างอิตาลีของ Rheinmetall 2 คน (พลเรือนยุโรปกลุ่มแรก) · Houthi ยิง Ras Tanura/Jazan
+ตลาด: เบรนต์ $95.44 (-1.2% วัน แต่ +3.1% สัปดาห์แรกในรอบเดือน) · WTI $83.08 · ANZ มองมีสิทธิ์แตะ $100 ถ้าซัพพลายตึงจริง
+
+**4) สหรัฐฯ กดดันอิรัก-เวเนซุเอลาให้ออกจาก OPEC ก่อนประชุมพรุ่งนี้**
+Reuters อ้าง 10 แหล่งข่าว: สหรัฐฯ หารือให้ทั้งคู่ออก และบล็อกค่า membership เวเนซุเอลา · มกุฎราชกุมารซัลมานต้องออกมาหยุดเรื่องเวเนซุเอลา · อิรักเจรจาขอเพิ่มเพดานผลิต
+ทำไม: OPEC เหลือ 11 สมาชิกหลัง UAE ออก — "risk of OPEC fracture" เป็นจริงขึ้น · Rystad คาดเกินดุล 5 ล้านบาร์เรล/วันปี 2027 · OPEC+ พรุ่งนี้ 20:00 น. ไทย คาดคงโควตา Q1
+
+**5) จีนส่ง "national team" อุ้มตลาด — หุ้นจีนพุ่งแรงสุดในรอบ 2 ปี**
+คณะรัฐมนตรี Li Qiang หนุน Central Huijin เป็น quasi-stabilization fund ครั้งแรกที่แถลงการณ์ใช้คำ "national team" · Shanghai +3.3% · CSI300 +4.2% · STAR50 +12% · ดัชนีเซมิ +16% · หยวนพลิกแข็ง
+ทำไม: ปักกิ่งวาง "put" ใต้ตลาดหลังหุ้นแตะ lows 16 เดือน — เงินไหลกลับ EM และสินค้าโภคภัณฑ์
+
+**6) Fed ขึ้นดอกเบี้ย 9 ธ.ค. ตลาดให้ 99% — ดอลลาร์สูงสุด 22 เดือน เยนจ่อ 160**
+PCE 3.3% + เศรษฐกิจแกร่ง · 10Y 4.90% · DXY 104.0 · USD/JPY 159.5 · Tokyo core CPI สูงสุด 16 เดือน หนุน BOJ ขึ้น ธ.ค.
+ตลาด: ทอง ~$3,650 (+~3% เด้งจาก lows รอบปี) · BTC ~$61.5k บวกสัปดาห์แรกใน 8 สัปดาห์
+
+**มุมมองวันนี้**
+• OPEC+ พรุ่งนี้: คงโควตา = เบรนต์เกาะ $93-95; เพิ่มผลิตจริง = ลง $88-90 แต่ Hormuz ยังเสี่ยง
+• สเปนเลือกตั้งวันอาทิตย์ (PP-Vox คาดได้เสียงข้างมาก) · ผลไต้หวันคืนนี้ = risk premium EU/ช่องแคบไต้หวัน · ทิศทาง risk-on เชิงเทคนิคแต่เปราะ ยังไม่ใช่เทรนด์ใหม่
+
+🔗 **แหล่งข่าว**
+1. https://www.kansas.com/news/business/article318273975.html | https://www.reuters.com/business/finance/bank-england-sees-growing-financial-risks-ai-borrowing-surges-2026-11-26/ | https://www.kaohooninternational.com/markets/595525
+2. https://www.reuters.com/world/asia-pacific/nvidia-halts-chip-shipments-southeast-asia-ft-reports-2026-11-26/
+3. https://www.reuters.com/business/energy/brent-trades-near-months-high-mideast-conflict-threatens-supply-2026-11-27/ | https://www.al-monitor.com/originals/2026/11/us-disables-ship-trying-leave-iran-tehran-vows-confront-blockade | https://www.aljazeera.com/news/2026/11/27/italians-killed-in-kuwait-why-is-iran-denying-responsibility
+4. https://www.reuters.com/business/energy/us-pushed-venezuela-iraq-consider-leaving-opec-sources-say-2026-11-27/ | https://www.reuters.com/business/energy/opec-set-keep-oil-production-targets-steady-first-quarter-sources-say-2026-11-27/
+5. https://www.reuters.com/markets/europe/china-stocks-shoot-up-after-beijing-vows-support-2026-11-27/ | https://www.reuters.com/world/china-strengthen-defense-against-imported-risks-capital-markets-2026-11-27/
+6. https://www.kansascity.com/news/business/article318273670.html | https://www.eoption.com/market-review-november-27-2026/ | https://sg.finance.yahoo.com/news/bitcoin-recovers-61-5k-set-062257549.html
+7. (จับตา) https://www.reuters.com/world/europe/spains-snap-election-why-it-matters-who-might-win-2026-11-26/ | https://www.reuters.com/world/china/taiwan-votes-key-local-elections-china-looks-2026-11-28/
+
+To stop or manage this job, send me a new message (e.g. "stop reminder World Impact Daily Brief (TH)").

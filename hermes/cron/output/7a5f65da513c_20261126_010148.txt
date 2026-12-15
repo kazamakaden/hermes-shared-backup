@@ -1,0 +1,49 @@
+Cronjob Response: World Impact Daily Brief (TH)
+(job_id: 7a5f65da513c)
+-------------
+
+@everyone 🌍 **WORLD IMPACT BRIEF — วันพฤหัสบดีที่ 26 พ.ย. 2026**
+
+**1) ภาษี Section 301 ประกาศแล้ว 14 ประเทศ — ไทย "ไม่เกิน 18%"**
+USTR เสนอภาษี: จีน +20% · เวียดนาม 35% · อินเดีย 25% · ไทย/อินโด/มาเลย์/บังกลาเทศ/กัมพูชา ≤18% · EU/ญี่ปุ่น/เกาหลี/ไต้หวัน/สวิส คงเพดาน 15% (เม็กซิโก/นอร์เวีย ยังไม่มี)
+ทำไม: ยังเป็นแค่ "ข้อเสนอ" ไม่มีผลบังคับใช้ — รับฟังความเห็นถึง 5 ม.ค. 2027 พิจารณา 25 ม.ค. แต่เป็นการวางโครงภาษีถาวรแทนชุดที่ศาลฎีกาตีตก และกดดันให้ไทยเร่งเจรจาก่อนต้นปี
+ตลาด: MSCI World -0.5% · KOSPI -6.2% · TAIEX -4.8%
+
+**2) PCE ต.ค. 3.8% / core 3.3% สูงสุดรอบ 3 ปี — Fed ขึ้นดอกเบี้ย ธ.ค. แทบแน่นอน**
+FedWatch 97% สำหรับ +0.25% วันที่ 8-9 ธ.ค. สู่ 4.00-4.25%
+ทำไม: ต้นทุนกู้แพงขึ้นทั่วโลก ดอลลาร์แข็งกดค่าเงินเอเชีย และเป็นเหตุผลหลักที่หุ้นเทคถูกขาย
+ตลาด: US10Y 4.86% (-7bp, ลด 8 วันติด) · DXY 103.7 · ทอง $3,574 (+0.5% หลังหลุด $3,500 ชั่วคราว) · S&P 7,182.78 (-0.25%) · Nasdaq 23,585.80 (-0.62% หลังร่วง 4.6% ระหว่างวัน) · Dow +0.33%
+
+**3) Nasdaq เข้าเขตตลาดหมี — Anthropic หลุดราคา IPO, Nvidia ถูกหั่นเครดิต**
+Nasdaq -20% จากยอด ต.ค. · SOX -50% จาก มิ.ย. · VIX +60% ใน พ.ย. · S&P Global ใส่ Nvidia เป็น CreditWatch Negative
+ทำไม: ตลาดเริ่มไม่เชื่อตัวเลขกำไร AI ขณะต้นทุนดอกเบี้ยสูง — ถ้า data-center ชะลอ จะลามทั้งห่วงโซ่ชิปเอเชีย
+ตลาด: เงินโรเทตเข้า value/defensive · BTC ~$60.2k
+
+**4) ฮูตียิงโรงกลั่น Ras Tanura + ย่านการเงินริยาด — น้ำมันเด้ง**
+อ้างโจมตีโรงกลั่นใหญ่สุดของซาอุฯ (550k bpd) และ KAFD (เจ็บ 11 คน) · ซาอุฯ ถล่ม Hodeidah ซ้ำ · กระสุนตกท่าเรือ Jazan · Hormuz มีเรือชนทุ่นระเบิดอีก
+ทำไม: เป้าเลื่อนมาโรงกลั่น/ท่าเรือส่งออกโดยตรง ซ้อนกับช่องแคบที่ยังปิด — เบรนต์ขึ้นทั้งที่โลกกำลังจะเกินดุลน้ำมัน
+ตลาด: Brent $90.64 (+2.1%) · WTI $83.68 (+2%)
+
+**5) ญี่ปุ่น: เงินเฟ้อบริการ 4.2% สูงสุดตั้งแต่ 1990 — JGB ยาวถูกขาย**
+ประมูล 40 ปี bid-to-cover 2.63 (จาก 3.10) · ตลาดยัง price BOJ ขึ้นเป็น 1.5% ธ.ค. · เยน 159.2/$
+ทำไม: ญี่ปุ่นถือพันธบัตรรัฐบาลรายใหญ่สุดของโลก — ดอกเบี้ยยาวพุ่งดันต้นทุนกู้ทั่วโลกและเสี่ยง carry trade unwind อีกรอบ
+ตลาด: Nikkei วันนี้ +1.2% (เด้งเทคนิคหลัง -2.8% เมื่อวาน)
+
+**6) ยูเครน: สหรัฐฯ ไม่ส่งทหาร/ไม่ตั้งฐาน — Kyiv ยังไม่เห็นเอกสาร**
+Kushner/Witkoff เร่งปิดดีลก่อน ม.ค. · ยูเครนเปิดแนวรบใหม่ ยิงโดรนเรือรบรัสเซียที่ลิเบีย (นายทหารลิเบียเสียชีวิต 2)
+ทำไม: guarantee แบบ Article 5 ที่ไม่มีกำลังทหาร = ตลาดมองสันติภาพเปราะ risk premium พลังงานยุโรปยังไม่คลาย
+
+**มุมมองวันนี้**
+• ตลาดสหรัฐฯ ปิด Thanksgiving คืนนี้ (สภาพคล่องบาง) — จับตา BOK วันนี้ (คาด +0.25% → 3.25%) และท่าทีจีนตอบภาษี
+• 29 พ.ย. OPEC+ ชี้ขาดน้ำมัน: ถ้ายืนยันเพิ่มผลิต เบรนต์มีสิทธิ์ย้อนลงต่ำกว่า $88 แม้ฮูตียังยิง
+• ทิศทางหลัก: risk-off แบบแกว่ง — ภาษียังไม่บังคับใช้ และ Fed ขึ้นดอกเบี้ยถูก price ไปแล้ว จึงเห็นเด้งสลับขาย
+
+🔗 **แหล่งข่าว**
+1. https://www.reuters.com/world/china/us-proposes-new-tariffs-14-trading-partners-fight-excess-factory-capacity-2026-11-25/ | https://www.flexport.com/blog/ustr-proposes-section-301-tariffs-on-14-economies/
+2. https://www.cnbc.com/2026/11/25/pce-inflation-report-october-2026.html
+3. https://www.reuters.com/business/global-markets-risks-analysis-graphic-pix-2026-11-25/ | https://www.reuters.com/business/anthropics-slide-tests-wall-streets-lofty-bets-future-ai-profits-2026-11-25/
+4. https://www.reuters.com/world/middle-east/yemens-houthis-say-they-attacked-saudi-oil-refinery-riyadh-financial-district-2026-11-25/ | https://www.aljazeera.com/news/liveblog/2026/11/25/iran-war-live-houthis-threaten-saudi-ports-over-coalitions-hodeidah-order
+5. https://economictimes.indiatimes.com/markets/us-stocks/news/japan-bond-yield-curve-steepens-as-markets-reassess-boj-rate-hike-path/articleshow/136151873.cms | https://www.bloomberg.com/news/articles/2026-11-25/japan-40-year-bond-sale-sees-weaker-demand-than-12-month-average-mwvkr2jb
+6. https://kyivindependent.com/exclusive-us-rules-out-troops-military-bases-in-ukraine-under-post-war-security-guarantees-falling-short-of-kyivs-expectations/ | https://apnews.com/article/mideast-israel-gaza-ukraine-libya-israel-november-25-2026-6995de4ee91278459742a359eeb7439e
+
+To stop or manage this job, send me a new message (e.g. "stop reminder World Impact Daily Brief (TH)").

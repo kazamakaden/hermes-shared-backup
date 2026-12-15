@@ -1,0 +1,56 @@
+Cronjob Response: World Impact Daily Brief (TH)
+(job_id: 7a5f65da513c)
+-------------
+
+@everyone 🌍 **WORLD IMPACT BRIEF — วันพุธที่ 9 ธ.ค. 2026**
+
+**1) ฮูตียิงขีปนาวุธเข้ากลางกรุงริยาด — เล็งตึก Kingdom Centre, ซาอุฯ โดนทั้งน้ำมันและเมืองหลวง** (ใหม่)
+เกิดระเบิดดังสนั่นย่าน Olaya หลังพบขีปนาวุธพุ่งเข้าหาศูนย์กลางเมืองใกล้ Kingdom Centre, ตำรวจ-รถพยาบาลปิดถนน ยังไม่ยืนยันความเสียหาย/ผู้เสียชีวิต · ก่อนหน้าโดรนตีโรงงานแก๊ส Al-Ahliyah ที่ Khamis Mushait บาดเจ็บ 4 และหยุดเดินเครื่องชั่วคราว · ฮูตียิงตึกในริยาดแล้ว 5 ครั้งตั้งแต่ต้น พ.ย. (ล่าสุด Al Faisaliah 6 ธ.ค.) · ซาอุฯ ถล่มเยเมนตาย 9
+ทำไม: ครั้งแรกที่พุ่งเป้าตึกกลางเมืองหลวงพร้อมโครงสร้างพลังงาน = เสี่ยงลามถึงการผลิต/ส่งออกน้ำมันและ LNG ของอ่าวเปอร์เซีย และกระทบรมรื่องบิน/ประกันเรือ
+ตลาด: Brent ~$89.9 (ทรงตัว), WTI $81.6 — ตลาดยังให้น้ำหนัก "ซัพพลายล้น" มากกว่าความเสี่ยงสงคราม
+
+**2) ขาดดุลการค้าสหรัฐฯ พุ่ง $120.3B สูงสุดใน 19 เดือน — จีนเกินดุล $1.16T ก่อนซัมมิต G20 ไมอามี** (ใหม่)
+ต.ค.: นำเข้าทำสถิติใหม่ $451.6B (+5.8%) จากอุปกรณ์ AI/data center, ขาดดุลสินค้ากับเวียดนามและเกาหลีใต้ทำสถิติใหม่ · จีนเกินดุล 11 เดือนแรก $1.16T จ่อทุบสถิติปี 2025 · ทรัมป์-สี จิ้นผิง เจอกันครั้งที่ 4 นอกรอบ G20 ที่ไมอามี 14-15 ธ.ค. · truce Busan หมดอายุ 10 ม.ค.
+ทำไม: ตัวเลขคู่นี้คือหลักฐานว่า "ความไม่สมดุลโลก" กลับมาเต็มตัว และเป็นวัตถุดิบให้ทั้งสองฝ่ายต่อรองก่อนหมด truce
+ตลาด: S&P +0.22% (7,239), Nasdaq +0.47% (23,937), DXY 104.74
+
+**3) สหรัฐฯ เหลือ 3 วันก่อนชัตดาวน์ — วุฒิสภาเลื่อนโหวต, สภาล่างเดินหน้า CR บาง ๆ** (อัปเดต)
+เงินหมดศุกร์ 11 ธ.ค. 23:59 ET · Thune เลื่อนโหวต cloture ไม่กำหนดเวลา ยังไล่ล่าแพ็กเกจใหญ่ (งบกลาโหม+เกษตร+สอดส่อง) ขณะสภาล่างเตรียม CR ถึง 19 มี.ค. 2027 · ร่างคำสั่ง Hegseth ระงับ aid/ข่าวกรองยูเครน + ถอนทหารจากยุโรป ยังอยู่บนโต๊ะ
+ทำไม: ถ้าล้มจริง 12 ธ.ค. ยุโรป-ยูเครนเสียหลักกลางฤดูหนาวทันที และตลาดยังไม่ price ความเสี่ยงนี้
+ตลาด: 10Y ~4.99%, ทอง $3,785, DXY 104.74 — นิ่ง
+
+**4) Nvidia ครบกำหนดส่ง 10-Q วันนี้ — กรรมการบางส่วนอยากเลื่อนอีก** (อัปเดต)
+วันนี้คือวันสุดท้ายของส่วนขยาย 5 วันตาม Rule 12b-25 · Semafor: กรรมการบางคนไม่อยากเร่งส่ง ฝ่ายการเงินยังหวังทัน · ก่อนหน้าประกาศ material weakness ว่า "ผู้บริหารระดับสูงไม่ได้วางโทนที่เหมาะสม" ท่ามกลาง scandal ซีอีโอ · หุ้น -0.7% ต่อจาก -5.7% วันจันทร์
+ทำไม: ถ้าเลยกำหนด Nasdaq เริ่มกระบวนการ non-compliance และเป็นหมุดหมายความเชื่อมั่น AI trade ทั้งโลก
+ตลาด: NVDA ร่วงต่อ แต่ Nasdaq ปิดบวกจากแรงซื้อเทคฯ ที่ถูก
+
+**5) EU เปิดตัว DiversifyEU วันนี้ — ครอบ 835 รายการ = 16% ของนำเข้า เกือบครึ่งจากจีน** (อัปเดต)
+College of Commissioners พิจารณาวันนี้ · เครื่องมือ: ภาษี, tariff-rate quota, ราคาขั้นต่ำ, จำกัดส่งออก, งดจัดซื้อภาครัฐ + "kill switch" ที่ใช้ออกได้ด้วย implementing act ไม่ต้องสอบสวน trade defence เต็มรูปแบบ · เฟสแรก: แม่เหล็ก rare-earth และ power inverter
+ทำไม: จีนมีช่องตอบโต้ด้วย rare earth — สงครามการค้าเปิดสองแนวรบ (สหรัฐฯ + EU) พร้อมกันก่อน 10 ม.ค.
+ตลาด: ยังไม่มีปฏิกิริยาชัด — STOXX 600 -0.27%
+
+**6) บิตคอยน์แพ้ติด 9 สัปดาห์เป็นสถิติ — จุดต่ำสุดรอบเกือบ 3 ปีที่ $40,876**
+ดีดกลับมา ~$47.5k แตะ -21% ใน 7 วัน, มีการ liquidate สัญญา leveraged กว่า $4.5B · ตัวจุดชนวน 3 ธ.ค.: ทางการสหรัฐฯ/บริษัทเทคฯ เตือนให้เร่งอัปเกรด cryptography กันควอนตัม
+ทำไม: สินทรัพย์เสี่ยงสุดของโลกพังก่อนประชุม Fed = มาตรวัด risk appetite ที่แย่ที่สุด และถ้า narrative ควอนตัมลามถึง stablecoin จะกระทบโครงสร้างการชำระเงิน
+ตลาด: BTC $47.3–47.6k, ETH $1,429
+
+**7) วุฒิสภาสหรัฐฯ โหวต 50-49 ปัดข้อคัดค้านดีลนิวเคลียร์พลเรือนซาอุฯ 30 ปี**
+เปิดทางข้อตกลงมีผลจริง ให้ซาอุฯ พัฒนานิวเคลียร์บนเทคโนโลยี/อุปกรณ์สหรัฐฯ · นักวิจารณ์ชี้ไม่มีหลักประกัน IAEA ที่แน่นพอ
+ทำไม: เสี่ยงจุด nuclear race ในตะวันออกกลาง ขณะอิหร่านยังยืนยันผู้นำสูงสุด "ยังไม่อนุญาต" เจรจานิวเคลียร์
+ตลาด: ยังไม่มีปฏิกิริยา
+
+**มุมมองวันนี้**
+• คืนนี้ 02:00 ไทย (10 ธ.ค.) Fed ประกาศดอกเบี้ย + dot plot คาด +25bp สู่ 4.00-4.25% — จุดตัดจริงคือ dots ปี 2027 ไม่ใช่ตัว hike
+• 48 ชม.ข้างหน้า: 10-Q Nvidia วันนี้ → CPI สหรัฐฯ คืนพฤหัสฯ → งบสหรัฐฯ ศุกร์ 11 ธ.ค. เรียงเป็นโดมิโน risk-off
+• ยูเครน: เจรจาหยุดถึงสิ้นปี, EU ซัมมิต 17-18 ธ.ค. เตรียมเรียกร้อง "energy ceasefire" + Trump ไม่เชิญ Zelenskyy เข้า G20 · ทิศทางหลัก: risk-off (ดอลลาร์/ยีลด์สูง, น้ำมันลงเพราะซัพพลายไม่ใช่สันติภาพ, BTC เปราะ)
+
+🔗 **แหล่งข่าว**
+1. https://www.reuters.com/world/middle-east/missile-hits-central-riyadh-after-houthis-threaten-attack-tower-reuters-witness-2026-12-08/ | https://www.thestate.com/news/nation-world/world/article318459372.html
+2. https://www.reuters.com/business/us-trade-deficit-widens-october-imports-surge-record-high-2026-12-08/ | https://www.scmp.com/news/china/diplomacy/article/3377240/what-expect-when-xi-jinping-and-donald-trump-meet-4th-time-2026
+3. https://www.afp.com/en/us-lawmakers-race-avert-shutdown-under-cloud-trump-threats | https://www.politico.com/live-updates/2026/12/08/congress/thune-seeks-time-house-eyes-stopgap-01197757
+4. https://www.barrons.com/articles/nvidias-10-q-hanging-over-stock-f1ac1144 | https://www.esgdive.com/news/nvidia-discloses-material-weaknesses-delays-10-q/876688/
+5. https://theedgemalaysia.com/node/828756
+6. https://finance.yahoo.com/markets/crypto/articles/bitcoin-descent-now-longest-record-112124296.html | https://abc7ny.com/story/is-bitcoin-plunging-experts-explain/20131275/
+7. https://www.aljazeera.com/news/liveblog/2026/12/9/iran-war-live-us-tightens-sanctions-houthi-missile-hits-tower-in-riyadh
+
+To stop or manage this job, send me a new message (e.g. "stop reminder World Impact Daily Brief (TH)").

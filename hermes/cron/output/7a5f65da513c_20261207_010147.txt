@@ -1,0 +1,54 @@
+Cronjob Response: World Impact Daily Brief (TH)
+(job_id: 7a5f65da513c)
+-------------
+
+@everyone 🌍 **WORLD IMPACT BRIEF — วันจันทร์ที่ 7 ธ.ค. 2026**
+
+**1) โดรนฮูตียิง Faisaliah Tower กลางริยาด — ตรงตามคำขู่เป๊ะ** (อัปเดต)
+โดรนพุ่งชนตึก 267 ม. ย่านการเงินริยาดคืนวันอาทิตย์ ระเบิดเป็นลูกไฟ · ซาอุฯ: เสียหายเล็กน้อย ไม่มีเจ็บ · ฮูตียิงโรงไฟฟ้าเกาะ Farasan (ทะเลแดง) ด้วย และเคยขู่ Aramco HQ · เป็นตึกที่ 5 ในริยาดที่ถูกโจมตีตั้งแต่ พ.ย.
+ทำไม: จาก "ขู่" เป็น "ยิงเข้าเป้าจริง" ในเมืองหลวงผู้ส่งออกน้ำมันอันดับ 1 — เสี่ยงยกระดับเป็นสงครามซาอุฯ-ฮูตีรอบใหม่ และดัน risk premium น้ำมัน/ค่าประกันเรือ
+ตลาด: ยังไม่ panic — Brent $91.5, WTI $83.1 นิ่งเช้านี้
+
+**2) สัปดาห์ Fed: ตลาด priced "ขึ้น" ดอกเบี้ย 96-98%**
+FOMC ตัดสิน 9 ธ.ค. ET (02:00 ไทย 10 ธ.ค.) คาด +25bp สู่ 4.00-4.25% พร้อม dot plot ใหม่ · ตามด้วย CPI 10 ธ.ค. · BOJ 18 ธ.ค. คาดขึ้น 1.5% (~86%) · RBI ซัด 50bp สู่ 6.00% ไปแล้ว 4 ธ.ค. (CPI 6.1%)
+ทำไม: นี่คือ tightening โลกระลอกใหม่พร้อมกัน ไม่ใช่ easing — เงินทุนโลกแพงขึ้น กด EM/หนี้/สินทรัพย์เสี่ยง
+ตลาด: US10Y 5.02% · DXY 104.9 (บวก 6 สัปดาห์ติด) · ทอง $3,795 · S&P 7,297 (-1.47% ศุกร์) Nasdaq -2.37% · Nikkei +0.7% เช้านี้
+
+**3) เรือพาณิชย์ถูกโจมตี 6 ลำริมชายฝั่ง UAE ใน 48 ชม.**
+Marisks ระบุ 6 เหตุการณ์ใกล้น่านน้ำตะวันออก UAE รวมเรือน้ำมันดิบ 2 ลำ · Desh Viraat (อินเดีย) โดนที่ท่า Fujairah ลูกเรือ 33 คนรอด · CENTCOM ยิง "precision munitions" ปิดเครื่อง M/T Fogas (แองโกลา) ที่ฝ่า blockade — ตั้งแต่ ก.ค. เบี่ยงเรือ 166 ลำ ปิดเครื่อง 7 ลำ
+ทำไม: Fujairah คือประตู bunker/ส่งออก "นอก" ฮอร์มุซ — ถ้าเสี่ยงลามถึงตรงนี้ ค่า freight+ประกันพุ่งทั้งโลก
+ตลาด: Brent -5% สัปดาห์ก่อน (ซัพพลายล้นชนะสงคราม) — ตัวพลิกคือเบี้ยประกันเรือ
+
+**4) บิตคอยน์เด้ง +8% ถึง $46k — NSA จ่อคุมงานวิจัยถอดรหัสสาย AI** (อัปเดต)
+BTC $46.4k (range 24 ชม. $42.5k-47.3k) หลังร่วงเกือบ 30% ใน 4 วัน · Reuters: NSA พิจารณาบังคับ security clearance + ขอดูผลวิจัย "AI หาจุดอ่อน encryption" ก่อน · Google หยุดงาน พ.ย. / OpenAI-Anthropic หยุด ต.ค.
+ทำไม: ตัวขับ crash รอบนี้คือคำถามว่า AI ทำลาย encryption ได้จริงไหม — รัฐเข้าคุม = ความเชื่อมั่นสินทรัพย์ดิจิทัลฟื้นช้า และเป็น precedent กำกับ AI ที่กระทบหุ้นเทค
+ตลาด: BTC ยัง -23%/สัปดาห์, -63% จาก ATH $126,080
+
+**5) อิหร่าน: "ลูกอยู่ที่วอชิงตัน" — ฮอร์มุซยังปิด** (อัปเดต)
+Araghchi ที่ Doha Forum วาง 7 เงื่อนไขก่อนเจรจา/เปิดช่องแคบ · ผู้บัญชาการกองเรือ IRGC ยืนยันช่องแคบยังปิด · กาตาร์ร่างแผน 2 วัน: ยก blockade+ปลดล็อกเงิน → IAEA เข้าโรงงาน → เปิดฮอร์มุซ · ทรัมป์บอกตัดสิน "เร็ว ๆ นี้"
+ทำไม: ผลเป็น binary — เปิดได้ = น้ำมันลง $5-10 ทันที; ล่ม = escalation เต็มรูปแบบ
+ตลาด: ข่าวดีลปลอมสัปดาห์ก่อนดัน WTI -5% แล้วดีดกลับ — headline risk สูงมาก
+
+**6) ไอเซนคอตตั้งรัฐบาลสำเร็จ — เนทันยาฮูจ่อพ้นอำนาจ**
+แจ้ง ปธน. Herzog วันอาทิตย์: รัฐบาลชุดที่ 38 · มี 47 ที่นั่ง ต้องพึ่งพรรคอาหรับ 19 ที่นั่ง abstain · Knesset โหวตไว้ใจในสัปดาห์นี้ · ฝั่งเนทันยาฮู 53 ที่นั่ง
+ทำไม: รัฐบาลเสียงข้างน้อยเปราะ แต่ทิศกาซา/เวสต์แบงก์/normalization กับซาอุฯ อาจเปลี่ยน และเป็นตัวแปรดีลฮอร์มุซ
+
+**7) CIA: เครมลินไม่คิดเจรจาจนถึงฤดูใบไม้ผลิ** (อัปเดต)
+Ratcliffe ระบุ Putin จะสู้ข้ามฤดูหนาว · เซเลนสกีบินลอนดอน ขอสหรัฐฯ เปลี่ยน tactic+เพิ่ม air defence · IMF บรรลุ staff-level agreement กับยูเครน
+ทำไม: สงครามลากเข้า 2027 = แรงกดดันก๊าซ/โรงกลั่นยุโรป และงบช่วยยูเครนจะกลับมาเป็นประเด็นการเมืองต้นปี
+
+**มุมมองวันนี้**
+• 9 ธ.ค. จุดตัด: Fed ขึ้นแน่ — ตลาดกลัว dot plot 2027 + CPI 10 ธ.ค. มากกว่าตัวการขึ้น; ถ้า CPI แรง หุ้น/EM เสี่ยงอีกรอบ
+• น้ำมันสองแรงสวน: โดรนริยาด+เรือถูกยิง (บวก) vs ซัพพลายล้น+เจรจาอิหร่าน (ลบ) — ทะลุ $95 = สัญญาณ escalation
+• ทิศทางหลัก risk-off: DXY แข็ง 6 สัปดาห์ติด, US10Y 5%, คริปโตเด้งจาก oversold แต่เปราะ; เงินไหลออกจาก AI trade คือความเสี่ยงใหญ่
+
+🔗 **แหล่งข่าว**
+1. https://www.reuters.com/world/middle-east/drone-strikes-riyadhs-landmark-faisaliah-tower-2026-12-06/ | https://www.aljazeera.com/news/2026/12/6/houthi-drone-strikes-iconic-riyadh-tower
+2. https://centralbank.watch/federal-reserve/fomc-2026-12-09/ | https://www.reuters.com/world/asia-pacific/india-central-bank-surprises-with-outsized-50-basis-point-hike-inflation-risks-2026-12-04/
+3. https://www.reuters.com/world/india/india-supertanker-among-vessels-attacked-off-uae-over-weekend-2026-12-07/ | https://english.alarabiya.net/News/middle-east/2026/12/07/commercial-tanker-in-gulf-of-oman-disabled-by-us-military
+4. https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/ | https://www.theblock.co/news/regulation/2026-12-06-nsa-weighs-restrictions-on-ai-powered-cryptography-research-as-google-openai-and-anthropic-pause-work-reuters-450823
+5. https://www.dawn.com/news/2049444/araghchi-reiterates-that-ball-is-now-in-washingtons-court-regarding-iran-proposal | https://tribune.com.pk/story/2644127/iran-open-to-talks-if-us-meets-demands
+6. https://apnews.com/article/israel-eisenkot-netanyahu-elections-government-knesset-7b8a0feab90305813016c9265ea93165 | https://www.rappler.com/world/middle-east/israel-eisenkot-announces-new-government-unseat-netanyahu/
+7. https://www.reuters.com/world/europe/russia-unlikely-weigh-deal-end-ukraine-war-until-spring-cia-chief-says-2026-12-06/ | https://www.reuters.com/business/aerospace-defense/ukraines-zelenskiy-urges-us-change-tactics-russia-2026-12-06/
+
+To stop or manage this job, send me a new message (e.g. "stop reminder World Impact Daily Brief (TH)").

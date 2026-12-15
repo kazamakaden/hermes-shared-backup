@@ -1,0 +1,88 @@
+{
+  "unit": {
+    "name": "workspace",
+    "version": 2
+  },
+  "global": {
+    "initialized": true,
+    "workspaceIds": [
+      "8770b336-42d4-45f3-9c3b-521043720d09",
+      "410801dc-afdb-49b6-95e4-98e22beaa46f",
+      "78150253-407d-4dd7-a139-3c9683c9977f",
+      "7b83a5be-5cc8-4160-8f74-de5436e7ae21",
+      "ee114fda-b038-4d75-b4d5-aa80d4f77f17",
+      "7037710f-7d0a-4749-9814-d37682286279",
+      "7aecfe5a-c21a-4985-a53f-2ee96005ae82"
+    ],
+    "archivedSessionIds": [],
+    "pinnedSessionIds": []
+  },
+  "tables": {
+    "workspaces": {
+      "410801dc-afdb-49b6-95e4-98e22beaa46f": {
+        "path": "/root/hermes_shared/bench2/c_feature",
+        "title": "c_feature",
+        "sessionIds": [
+          "session-8bcd1267-733b-4235-96a1-bb5821e1b236",
+          "session-fd4009ba-1dbc-4612-b30a-4c22d7b4d062"
+        ],
+        "createdAt": "2026-11-12T14:29:20.979Z",
+        "updatedAt": "2026-11-16T14:18:11.950Z"
+      },
+      "78150253-407d-4dd7-a139-3c9683c9977f": {
+        "path": "/root/hermes_shared/bench2/b_bug",
+        "title": "b_bug",
+        "sessionIds": [
+          "session-c55b06bd-3fd2-457a-855c-e7d88c9a328a"
+        ],
+        "createdAt": "2026-11-12T14:28:51.731Z",
+        "updatedAt": "2026-11-12T14:28:51.731Z"
+      },
+      "7b83a5be-5cc8-4160-8f74-de5436e7ae21": {
+        "path": "/root/hermes_shared/bench2/a_refactor",
+        "title": "a_refactor",
+        "sessionIds": [
+          "session-173d9a67-4613-431c-b733-8e6293ac7559"
+        ],
+        "createdAt": "2026-11-12T14:28:07.341Z",
+        "updatedAt": "2026-11-12T14:28:07.341Z"
+      },
+      "ee114fda-b038-4d75-b4d5-aa80d4f77f17": {
+        "path": "/root/hermes_shared/coder_smoke",
+        "title": "coder_smoke",
+        "sessionIds": [
+          "session-845f2310-9ac4-4d53-b61f-a4ea05c1f627"
+        ],
+        "createdAt": "2026-11-12T14:23:25.638Z",
+        "updatedAt": "2026-11-12T14:23:25.638Z"
+      },
+      "7037710f-7d0a-4749-9814-d37682286279": {
+        "path": "/root/hermes_shared/coder_e2e",
+        "title": "coder_e2e",
+        "sessionIds": [
+          "session-be671c1c-93fd-49d3-9171-d108323510eb"
+        ],
+        "createdAt": "2026-11-12T14:22:09.660Z",
+        "updatedAt": "2026-11-12T14:22:09.660Z"
+      },
+      "7aecfe5a-c21a-4985-a53f-2ee96005ae82": {
+        "path": "/root/dsh_probe",
+        "title": "dsh_probe",
+        "sessionIds": [
+          "session-7c5b663e-0733-4f07-800a-bb5cebab252b"
+        ],
+        "createdAt": "2026-11-12T14:21:33.832Z",
+        "updatedAt": "2026-11-12T14:21:33.832Z"
+      },
+      "8770b336-42d4-45f3-9c3b-521043720d09": {
+        "path": "/root/.dsh/bot/workspace",
+        "title": "DS Bot",
+        "sessionIds": [
+          "session-b1ce3ffb-302c-4f86-b956-9275b3a855b3"
+        ],
+        "createdAt": "2026-11-16T14:22:53.762Z",
+        "updatedAt": "2026-11-16T14:22:53.916Z"
+      }
+    }
+  }
+}

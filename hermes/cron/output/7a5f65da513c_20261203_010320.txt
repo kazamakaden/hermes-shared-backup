@@ -1,0 +1,55 @@
+Cronjob Response: World Impact Daily Brief (TH)
+(job_id: 7a5f65da513c)
+-------------
+
+@everyone 🌍 **WORLD IMPACT BRIEF — พฤหัสบดีที่ 3 ธ.ค. 2026**
+
+**1) ฮอร์มุซ: เรือชนทุ่นระเบิดอีก 2 ลำ — อิหร่านขู่ถล่มศูนย์พลังงานภูมิภาค**
+IRGC ระบุเรือน้ำมัน 2 ลำชนทุ่นระเบิดคืนอังคาร (near ท่า Khasab โอมาน และฝั่งตะวันออก) ต่อจาก 3 ลำเมื่อวันจันทร์ · นายทหารอิหร่านขู่จะทำลายศูนย์พลังงานและโครงสร้างพื้นฐานรอบข้างทั้งหมด หากถูกโจมตีทางอากาศ · ทรัมป์บอกเลิกไล่หาข้อตกลงกับเตหะรานแล้ว และไม่คัดค้านหากผู้นำอิหร่านเปลี่ยน
+ทำไม: ทรัมป์ยังปิดล้อมทางเรือ — สองฝ่ายเริ่มขู่กันด้วยโครงสร้างพื้นฐานพลังงาน = ความเสี่ยงซัพพลายจริง ไม่ใช่แค่ risk premium
+ตลาด: เบรนต์ ก.พ. ปิด $95.33 (+0.6%), WTI $86.99 · UAE ส่งออกน้ำมัน พ.ย. 3.15 ล้านบาร์เรล/วัน ต่ำสุด 3 เดือน
+
+**2) Fed: ขึ้น 9 ธ.ค. แน่นอน — โพลชี้ขึ้นอีกใน Q1**
+ADP พ.ย. +76k · โพล Reuters 93/93 คนชี้ 25bp สัปดาห์หน้า (ไป 4.00-4.25%), ~60% เห็นขึ้นอีกก่อนสิ้น มี.ค. · FedWatch ให้ 50bp ~9% · payrolls ศุกร์นี้คาด +90k
+ทำไม: 10Y 5.08% แต่ real rate ~0 → Fed ยังมีที่ให้ขึ้นอีก = เพดาน valuation หุ้น AI ทั้งโลก
+ตลาด: S&P 7,401 (ทรงตัว), Dow +0.6%, Nasdaq -0.4%, 2Y 4.87%
+
+**3) เยนทะลุ 161 — ญี่ปุ่นคุยสหรัฐฯ คืนนี้ 21:00 ไทย**
+USD/JPY แตะ 161.47 สูงสุด 4 เดือน · Katayama คุยออนไลน์ Bessent 14:00 GMT (21:00 ไทย) เรื่องเยนอ่อน · ญี่ปุ่นแทรกแซงไปแล้ว ~¥27 ล้านล้านปีนี้
+ทำไม: ถ้าต้องระดมเงินแทรกแซงเพิ่ม (ขายพันธบัตร/เงินฝากสหรัฐฯ) = ดัน yield สหรัฐฯ ขึ้นซ้ำ
+ตลาด: DXY 104.9 สูงสุด 21 เดือน, EUR 1.0832, GBP 1.3005 ต่ำสุด 20 เดือน · โซนเสี่ยงแทรกแซง 162.8-164.0
+
+**4) Huang แถลงสด Senate คืนนี้ — กฎหมายคุมชิปอาจถูกรวม NDAA**
+ส.ส. สองพรรคกล่าวหา "willful blindness" หลังสอบปิดประตู 12 ชม. · Huang ยอมรับชิป Nvidia บางส่วนถูกเบี่ยงไปจีน พลิกจากที่เคยปฏิเสธ · 3 ร่าง กม. รอรวมเข้า NDAA ธ.ค. นี้ · Tencent/Alibaba/ByteDance เริ่มย้ายงบชิปปี 2027 ไปชิปในประเทศ
+ทำไม: ผ่านเมื่อไร = กำแพงถาวรกับท่อส่งชิป AI ผ่านเอเชียตะวันออกเฉียงใต้
+ตลาด: Nvidia ร่วงถ่วง Nasdaq — จับตา SOX/หุ้นชิปเกาหลี-ไต้หวัน
+
+**5) รัสเซียถล่ม Kyiv: สถานทูตเยอรมนี-โรงอุปรากรพัง ตาย 21+**
+สถานทูตเยอรมนีและโรงอุปรากรแห่งชาติเสียหาย, Kharkiv สถานีรถบัสตาย 6 · NATO ประชุมรมว.กม. ที่บรัสเซลส์ · Rubio เตือนสงครามอาจ "ลาม" ออกนอกยูเครน
+ทำไม: สถานทูตชาติ NATO ถูกกระสุน 2 วันติด (อังกฤษเมื่อวาน) = เสี่ยงปะทะตรง NATO-รัสเซีย
+ตลาด: ยังไม่มีปฏิกิริยาชัด — จับตีก๊าซและค่าประกันความเสี่ยงยุโรป
+
+**6) บิตคอยน์ติด $60k — ETF ไหลออก 10 วันติด**
+BTC ~$59.5k · ETF สหรัฐฯ ไหลออก $4.18bn ใน 10 วัน · พ.ย. -23% แย่สุดตั้งแต่ มิ.ย. 2022
+ทำไม: crypto คือมาตรวัดสภาพคล่องที่ไวสุด — หุ้นเทครีบาวด์แต่ BTC ไม่ฟื้น = เงินยังไม่กลับเข้าเสี่ยง
+ตลาด: ETH $1,667 · ทองแย่งซีน $3,690 (+1.7%)
+
+**7) (อัปเดต) Berkshire วันแรกหลัง Buffett: ปิด +0.39%**
+BRK.B ปิด $575.96 หลังเช้าร่วง 1.15% · Cash $377bn · นักวิเคราะห์มองแรงกดดันให้เพิ่มปันผล/ซื้อคืน/แยกบริษัท
+ทำไม: ตลาดไม่ได้ให้ "Buffett premium" แล้ว แต่ก็ไม่ลงโทษ = succession ถูก price ไปนานแล้ว
+
+**มุมมองวันนี้**
+• คืนนี้ชนกัน 3 เรื่อง: Huang แถลง Senate (~22:00 ไทย), Katayama-Bessent (21:00), ศุกร์ payrolls — ตัวกำหนดทิศ Fed ปี 2027
+• เสี่ยงหลัก = ฮอร์มุซ: เรือถูกยิงซ้ำ/อิหร่านลงมือกับ infra พลังงาน → น้ำมัน >$100 พร้อม 10Y >5.1% = risk-off แรง
+• อย่าลืม 11 ธ.ค. งบสหรัฐฯ หมดอายุ (shutdown ถ้าไม่ผ่าน CR) · EM กดดัน: บราซิล GDP Q3 -0.4% ครั้งแรกตั้งแต่ 2021 ดอกเบี้ย 13.75%
+
+**🔗 แหล่งข่าว**
+1. https://www.reuters.com/business/energy/oil-prices-extend-gains-shipping-attacks-strait-hormuz-2026-12-02/ | https://www.aljazeera.com/news/liveblog/2026/12/3/iran-war-live-tehran-threatens-to-hit-regional-energy-hubs-if-attacked
+2. https://www.reuters.com/business/fed-raise-interest-rates-this-month-again-early-next-year-2026-12-02/ | https://www.fidelity.com/news/article/us-markets/202612021529RTRSNEWSCOMBINED_L6N47D163_1
+3. https://www.reuters.com/world/africa/dollar-climbs-traders-bet-us-growth-interest-rate-hikes-2026-12-03/ | https://www.reuters.com/business/japans-katayama-us-treasurys-bessent-hold-online-meeting-thursday-source-says-2026-12-03/
+4. https://www.eastbaytimes.com/2026/12/02/jensen-huang-nvidia-congress-probe-widens/ | https://www.engadget.com/2325655/nvidia-jensen-huang-will-testify-publlicly-before-senators-on-december-3/
+5. https://www.sunherald.com/news/nation-world/world/article318353173.html | https://www.reuters.com/world/europe/rubio-warns-russia-ukraine-war-spillover-with-unimaginable-dangers-2026-12-02/
+6. https://www.bloomberg.com/news/articles/2026-12-02/bitcoin-swings-around-60-000-as-ai-trade-falters | https://www.cryptotimes.io/2026/12/02/bitcoin-price-today-btc-60k-liquidations-etf-outflows/
+7. https://www.cnbc.com/2026/12/02/warren-buffetts-death-berkshire-stock.html | https://www.morningstar.com/news/marketwatch/20261202417/why-warren-buffett-thought-berkshire-hathaways-stock-would-rise-when-he-died
+
+To stop or manage this job, send me a new message (e.g. "stop reminder World Impact Daily Brief (TH)").

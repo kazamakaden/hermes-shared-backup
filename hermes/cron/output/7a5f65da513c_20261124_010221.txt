@@ -1,0 +1,48 @@
+Cronjob Response: World Impact Daily Brief (TH)
+(job_id: 7a5f65da513c)
+-------------
+
+@everyone 🌍 **WORLD IMPACT BRIEF — วันอังคารที่ 24 พ.ย. 2026**
+
+**1) บอร์ด Nvidia รับ Huang กลับเป็น CEO — ตลาดหุ้นโลกดีดแรงสุดในรอบปี**
+Nvidia รับ Jensen Huang กลับเป็น CEO/President เอกฉันท์ หลังลาออกได้ 11 วันจากปมความสัมพันธ์กับหญิงที่ข่าวกรองสหรัฐฯ สงสัยเป็นสายจีน · บอร์ดอ้างได้รับ "input จากระดับสูงของรัฐบาลสหรัฐฯ" ว่าไม่เป็นความเสี่ยงความมั่นคง · Trump ยืนยัน "ผมจัดดีลนี้" · NVDA +31.4% มูลค่าตลาดเพิ่ม ~$950B
+ทำไม: Nvidia คือแกนของ AI trade ทั้งโลก — รัฐบาลแทรกแซงบอร์ดบริษัทมูลค่าสูงสุดในโลก ตั้งคำถาม governance/ความมั่นคง แต่ระยะสั้นตลาดอ่านว่า "ทำเนียบขาวหนุน AI" และ Congress เตรียมไต่สวน
+ตลาด: Nasdaq +6.5% · S&P500 +4.7% · SOX +14.8% · US10Y 4.94% · DXY 104.3 (สูงสุด 19 เดือน) · ทอง $3,635 (+2.8%) · เช้านี้ KOSPI +5.6% (buy sidecar) Nikkei +2.6% · FedWatch ขึ้นดอกเบี้ย ธ.ค. 98%
+
+**2) ข่าวกรอง NATO: รัสเซียอาจยิงอาวุธนิวเคลียร์ขึ้นวงโคจรใน 60 วัน**
+Sputnik-S ดาวเทียมติดหัวรบนิวเคลียร์ถูกนำออกจากคลังใกล้มอสโกและพร้อมยิงได้ตั้งแต่ ธ.ค. ตามข่าวกรองที่ BND/กองทัพเยอรมันแชร์ใน NATO · รัฐบาลเยอรมนีบอก "เอาจริง" · เครมลินปฏิเสธ
+ทำไม: ระเบิดนิวเคลียร์ในวงโคจรต่ำทำดาวเทียมหลายพันดวงของทุกชาติ/บริษัทเสียหาย และทิ้งแถบรังสีค้างหลายปี — กระทบ GPS สื่อสาร การเงิน การบินทั้งโลก
+ตลาด: ยังไม่มีปฏิกิริยาชัด (ทองได้แรง safe-haven อยู่แล้ว)
+
+**3) ฮอร์มุซเดือด — IRGC อ้าง 3 เรือชนทุ่นระเบิด · สหรัฐฯ รุมแซงก์ชัน**
+เรือน้ำมัน 3 ลำถูกระเบิด/ไฟไหม้ในช่องแคบ (IRGC อ้างว่าฝ่าฝืนเส้นทางแล้วชนทุ่นระเบิด) · คลังสหรัฐฯ แซงก์ชัน 20+ สำนักงานแลกเปลี่ยนเงิน/บริษัทหน้า ในเครือ shadow banking ของอิหร่าน · รมต.ต่างประเทศอิหร่านขู่ตอบโต้การ blockade
+ทำไม: เหตุโจมตีแตะระดับสูงสุดนับแต่สงครามเริ่ม แต่ราคาน้ำมันกลับร่วงหนักสุดใน 3 เดือน — ตลาดให้น้ำหนัก supply surplus + ท่อ Sharara ลิเบียเดินเครื่อง มากกว่าความเสี่ยงฮอร์มุซ
+ตลาด: Brent $86.33 (-3.5%) · WTI $81.31 (-4.1%) · OPEC+ ประชุม 29 พ.ย. เคาะแผนผลิต 2027
+
+**4) NATO ไม่เรียก Article 4 — ส่ง AWACS ไปโปแลนด์ · EU แซงก์ชันรัสเซียชุด 22**
+NAC ประชุมบรัสเซลส์ตามคำขอวอร์ซอ แต่ยืนยันไม่ใช่ Article 4 · เตรียมส่ง AWACS ไปเฝ้าแนวตะวันออก · Rutte: ยังพิสูจน์เจตนาไม่ได้ (Tusk เรียก "provocation") · EC เสนอกฎแซงก์ชันชุดที่ 22 ครอบการเงิน-พลังงาน-กีฬา
+ทำไม: NATO เลือกเสริมกำลังแบบจำกัด ไม่ยกระดับ — แต่มีมิสไซล์ Kh-101 ตกในแดนสมาชิกซ้ำๆ = ทดสอบ threshold ระยะยาว
+ตลาด: ยังไม่มีปฏิกิริยาชัด
+
+**5) เจรจายูเครนยังไม่ลงวัน — สหรัฐฯ เร่งปิดดีลก่อน ม.ค.**
+เครมลินบอกสามฝ่ายจะคุยกัน "ในอนาคตอันใกล้" แต่ยังไม่กำหนดวัน · คาด Abu Dhabi หลัง Thanksgiving 26 พ.ย. · สื่อรายงานทำเนียบขาวกด Kyiv ให้จบก่อนต้น ม.ค. 2027 ก่อน Democrats ครองสภา · แกนคือ security guarantee สไตล์ Article 5 ที่ Kushner เสนอ
+ทำไม: ถ้าลงเอยได้ = เปลี่ยนสถาปัตยกรรมความมั่นคงยุโรป และเปิดทางผ่อนแซงก์ชัน/พลังงานรัสเซียกลับตลาด
+
+**6) DR Congo ห้ามส่งออกโคบอลต์รอบสองใน 2 ปี**
+ผู้ผลิตราว 70% ของโลกตัดอุปทานอีกครั้งเพื่อดันราคา — กระทบต้นทุนแบต EV/มือถือ/อุตสาหกรรมกลาโหม
+ตลาด: ยังไม่มีตัวเลขราคาชัด
+
+**มุมมองวันนี้**
+• PCE พุธนี้คือตัวชี้ขาด — ตลาด price Fed ขึ้นดอกเบี้ย 9 ธ.ค. ไว้ 98% ถ้าตัวเลขร้อนกว่านี้ แรงซื้อ AI อาจเจอขายทำกำไรเพราะต้นทุนกู้สูงขึ้น
+• Risk-on รอบนี้เป็น technical rebound ไม่ใช่เทรนด์ใหม่ — ลุ้น KOSPI/Nikkei ปิดวันนี้รักษาแรงซื้อได้ไหม ขณะสภาพคล่องสัปดาห์ Thanksgiving บาง
+• Misprice ใหญ่สุด = น้ำมัน: ฮอร์มุซโดนหนักขึ้นแต่ราคาลง ถ้ามีเรือจม/ปิดช่องแคบจริง premium กลับในวันเดียว · ปฏิทิน: 29 พ.ย. OPEC+ · 9 ธ.ค. Fed · 14–15 ธ.ค. G20
+
+🔗 **แหล่งข่าว**
+1. https://www.reuters.com/commentary/reuters-open-interest/global-markets-view-usa-2026-11-23/ | https://www.bbc.com/news/live/crd61y5dwqgpt | https://www.koreatimes.co.kr/world/20261124/wall-st-roars-back-as-jensen-huang-returns-to-nvidia-as-ceo
+2. https://www.ft.com/content/dd00f616-1fef-4a26-a5f9-2b1bf83cc489 | https://www.bloomberg.com/news/articles/2026-11-23/allies-warn-russia-may-launch-nuclear-space-weapon-next-month | https://arstechnica.com/space/2026/11/russia-may-launch-a-nuclear-armed-satellite-far-sooner-than-we-thought/
+3. https://www.aljazeera.com/news/liveblog/2026/11/24/iran-war-live-iran-says-three-ships-catch-fire-after-hitting-hormuz-mines | https://www.cnbc.com/amp/2026/11/23/oil-prices-fall-amid-equity-sell-off-though-iran-war-attacks-limit-losses.html
+4. https://www.washingtonpost.com/world/2026/11/23/nato-calls-urgent-meeting-string-incidents-escalates-russia-tensions/ | https://manifest.news/stories/1de1d3fd-c024-4ea5-b04a-2f2481d8a2e5
+5. https://english.nv.ua/nation/kremlin-says-new-ukraine-peace-talks-could-take-place-soon-50661656.html | https://www.politico.eu/article/europeans-dare-to-believe-trump-could-deliver-security-for-ukraine/
+6. https://www.ft.com/content/7421ec30-dde5-409a-971c-64359c21ea3d
+
+To stop or manage this job, send me a new message (e.g. "stop reminder World Impact Daily Brief (TH)").

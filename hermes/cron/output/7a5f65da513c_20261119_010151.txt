@@ -1,0 +1,56 @@
+Cronjob Response: World Impact Daily Brief (TH)
+(job_id: 7a5f65da513c)
+-------------
+
+@everyone 🌍 **WORLD IMPACT BRIEF — พฤหัสบดีที่ 19 พ.ย. 2026**
+
+**1) วันนี้: ประชุม 3 ผู้นำ สหรัฐ-จีน-รัสเซีย ครั้งแรกที่เซินเจิ้น**
+ทรัมป์ถึงเซินเจิ้นแล้วเมื่อวาน (สีจิ้นผิงออกมารับที่สนามบินเอง) วันนี้พบสีแบบทวิภาคีช่วงบ่าย ตามด้วยโต๊ะสามฝ่ายกับปูตินครั้งแรกในประวัติศาสตร์
+ทำไมสำคัญ: ต้องเคาะต่ออายุ truce ภาษีที่จะหมด 10 ม.ค. 2027 ท่ามกลางกฎคุมชิป AI ใหม่ที่จีนขู่ว่าจะตอบโต้ — ผลลัพธ์ชี้ทิศหุ้นเทคเอเชียและแร่หายาก
+ตลาด: เอเชียผันผวนรอผล (เกาหลี +2% เมื่อวาน) · Hang Seng/A50 แทบไม่ขยับ · จับตา USD/CNH
+
+**2) Fed ส่งสัญญาณขึ้นดอกเบี้ยชัด · ทองร่วงต่ำสุดรอบปี · ดอลลาร์แข็งสุด 19 เดือน**
+minutes ต.ค. ระบุ "เกือบทั้งหมด" เห็นว่าต้องขึ้นอีก บางคนหนุน 0.50% ถ้าเงินเฟ้อแย่ลง · Waller บอก "กังวลมาก" หนุน 0.50% · Fed เตือนเสถียรภาพการเงินเสี่ยงจาก valuation AI และ leverage hedge fund
+ทำไมสำคัญ: ดอกเบี้ยจริงบวก ทำให้เงินไหลออกจากสินทรัพย์ไม่ให้ดอกผลเข้าดอลลาร์ทั้งโลก
+ตลาด: S&P 7,323.63 (-0.23% แพ้ 5 วันติด) · Nasdaq 24,429.89 (+0.42%) · Dow 50,198.17 (-1.11%) · ทอง ~$3,730 (-3.5%) ต่ำสุดตั้งแต่ ก.ย. 2025 · FedWatch ขึ้น 0.25% ธ.ค. ~95% · USD/JPY 159.3 (poll ชี้ BOJ ขึ้น ธ.ค. 86%)
+
+**3) Anthropic ตั้งราคา IPO $83 เหนือกรอบ — มูลค่า $1.5 ล้านล้าน**
+ขาย 825 ล้านหุ้น เหนือกรอบ $70–78 · เข้าเทรด Nasdaq วันนี้ใต้ ticker ANT
+ทำไมสำคัญ: อุปสงค์สถาบันยังแน่นทั้งที่ตลาด AI สะเทือนจากดอกเบี้ย — บททดสอบว่า premium AI ยังขายได้
+ตลาด: รอดูราคาเปิดวันนี้ (Hyperliquid เคยเทรดราว $96)
+
+**4) อิหร่านยิงฐานสหรัฐในคูเวต — ศึกกว้างเป็น 3 ประเทศ**
+ยิงโดรน/ขีปนาวุธใส่ฐาน Ali Al Salem (ครั้งแรกตั้งแต่ ก.ย.) หลังสหรัฐฯ ถล่มเกาะ Qeshm · บาห์เรนสกัดได้ครั้งที่ 3 ในสัปดาห์ · เรือ ADNOC ถูกโจมตีในฮอร์มุซ สูญหาย 1 เจ็บ 11 · เรือบรรทุกเครื่องบินสหรัฐลำที่ 3 ถึงภูมิภาค
+ทำไมสำคัญ: เปลี่ยนจาก proxy เป็นยิงใส่ฐานพันธมิตรสหรัฐโดยตรง — เสี่ยงปิดฮอร์มุซถาวร
+ตลาด: Brent $92.98 (-0.2%) · WTI $83.26 (-3.2%) — น้ำมันลงเพราะ IEA/EIA มองเกินดุล ~1.7–2 ล้านบาร์เรล/วัน กลบข่าวสงคราม
+
+**5) สะพาน Kerch ใช้การไม่ได้แล้ว · เบอร์ลินคุยวันนี้ (อัปเดต)**
+ช่วงถนนกลางสะพานถล่ม รมช.กลาโหมยูเครนระบุ "ไม่ทำหน้าที่เส้นทางขนส่งอีก" · ยูเครนยังถล่มโรงกลั่น Ilsky และ Afipsky (~95 ล้านบาร์เรล/ปี) · วันนี้ Witkoff-Kushner พบ Merz และ Coalition of the Willing
+ทำไมสำคัญ: ตัดเส้นเลือดเสบียงไครเมียก่อนเจรจา 3 ผู้นำ — รัสเซียเสี่ยงตอบโต้หนักขึ้น
+ตลาด: ยังไม่มีปฏิกิริยาชัด (น้ำมันยังถูกกดด้วย oversupply)
+
+**6) Nvidia หยุดส่งชิป Hopper ให้จีน ทั้งที่สหรัฐอนุญาต**
+ขายได้ $2.4B ใน Q3 แต่บอก guidance ต่อไปไม่มี China data center และเลิกส่งแล้ว · จีนตอบ "ไม่พอใจอย่างยิ่ง" ต่อกฎคุมชิปฉบับใหม่
+ทำไมสำคัญ: ดีล H200 ที่ต่อรองมาทั้งปี effectively ตาย — ตอกย้ำ decoupling ก่อนเจรจาเซินเจิ้น
+ตลาด: NVDA -3% แม้ผลประกอบการชนะคาด
+
+**7) ICJ พิพากษาคดีฆ่าล้างเผ่าพันธุ์โรฮิงญาวันนี้ 09:00 GMT**
+ศาลโลกอ่านคำพิพากษาแกมเบีย vs เมียนมา — ถ้าชี้ว่าเมียนมากระทำ genocide จะเป็นครั้งแรกของศาล
+ทำไมสำคัญ: เป็นบรรทัดฐานตรงต่อคดีแอฟริกาใต้ vs อิสราเอลเรื่องกาซา และกดดันเมียนมาเรื่องสิทธิ/การกลับบ้านของ Rohingya
+ตลาด: ยังไม่มีปฏิกิริยา
+
+**มุมมองวันนี้**
+• วันนี้ชี้ขาด 3 เรื่องพร้อมกัน: โต๊ะ 3 ผู้นำ (ฐานไม่เกิน photo op แต่ถ้าต่อ truce ได้ = risk-on), ราคาเปิด ANT, คำพิพากษา ICJ
+• ทิศหลักยัง **risk-off จากดอกเบี้ย** — ถ้ามีเสียง 50bp อีก ทอง/BTC/EM โดนอีกรอบ; จับตา USD/JPY 160 (เสี่ยง interven) และ BOJ 17–18 ธ.ค.
+• น้ำมันเป็นตัวกลับทิศ: ถ้าฮอร์มุซปิดจริง Brent ทะลุ $100 ได้ในไม่กี่วัน ทั้งที่ตลาดตอนนี้เล่นข่าวเกินดุล
+
+🔗 **แหล่งข่าว**
+1. https://www.cnbc.com/2026/11/18/apec-trump-xi-putin-shenzhen.html | https://www.cbsnews.com/news/trump-xi-meet-china-chips-ai/
+2. https://www.reuters.com/legal/transactional/fed-policymakers-concerned-about-financial-system-risks-minutes-show-2026-11-18/ | https://www.cnbc.com/amp/2026/11/17/stock-market-today-live-updates.html | https://money.usnews.com/investing/news/articles/2026-11-18/bank-of-japan-to-raise-interest-rates-in-december-and-again-by-end-march-economists-say
+3. https://www.cnbc.com/2026/11/16/anthropic-ipo-date-price-range.html | https://www.itv.com/news/2026-11-18/anthropic-prices-its-ipo-at-83-per-share-valuing-the-artificial-intelligence-giant-at-15-trillion
+4. https://www.reuters.com/world/middle-east/bahrain-warns-potential-threat-urges-residents-seek-safety-2026-11-17/ | https://www.aljazeera.com/news/liveblog/2026/11/18/iran-war-live-kuwait-says-intercepting-hostile-drone-attacks | https://gulfnews.com/world/mena/middle-east-war-iran-attacks-bahrain-kuwait-drone-threats-keep-gulf-on-high-alert-as-us-hits-irans-qeshm-1.500751444
+5. https://www.ukrinform.net/rubric-polytics/4186174-witkoff-kushner-to-attend-coalition-of-the-willing-summit-in-berlin.html | https://www.newsobserver.com/news/nation-world/world/article318113856.html
+6. https://www.afp.com/en/nvidia-says-no-longer-shipping-hopper-ai-chips-china | https://www.cbsnews.com/news/nvidia-stops-shipping-hopper-chips-china/
+7. https://www.reuters.com/world/asia-pacific/top-un-court-rule-alleged-genocide-myanmars-rohingya-2026-11-18/ | https://www.aljazeera.com/news/2026/11/18/icj-to-rule-on-rohingya-genocide-case-what-to-expect
+
+To stop or manage this job, send me a new message (e.g. "stop reminder World Impact Daily Brief (TH)").

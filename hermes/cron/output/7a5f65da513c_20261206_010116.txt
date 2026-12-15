@@ -1,0 +1,52 @@
+Cronjob Response: World Impact Daily Brief (TH)
+(job_id: 7a5f65da513c)
+-------------
+
+@everyone 🌍 **WORLD IMPACT BRIEF — วันเสาร์ที่ 5 ธ.ค. 2026 (รอบดึก)**
+
+*หมายเหตุ: หุ้น/พันธบัตร/น้ำมันปิดทำการสุดสัปดาห์ — ตัวเลขคือราคาปิดศุกร์ 4 ธ.ค.; ที่ยังซื้อขายคือคริปโต*
+
+**1) บิตคอยน์ดิ่งต่อถึง $40.9k — หายครึ่งหนึ่งในหนึ่งเดือน** (อัปเดต)
+แตะต่ำ $40,906 เช้าวันเสาร์ ก่อนเด้งกลับมา ~$43k (-50% จากเดือนก่อน, -65% จาก ATH) · liquidations $3.6-3.8bn ใน 24 ชม. · มูลค่าตลาดคริปโตรวมเหลือ $1.7tn (-12.6%/วัน) · ETH $1,326
+ทำไม: รอบนี้ไม่ใช่แค่เทรดพัง แต่เป็นคำถามเชิงโครงสร้างเรื่องความปลอดภัยการเข้ารหัสยุค AI/ควอนตัม — ถ้าความเชื่อนี้ไม่กลับมา การฟื้นตัวจะช้ามาก และแรงขายถูกบังคับ (margin call) อาจลามถึง stablecoin/ผู้ให้กู้คริปโต
+ตลาด: BTC -17~19%/24 ชม. · altcoin ร่วง 10-20% · หุ้น/ทองคำปิดศุกร์แล้ว (S&P 7,297 -1.47%, gold $3,820)
+
+**2) ฮูตีขู่ถล่มสำนักงาน Aramco กลางริยาด — ซาอุฯ ประกาศ "ตอบโต้เด็ดขาด"**
+ฮูตียิงขีปนาวุธใส่ท่าเรือ Farasan (ทะเลแดง) และอ้างโจมตีย่านการเงินริยาด · โฆษก Yahya Saree ขู่ถล่ม Al Faisaliah Tower + HQ Aramco และเตือนสายการบินว่าหน่านฟ้าซาอุฯ "ไม่ปลอดภัย" · ซาอุฯ สั่งอพยพคลังน้ำมัน Sanaa ก่อนถล่ม
+ทำไม: เป็นครั้งแรกที่ภัยคุกคามย้ายมาถึง "เมืองหลวงของผู้ส่งออกน้ำมันรายใหญ่ที่สุดโลก" — ตลาดยังไม่ priced risk นี้ (Brent ร่วง 4.2% สัปดาห์นี้)
+ตลาด: Brent $91.44, WTI $83.07 (ปิดศุกร์) — จับตาสัญญาเปิดเอเชียวันจันทร์
+
+**3) ทรัมป์: สหรัฐฯ "ปกครองเวเนซุเอลา" — 65,000 ล้านบาร์เรลเป็นของอเมริกา**
+แถลงที่ Reagan Forum ว่าได้สัมปทาน 17 แปลงน้ำมัน หลังปฏิบัติการจับ Maduro 3 ม.ค. ("สงคราม 48 นาที") · 5 ประเทศละตินอเมริกา+สเปนประท้วงเรื่อง "ควบคุม" ประเทศ
+ทำไม: เวเนซุเอลาถือสำรองน้ำมันใหญ่สุดโลก — ถ้าสหรัฐฯ เปิดแหล่งนี้เต็มกำลัง (ด้วยทุนเอกชน) จะกดราคาน้ำมันปี 2027 ลงอีกชั้น และเปลี่ยนสมดุล OPEC+ ระยะยาว
+
+**4) F-16 เหนือฮอร์มุซ "ถูกยิงโดย F-16 สหรัฐฯ เอง" — อิหร่านถอนคำกล่าวอ้าง + ช่องเจรจาเปิด** (อัปเดต)
+กองทัพอิหร่านระบุเป็น friendly fire จาก misidentification ของ CENTCOM · Mehr ถอนข่าวที่อ้างว่าระบบป้องกันอิหร่านยิง · ด้านการทูต: อิหร่านเสนอเปิดฮอร์มุซใน 7 วันแลกยกเลิก blockade/แช่แข็งทรัพย์สิน, Guterres เสนอสูตร "เปิดช่องแคบแลกสิทธิ์เสริมสมรรถนะยูเรเนียม", ปากีสถานเสนอเป็นเจ้าภาพเจรจาที่อิสลามาบาด — ไวท์เฮาส์บอกคุยกับคนกลาง "เป็นบวก"
+ทำไม: เมื่อวานตลาดกลัวการยกระดับเป็นสงครามตรง — วันนี้กลับเป็น de-escalation แต่อิหร่านยังโจมตีเรือ (น้ำมันอินเดีย MT Desh Viraat โดนที่ Fujairah) และสหรัฐฯ ยิงเรือ drone วางทุ่นระเบิดเป็นครั้งที่ 2 ในสัปดาห์
+
+**5) Aramco หั่นราคาขายเอเชียเดือนที่ 3 ติด — สงครามส่วนแบ่งตลาด**
+Arab Light ม.ค. ลด $1/บาร์เรล เหลือต่ำกว่า benchmark ภูมิภาค $8 · OPEC+ เลื่อนตัดสินใจโควตา 2027 ไปกลางปีหน้า, อิรักยังดันทุรังขอโควตาสูงขึ้น
+ทำไม: ราคาน้ำมันไม่ได้ถูกพยุงด้วยสงครามอีกแล้ว แต่ถูกกดด้วยอุปสงค์อ่อน+ซัพพลายล้น — เงินเฟ้อエネルギーฝั่งลดลงคือตัวช่วย Fed
+
+**6) ยูเครน: เครมลินเล่นเกมถ่วงเจรจา — 12 ตาย, เขื่อนสำคัญถูกยิง** (อัปเดต)
+Peskov บอกยุโรปต้อง "clarify จุดยืน" ก่อนเปลี่ยนรูปแบบเจรจา อ้าง transcript ปลอม (Burnham-Macron) เป็นเหตุตัดยุโรปออก · รัสเซียยิง Kyiv + เขื่อนบน Dnipro · MI6 ระบุรัสเซียเสียทหารตาย 6 แสนนาย
+ทำไม: เส้นทาง ceasefire สั้นลง แต่ความเสี่ยงที่ยุโรปถูกตัดออกจากโต๊ะเจรจาเพิ่มขึ้น — ตัวแปรต่อราคาก๊าซ/ค่าขนส่งยุโรปฤดูหนาว
+
+**7) สหรัฐฯ เรียกร้องจีนเรื่องอาวุธอวกาศ "หน้ามืด"** (อัปเดต)
+พลเรือเอกสหรัฐฯ กล่าวที่ Simi Valley ว่าการทดสอบยิงสกัดขีปนาวุธจากดาวเทียม (ต.ค.) เผยให้เห็นยุคสงครามอวกาศ และเป็นความท้าทายทางทหารใหม่
+
+**มุมมองวันนี้**
+• **จันทร์เปิดตลาด**: น้ำมันคือจุดที่ต้องจับตา — ขู่ Aramco HQ + ทรัมป์ฮุบน้ำมันเวเนซุเอลา เป็นบวกต่อราคา แต่ดีลฮอร์มุซ 7 วันเป็นลบ; คาดผันผวนสูง
+• **8-9 ธ.ค. FOMC**: ตลาดยังให้น้ำหนักขึ้น 25bp — แต่ payrolls -6,000 ทำให้ dot plot ปี 2027 คือของจริง; 10 ธ.ค. CPI ชี้ขาด
+• **ทิศทางหลัก: risk-off ต่อ** — crypto deleveraging ยังไม่จบ, AI trade เปราะ (Nvidia 10-Q), 11 ธ.ค. เดดไลน์งบสหรัฐฯ; เว้นแต่ดีลฮอร์มุซจริงจะพลิกเป็น risk-on เฉพาะน้ำมัน
+
+**🔗 แหล่งข่าว**
+1. https://www.cryptotimes.io/2026/12/05/bitcoin-price-crash-btc-plunges-17-to-43k-as-quantum-panic-3-79b-liquidations-hit/ | https://finance.yahoo.com/markets/crypto/articles/bitcoin-briefly-falls-below-41-181600450.html
+2. https://www.aljazeera.com/news/2026/12/5/red-sea-port-targeted-by-houthis-as-fighting-continues-with-saudi-coalition | https://amp.dw.com/en/yemen-saudi-coalition-launches-operation-against-houthis/a-80150972
+3. https://www.aol.com/articles/trump-touts-venezuela-takeover-during-025126000.html | https://www.batimes.com.ar/news/latin-america/venezuelan-military-recognises-maduros-vp-delcy-rodriguez-as-acting-president.phtml
+4. https://www.newsobserver.com/news/nation-world/world/article318409546.html | http://members.jpost.com/middle-east/iran-news/article-917188 | https://www.krgv.com/news/iran-proposes-a-deal-to-reopen-the-strait-of-hormuz-in-7-days-if-the-us-meets-its-conditions
+5. https://www.zaobao.com.sg/en/news/world/saudi-arabia-cuts-crude-prices-asia-third-straight-month
+6. https://www.reuters.com/world/europe/kremlin-says-it-wants-europeans-clarify-their-position-ukraine-talks-state-media-2026-12-05/ | https://www.sacbee.com/news/nation-world/world/article318409697.html
+7. https://www.newsobserver.com/news/nation-world/world/article318416341.html
+
+To stop or manage this job, send me a new message (e.g. "stop reminder World Impact Daily Brief (TH)").

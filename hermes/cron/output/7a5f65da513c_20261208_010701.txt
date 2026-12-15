@@ -1,0 +1,56 @@
+Cronjob Response: World Impact Daily Brief (TH)
+(job_id: 7a5f65da513c)
+-------------
+
+@everyone 🌍 **WORLD IMPACT BRIEF — วันอังคารที่ 8 ธ.ค. 2026**
+
+**1) ฮอร์มุซเดือด: เรือน้ำมัน 4 ลำถูกทุ่นระเบิด/ยิงติดไฟ — ไบเซนต์ลั่นรายได้น้ำมันอิหร่านเหลือศูนย์สิ้นเดือน** (อัปเดต)
+IRGC อ้าง 3 ลำชนทุ่นระเบิด (ตะวันออกช่องแคบ 1 + ทางตะวันตกเกาะ Ghanam นอกโอมาน 2) ส่วน UKMTO ยืนยันอีก 1 ลำถูกโพรเจกไทล์ · Bessent: รายได้น้ำมันอิหร่านจะเป็นศูนย์สิ้น ธ.ค. ครั้งแรกใน 47 ปี · หัวหน้าคณะนิวเคลียร์อิหร่านยืนยัน "ผู้นำสูงสุดยังไม่อนุมัติเจรจา"
+ทำไม: อิหร่านเสนอเปิดช่องแคบใน 2 วันแลกปลดล็อกเงิน/ยก sanctions แต่เส้นทางการเมืองตัน — ถ้าเสี่ยงลามถึงค่าเบี้ยประกันเรือ คือช็อกทั้งโลก
+ตลาด: Brent $89.89 (-1.9%), WTI $81.59 (-1.9%) ลดวันที่ 3 ติด — ซัพพลายล้นกลบข่าวสงคราม
+
+**2) สหรัฐฯ เสี่ยงชัตดาวน์ 11 ธ.ค. — เฮกเซธเตรียมคำสั่งตัดความช่วยเหลือยูเครนทั้งหมด** (ใหม่)
+WSJ เผยร่างคำสั่ง (ยังไม่เซ็น): ระงับ aid ยูเครนทั้งข่าวกรอง/โลจิสติกส์/กระสุน + ถอนทหารพันนายออกจากยุโรป หากงบไม่ผ่าน · ทรัมป์ขู่เองทาง Truth Social ว่าจะถอนทหารจากเอเชีย/ยุโรปและตัด foreign aid
+ทำไม: ชัตดาวน์จริง 12 ธ.ค. = ยุเครนเสียหลักกลางฤดูหนาว และเป็นแรงกดดันตรงต่อ NATO
+ตลาด: 10Y 5.01%, DXY 104.67 (-0.3%), ทอง $3,785 (+0.6%) — ยังไม่ price ความเสี่ยงชัตดาวน์
+
+**3) Nvidia งบสะเทือน: เลื่อนส่ง 10-Q, พบจุดอ่อนควบคุมภายใน, หุ้นร่วงต่อ** (ใหม่)
+ยื่น 12b-25 ต่อ SEC: พบ "material weakness", รายงานตรวจสอบของ PwC ปีงบ 2026 "เชื่อถือไม่ได้อีก" · บอร์ดสอบความสัมพันธ์ CEO Jensen Huang กับอดีตผู้บริหาร Megaspeed · หุ้น -5.7% จันทร์ ($130.87) ต่อจาก -7.8% ศุกร์, มูลค่าหาย ~$2.5 ล้านล้านจากจุดสูง ต.ค.
+ทำไม: กำหนดส่ง 10-Q คือ 9 ธ.ค. และ 11 ธ.ค. Huang ต้องขึ้นให้การต่อสภาสหรัฐ — เป็นตัวชี้ความเชื่อมั่น AI trade ทั้งโลก
+ตลาด: Nasdaq -1.74% (23,766), S&P -1.21% (7,209), Dow -0.73% (50,392)
+
+**4) Tesla-SpaceX ยกเลิกควบรวม — TSLA ดิ่ง 10.4% มูลค่าหาย $168B มากสุดในวันเดียวเป็นประวัติการณ์**
+ตกลง valuation ไม่ได้ (ฝั่ง Tesla ต้องเกิน $475/หุ้น) · ดีลนี้จะเป็น merger ใหญ่สุดในประวัติศาสตร์ (~$3.4T รวม)
+ทำไม: แผน "Elon Inc" ยุบ = คำถามใหม่ต่อ valuation/growth ของ Tesla และต่อ risk appetite ของสินทรัพย์เทค
+ตลาด: TSLA $368.08, SPCX -2.9% ($128.20)
+
+**5) Fed ประชุมวันนี้ — ขึ้นดอกเบี้ย 95% แต่จุดตัดจริงอยู่ที่ dot plot** (อัปเดต)
+FOMC 8-9 ธ.ค. คาด +25bp สู่ 4.00-4.25% · payroll พ.ย. -6,000 ตำแหน่ง + revise ลดอีก 78,000 (เฉลี่ย 3 เดือนเหลือ +47k) · ทรัมป์กดให้ "ลดแรง ๆ" ขณะตลาด price ขึ้นอีกครั้ง ม.ค.
+ทำไม: Warsh ต้องอธิบายว่า hike ต่อได้แม้แรงงานอ่อน — ถ้า dots 2027 สูงขึ้น หุ้น/EM เสี่ยงอีกรอบ
+ตลาด: 10Y 5.01%, DXY 104.67, ทอง $3,785, S&P 7,209
+
+**6) จีนเกินดุลการค้าทะลุ $1 ล้านล้านครั้งแรก — EU เปิดตัว "kill switch" 9 ธ.ค.** (ใหม่)
+ส่งออก พ.ย. +5.9% (คาด 3.8%), ไปสหรัฐ -29% แต่ EU +14.8%, ออสเตรเลีย +35.8% · EU เตรียมแพ็กเกจ DiversifyEU: 835 รายการ = 16% ของนำเข้า (เกือบครึ่งจากจีน) + ReadyEU สั่งภาษี/จำกัดบริการ/พัก IP ได้โดยไม่ต้องรอโหวตสมาชิก
+ทำไม: สงครามการค้าเปิด 2 แนวรบพร้อมกัน (truce สหรัฐ-จีนหมดอายุ 10 ม.ค. + EU) — เสี่ยงจีนตอบโต้ด้วย rare earth
+ตลาด: ยังไม่ชัด — Hang Seng -1.1%, หุ้นจีนแผ่นดินใหญ่ -1%
+
+**7) อิสราเอล: โหวตตั้งรัฐบาล Eisenkot ไม่ก่อนพฤหัสบดี ต้องจบใน 14 ธ.ค.**
+47 ที่นั่ง + Ra'am (8) = 55 เสียง, Joint List (11) abstain → ผ่านได้แบบ 55-54 · เนทันยาฮูยังเป็นรักษาการและล็อบบี้หาคนแปรพักตร์
+ทำไม: รัฐบาลเสียงปริ่มน้ำ = นโยบายกาซา/ซาอุฯ/ฮอร์มุซ พลิกได้ทุกเมื่อ
+
+**มุมมองวันนี้**
+• คืนวันพุธ 02:00 ไทย (10 ธ.ค.) Fed ประกาศ + dot plot, ตามด้วย CPI 10 ธ.ค. — ถ้า CPI แรง หุ้น/EM เสี่ยงอีกระลอก
+• 9 ธ.ค. Nvidia ครบกำหนดส่ง 10-Q · 11 ธ.ค. เส้นตายงบสหรัฐฯ — สองตัวจุดชนวน risk-off ที่ตลาดยัง underprice
+• BTC ~$47.5k เด้งราว 10% จากจุดต่ำ $40,875 (เสาร์) แต่ยัง -62% จาก ATH; Bitcoin Core เริ่ม soft fork กันควอนตัม — เด้งนี้ยังเปราะ
+• ทิศทางหลัก: risk-off — DXY/ยีลด์สูง, น้ำมันลงเพราะซัพพลายล้น ไม่ใช่เพราะสงครามคลี่คลาย
+
+🔗 **แหล่งข่าว**
+1. https://newsprd.rthk.hk/rthk/en/component/k2/1880663-20261208.htm | https://indianexpress.com/article/world/us-iran-war-israel-coalition-eisenkot-netanyahu-live-updates-bessent-tehran-will-lose-oil-revenue-hormuz-shipping-india-crude-prices-10995942/lite/ | https://tribune.com.pk/story/2644463/iran-refuses-nuclear-talks-with-us
+2. https://www.afp.com/en/trump-threatens-troop-ukraine-cuts-if-us-govt-shuts-down | https://kyivindependent.com/hegseth-weighs-halting-ukraine-aid-intelligence-sharing-amid-us-shutdown-threat-wsj-reports/
+3. https://www.marketwatch.com/story/nvidias-stock-drops-as-10-q-delay-raises-fresh-questions-for-investors-8c674d36 | https://uz.kursiv.media/en/2026-12-07/nvidia-stock-quarterly-filing-deadline/
+4. https://apnews.com/article/tesla-spacex-elon-musk-merger-ma-fb1347340c470afd53d7fb31bbbf9428 | https://www.cnbc.com/2026/12/07/spacex-and-tesla-terminate-merger-talks.html
+5. https://www.cnbc.com/2026/12/07/fed-rate-hike-december-2026-outlook.html | https://www.reuters.com/business/fed-raise-interest-rates-this-month-again-early-next-year-2026-12-02/
+6. https://www.investing.com/news/economy-news/chinas-november-exports-top-expectations-imports-underperform-4394859 | https://www.bloomberg.com/news/articles/2026-12-07/eu-to-launch-tariff-export-curb-plan-to-break-china-dependence
+7. https://www.timesofisrael.com/eisenkot-announced-he-formed-a-government-what-happens-now | https://apnews.com/article/israel-election-netanyahu-eisenkot-coalition-government-46211a040717ea7a0c643dad2204e537
+
+To stop or manage this job, send me a new message (e.g. "stop reminder World Impact Daily Brief (TH)").

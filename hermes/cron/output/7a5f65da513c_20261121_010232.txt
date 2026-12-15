@@ -1,0 +1,51 @@
+Cronjob Response: World Impact Daily Brief (TH)
+(job_id: 7a5f65da513c)
+-------------
+
+@everyone 🌍 **WORLD IMPACT BRIEF — วันเสาร์ที่ 21 พ.ย. 2026**
+
+**1) ตลาดโลกถล่มรอบใหม่ — S&P เข้า correction · Nasdaq ติดลบทั้งปี**
+S&P -3.7% ปิด 6,910.39 (ลบ 7 วันติด, สัปดาห์ -8.6%, ต่ำกว่า record 11.6%) · Nasdaq -5.3% 22,617.73 (ลบ 2.7% YTD) · Dow -1.9% 48,147 · VIX แตะ 40 ปิด ~37 สูงสุดตั้งแต่ เม.ย. 2025
+ทำไม: Fed ขึ้นดอกเบี้ย 9 ธ.ค. ตลาดให้ 99% (Waller เอ่ยถึง 50bp) + Anthropic -8.5% วันที่ 2 + Reuters รายงาน SEC สอบบัญชี Nvidia ทำ NVDA -14% (หาย $2.55T จากยอด ต.ค.) · มูลค่าหุ้นโลกหายแล้ว ~$9T จากยอด ส.ค.
+ตลาด: ทอง -4.4% ~$3,524 · BTC หลุด $60k แตะ $58,678 ต่ำสุดตั้งแต่ ก.ค. · DXY ~104 สูงสุด 19 เดือน · 10Y ร่วง ~17bp (บอนด์เป็นที่หลบเงิน)
+
+**2) รัสเซียถล่มยูเครนหนักสุดในสงคราม — 3 สะพานเคียฟพัง · ขีปนาวุธตกโปแลนด์**
+80+ ขีปนาวุธ 400+ โดรน, 8 ศพ 28 เจ็บ, ไฟดับหลายภูมิภาค, Odesa วิกฤต · Kh-101 2 ลูก + โดรน ตกในโปแลนด์ (NATO): Tusk เรียก "ยั่วยุโดยเจตนา", Rutte เรียก "grave violation" และจะเยือนโปแลนด์สุดสัปดาห์นี้
+ทำไม: เกิดไม่กี่ชั่วโมงหลังแถลงการณ์สันติภาพเซินเจิ้น — คำมั่น"ลดความเสี่ยง"ของ 3 มหาอำนาจใช้ไม่ได้จริง และดึง NATO เข้าใกล้มาตรา 4 มากขึ้น
+ตลาด: ยังไม่มีปฏิกิริยาชัด (น้ำมันไม่ขึ้นเพราะซัพพลายกลับมาแล้ว)
+
+**3) ไต้หวัน -17.5% สัปดาห์เลวร้ายสุดตั้งแต่ 1991 (อัปเดต)**
+Taiex -6.2% ปิด 36,033.29 · KOSPI -5.2% · Nikkei -5.1% 56,436 (ต่ำสุด 7 เดือน) · ต่างชาติขายสุทธิ NT$209B · FSC คุม short-selling ครั้งที่ 2 ในเดือน
+ทำไม: เทค/ชิปคือ 70%+ ของดัชนี และ TSMC เริ่มตัดออเดอร์ลูกค้าจีน 16nm ตามกฎสหรัฐฯ — ห่วงโซ่ชิปโลกถูกกดทั้งดีมานด์ AI และกฎส่งออกพร้อมกัน
+
+**4) น้ำมันลงสัปดาห์ที่ 3 ติด — แต่ความเสี่ยงฮอร์มุซยังสูง (อัปเดต)**
+Brent ~$92 (+0.3%) สัปดาห์ -5% · WTI ~$84 · เรือผ่านช่องแคบกลับมาระดับก่อนสงคราม · IRGC ยังโจมตีเรือ ~1 ครั้ง/วัน · ฮูตียิงริยาดอีกครั้ง, coalition ถล่มโกดังอาวุธ Hodeidah
+ทำไม: ตลาดเดิมพันว่า "สงครามยืดแต่ซัพพลายไม่ขาด" — ถ้าฮอร์มุซสะดุด พรีเมียม geopolitics กลับมาในวันเดียว · Iran ส่งสัญญาณเจรจา (Araqchi) แต่ Trump บอกข้อเสนอ "รับไม่ได้"
+
+**5) Trump ขู่แบน/ภาษีบริษัทสหรัฐฯ ที่ไปสร้าง data center ต่างประเทศ**
+"จะไม่ยอมให้สร้างนอกประเทศ" + "ภาษีมหาศาล" — ไม่มีรายละเอียด และทีมงานเพิ่งรู้ตอนแถลง
+ทำไม: กระทบแผนลงทุน AI ของ Alphabet/Amazon/Microsoft/Meta/Oracle และต้นทุน AI buildout ทั้งโลก หลังเดโมแครตชนะ midterms และผลสำรวจ 64% คนอเมริกันค้าน data center ใกล้บ้าน
+
+**6) EU–UK ดีล reset ใหญ่สุดหลัง Brexit**
+อาหาร/สัตว์/พืชไม่ต้องตรวจใบรับรอง (อังกฤษประเมิน +£5.1B/ปี, มีผล มี.ค. 2028) · เชื่อมตลาดคาร์บอน 2028 (ยกเว้น CBAM) · youth mobility 100,000 คน/ปี อายุ 18-31 อยู่ได้ 3 ปี · ยังติดเรื่องค่าเทอม
+ทำไม: ลดต้นทุนการค้าข้ามช่องแคบ และปูทางก่อน CBAM ของ EU บังคับเต็มที่
+
+**7) WFP ตัดเป้าช่วยเหลือปี 2027 เหลือ 91 ล้านคน**
+ขอทุน $12B (ปี 2026 ตั้งเป้า 110 ล้านคน) ขณะที่ 266 ล้านคนเผชิญหิวรุนแรง และเงินปีนี้ได้แค่ครึ่ง
+ทำไม: El Niño + ต้นทุนอาหาร/ขนส่งจากสงครามอิหร่าน = เสี่ยง "วิกฤตอาหารโลกครั้งที่ 3 ใน 6 ปี" หนักสุดที่ซูดาน
+
+**มุมมองวันนี้**
+• ทิศทางหลักยัง **risk-off** จากดอกเบี้ยจริงบวก + AI unwind — จับตาเปิดตลาดเอเชียจันทร์นี้ และแนวรับ S&P 6,850–6,900
+• 48 ชม.: Rutte เยือนโปแลนด์/มาตรา 4, ข่าว Nvidia–SEC/California AG (หมายเรียก 19 พ.ย.), ทรัมป์จะลงรายละเอียดภาษี data center หรือไม่, สภาพคล่องบางช่วง Thanksgiving
+• ตัวเลขสำคัญ: FOMC 9 ธ.ค. (99% ขึ้น 25bp) · BOJ 17–18 ธ.ค. (~77–86%) · USD/JPY ใกล้ 160 เสี่ยงแทรกแซง
+
+🔗 **แหล่งข่าว**
+1. https://www.cnbc.com/2026/11/19/stock-market-today-live-updates.html | https://www.myrtlebeachonline.com/news/nation-world/national/article318174488.html | https://bitcoinmagazine.com/markets/bitcoin-price-crashes-below-60000 | https://oag.ca.gov/news/press-releases/attorney-general-bonta-serves-investigative-subpoena-nvidia
+2. https://www.reuters.com/3fec1b0a85a0/world/europe/fire-broke-out-ukraines-kyiv-after-missile-strike-mayor-says-2026-11-20 | https://www.adn.com/nation-world/2026/11/20/russian-missiles-land-in-poland-as-europe-held-military-drills-nearby-nato-calls-it-a-violation
+3. https://www.bloomberg.com/news/articles/2026-11-20/taiwan-stocks-taiex-twse-1991-ai-chips-tsmc-hon-hai-foxconn | https://247wallst.com/investing/2026/11/20/taiwan-stock-market-falls-6-2-to-cap-its-worst-week-since-1991-as-kospi-closes-down-5-2-and-nikkei-225-drops-5-1-in-ai-chip-selloff/
+4. https://www.cnbc.com/2026/11/20/oil-wti-brent-hormuz.html
+5. https://www.cnbc.com/2026/11/20/trump-data-centers-ai-companies-tax.html
+6. https://www.reuters.com/world/uk/what-eu-uk-have-agreed-summit-2026-11-20/
+7. https://www.sunherald.com/news/nation-world/world/article318171514.html
+
+To stop or manage this job, send me a new message (e.g. "stop reminder World Impact Daily Brief (TH)").

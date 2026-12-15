@@ -1,0 +1,18 @@
+[Unit]
+Description=Hermes bot gateway (%i)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+Environment=PATH=/root/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=HOME=/root
+WorkingDirectory=/root
+ExecStart=/root/.local/bin/hermes -p %i gateway run
+Restart=always
+RestartSec=10
+StandardOutput=append:/root/.hermes/logs/bot-%i.log
+StandardError=append:/root/.hermes/logs/bot-%i.log
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,79 @@
+Cronjob Response: spec-review-0810 (groq ฟรี)
+(job_id: 66eaa967b119)
+-------------
+
+spec review · 2026-11-26 08:12 · engine=gemini · 63.1s · 68 บรรทัด
+
+### 1) บทสรุปผู้บริหาร
+จากการตรวจความสอดคล้องของสเปกใน digest ระหว่าง `HOUSE_RULES.md` และ `CPP_STACK.md` พบ **(ก) กฎที่ขัดกันระหว่างไฟล์** ในประเด็นหลักเรื่อง Stack ที่อนุญาต โครงสร้างไฟล์ ระบบเทสต์ เครื่องมือตรวจสอบ และข้อห้ามเพิ่ม dependency รวมถึงการใส่ตัวเลขโดยไม่มีแหล่งอ้างอิง (อ้างอิง `HOUSE_RULES.md` หัวข้อ `1)`, `2)`, `4)`, `5)`, `7)` และ `CPP_STACK.md` หัวข้อ `1)`–`6)`) นอกจากนี้ยังพบ **(ข) กฎที่ขาดแต่จำเป็น** เช่น เช็กลิสต์ที่ถูกตัดตอนใน `CPP_STACK.md` หัวข้อ `7)`, การขาด `*_STACK.md` ของภาษาที่ระบุใน `HOUSE_RULES.md`, และการขาดกติกาเชื่อมโยงวิธีใช้ `CPP_STACK.md` ร่วมกับ `HOUSE_RULES.md` ทั้งนี้ตามส่วนหัวของ `HOUSE_RULES.md` หากสเปกภาษาขัดกันให้ `HOUSE_RULES.md` ชนะ และต้องถามก่อนจะทำต่อ
+
+---
+
+### 2) ข้อค้นพบสำคัญ
+> *หมายเหตุการอ้างอิง: ไม่พบ `[url]` ใน digest จึงอ้างอิงด้วย `[ชื่อไฟล์ / หัวข้อ]` ตามที่ปรากฏใน digest*
+
+#### (ก) กฎที่ขัดกันระหว่างไฟล์
+- **Stack ที่อนุญาตและภาษาหลักขัดกัน**: `HOUSE_RULES.md` หัวข้อ `1) Stack ที่อนุญาต` จำกัดเฉพาะ Frontend (React + TypeScript (strict) + Tailwind + shadcn/ui) และ Backend (Rust (axum) + sqlx, ฐานข้อมูล SQLite → PostgreSQL) แต่ `CPP_STACK.md` ส่วนหัวและหัวข้อ `1) เวอร์ชันที่ล็อก` กำหนดให้ใช้ C++20 (ISO/IEC 14882:2020) ร่วมกับ CMake, GoogleTest/Catch2, clang-tidy, clang-format และ cppcheck [`HOUSE_RULES.md / 1) Stack ที่อนุญาต`, `CPP_STACK.md / 1) เวอร์ชันที่ล็อก`]
+- **การเพิ่ม dependency ขัดกัน**: `HOUSE_RULES.md` หัวข้อ `1) Stack ที่อนุญาต` ห้ามเพิ่ม dependency ใหม่เอง (หากจำเป็นต้องบอกเหตุผล + ขนาด + ทางเลือก) ขณะที่ `CPP_STACK.md` หัวข้อ `1)`, `4)`, `5)` กำหนดให้ใช้ GoogleTest / Catch2, `tl::expected` library และ `benchmark` library / Google Benchmark โดยไม่ได้ระบุขั้นตอนขออนุญาตหรือขนาด/ทางเลือก [`HOUSE_RULES.md / 1) Stack ที่อนุญาต`, `CPP_STACK.md / 1), 4), 5)`]
+- **โครงสร้างไฟล์และชื่อไฟล์ Template ขัดกัน**: `HOUSE_RULES.md` หัวข้อ `7) ชื่อไฟล์/ฟังก์ชันที่ต้องใช้` บังคับโครงสร้าง Rust (`src/main.rs`, `src/routes/<resource>.rs`, `src/state.rs`, `src/error.rs`, `src/models.rs`), TS (`src/types.ts`, `src/api/client.ts`, `src/components/<Name>.tsx`) และ SQL (`migrations/NNNN_<verb>_<table>.sql`) พร้อมห้ามตั้งชื่อเอง แต่ `CPP_STACK.md` หัวข้อ `3) โครงสร้างโปรเจกต์` กำหนดโครงสร้าง `CMakeLists.txt`, `.clang-format`, `.clang-tidy`, `cppcheck.cfg`, `include/project/...`, `src/core.cpp`, `src/utils.cpp`, `tests/`, `docs/`, `scripts/` [`HOUSE_RULES.md / 7)`, `CPP_STACK.md / 3)`]
+- **เกณฑ์เทสต์และเครื่องมือตรวจคุณภาพโค้ดขัดกัน**: `HOUSE_RULES.md` หัวข้อ `4) เทสต์ (ขาดไม่ได้)` กำหนดใช้ `#[tokio::test]` ≥ 3 เคสด้วย `tower::ServiceExt::oneshot`, `tsc --noEmit`, `npm run build`, `cargo clippy -- -D warnings` และ `ruff`/`eslint` ส่วน `CPP_STACK.md` หัวข้อ `5) เทสต์` และ `6) คุณภาพโค้ด` กำหนดใช้ GoogleTest, Coverage ≥ 80%, ≥ 5 เคสต่อคลาส, Integration test ≥ 1 ชุด, Performance regression, `ctest`, `clang-tidy`, `clang-format`, `cpplint` และ `cppcheck` [`HOUSE_RULES.md / 4)`, `CPP_STACK.md / 5), 6)`]
+- **ตัวเลขเกณฑ์ในเอกสารไม่มีแหล่งอ้างอิง**: `HOUSE_RULES.md` หัวข้อ `2) ของต้องห้าม` ข้อ 6 ห้ามใส่ตัวเลข/ราคา/ขีดความสามารถในเอกสารโดยไม่มีแหล่งอ้างอิง และหัวข้อ `5)` ย้ำว่าถ้ามีตัวเลขในคำอธิบายต้องมีแหล่งอ้างอิง แต่ `CPP_STACK.md` หัวข้อ `5) เทสต์` กำหนดตัวเลข Coverage ≥ 80% และเพิ่ม latency ไม่เกิน 10% โดยไม่ระบุแหล่งอ้างอิง [`HOUSE_RULES.md / 2), 5)`, `CPP_STACK.md / 5)`]
+
+#### (ข) กฎที่ขาดแต่จำเป็น
+- **เช็กลิสต์ก่อนส่งงานใน `CPP_STACK.md` ขาดและถูกตัดตอน**: `CPP_STACK.md` หัวข้อ `7) เช็กลิสต์ก่อนส่งงาน — 6 ข้อ เป็น checkbox` ระบุว่ามี 6 ข้อ แต่ใน digest มีเพียง 5 ข้อ โดยข้อที่ 5 ข้อความขาดหายกลางคำ (`"...ระดับ glo"`) และไม่มีข้อที่ 6 ทำให้ไม่สามารถตรวจเช็กก่อนส่งงานได้ครบตามหัวข้อ [`CPP_STACK.md / 7) เช็กลิสต์ก่อนส่งงาน`]
+- **ขาดไฟล์ `*_STACK.md` ของภาษาที่บังคับใช้จริงใน `HOUSE_RULES.md`**: `HOUSE_RULES.md` หัวข้อ `1)`, `4)`, `7)` ระบุการใช้ Rust (axum + sqlx), React + TypeScript, SQL และอ้าง `ruff` (ซึ่งใช้ตามภาษาในข้อ 4) แต่ใน digest มีเพียง `HOUSE_RULES.md` และ `CPP_STACK.md` ไม่ปรากฏไฟล์ `*_STACK.md` สำหรับ Rust, TypeScript หรือภาษาที่ใช้ `ruff` [`HOUSE_RULES.md / 1), 4), 7)`]
+- **ขาดกติกาขอบเขตการใช้ C++20 ร่วมกับโปรเจกต์หลัก**: ไม่มีข้อกำหนดในทั้ง `HOUSE_RULES.md` และ `CPP_STACK.md` ว่าส่วนใดของระบบใช้ C++20 แทนหรือร่วมกับ Rust/TypeScript และไม่ได้กำหนดข้อยกเว้นให้ `CPP_STACK.md` ข้ามข้อจำกัดของ `HOUSE_RULES.md` หัวข้อ `1)` และ `7)` [`HOUSE_RULES.md / ส่วนหัว, 1), 7)`, `CPP_STACK.md / 1), 3)`]
+- **ขาดกฎเรื่อง API, ความปลอดภัยโค้ด และการส่งงานของ C++ ใน `CPP_STACK.md`**: `CPP_STACK.md` ไม่มีข้อกำหนดเทียบเท่ากับ `HOUSE_RULES.md` ได้แก่ รูปแบบ API/HTTP status/JSON (`200`, `201`, `404`, `422`, `500`), การแปลง `camelCase`/`snake_case`, ข้อห้ามไฟล์ขยะ (เทียบเท่า `target/`, `node_modules/`, `.env`), กฎห้าม `print()`/log ค้าง และนิยาม `<contract.json>` สำหรับ `bin/check_script.py` หรือสเปกของ `bin/gen_code.py` [`HOUSE_RULES.md / 2), 3), 5), 9)`, `CPP_STACK.md / ส่วนหัว, 2)–7)`]
+- **ขาดตัวอย่างโค้ดและไฟล์คอนฟิกตัวอย่างใน `CPP_STACK.md`**: `CPP_STACK.md` หัวข้อ `1)` และ `3)` อ้างถึง `CMakeLists.txt`, `.clang-format`, `.clang-tidy`, `cppcheck.cfg` และหัวข้อ `3)` ไม่มีไฟล์จุดเริ่มต้น (เช่น main) รวมถึงไม่มี Golden example เหมือนใน `HOUSE_RULES.md` หัวข้อ `8)` และ `8.1)` [`HOUSE_RULES.md / 8), 8.1)`, `CPP_STACK.md / 1), 3)`]
+
+---
+
+### 3) ตัวเลข/ราคา ถ้ามี
+- **ราคา**: ไม่พบข้อมูล
+- **ตัวเลขที่ปรากฏใน digest**:
+  - `HOUSE_RULES.md`:
+    - หัวข้อ `3)`: HTTP status `200`, `201`, `404`, `422`, `500`
+    - หัวข้อ `4)`: Rust ≥ `3` `#[tokio::test]`
+    - หัวข้อ `8)`: axum `0.7` (ห้าม `0.6`), ตัวอย่าง bind `127.0.0.1:8080`, error `E0277`
+    - หัวข้อ `9)`: ผ่านเกณฑ์ความสอดคล้อง ≥ `90%`
+  - `CPP_STACK.md`:
+    - ส่วนหัว: C++`20`, timestamp `2026-11-15 15:03`
+    - หัวข้อ `1)`: ISO/IEC `14882:2020`, GCC ≥ `11.1`, Clang ≥ `13.0`, MSVC ≥ `19.30` (Visual Studio `2022`), CMake ≥ `3.20` (`CMAKE_CXX_STANDARD` = `20`), GoogleTest ≥ `1.13`, Catch2 ≥ `3.5`, clang-tidy ≥ `15`, clang-format ≥ `15`, cppcheck ≥ `2.10`
+    - หัวข้อ `2)`: หัวข้อระบุ `5-8` ข้อ (มี `8` ข้อ)
+    - หัวข้อ `4)`: ระบุ `1` วิธีหลัก
+    - หัวข้อ `5)`: Coverage ≥ `80%`, หน่วยทดสอบต่อคลาส ≥ `5` เคส, Integration test ≥ `1` ชุด, latency ไม่เกิน `10%`, build และ test สำเร็จ `100%` (หัวข้อ `6)`)
+    - หัวข้อ `7)`: หัวข้อระบุ `6` ข้อ (ปรากฏ `5` ข้อ)
+
+---
+
+### 4) ข้อมูลที่ยังไม่ยืนยัน หรือข้อขัดแย้ง
+- **ข้อขัดแย้งระหว่าง `HOUSE_RULES.md` กับ `CPP_STACK.md`**: ตามที่ระบุในข้อ `2)(ก)` ทั้งเรื่อง Stack หลัก, dependency, โครงสร้างไฟล์, เครื่องมือเทสต์/lint และการใส่ตัวเลขไม่มีแหล่งอ้างอิง โดยส่วนหัวของ `HOUSE_RULES.md` กำหนดว่า *"ถ้าขัดกับ spec ภาษา ให้ HOUSE_RULES ชนะ และต้องถามก่อนจะทำต่อ"* [`HOUSE_RULES.md / ส่วนหัว`]
+- **ข้อขัดแย้งภายใน `HOUSE_RULES.md`**:
+  - หัวข้อ `4) เทสต์` ระบุให้รัน `ruff`/`eslint` ตามภาษา ทั้งที่หัวข้อ `1) Stack ที่อนุญาต` ไม่ได้ระบุภาษาที่ใช้ `ruff` [`HOUSE_RULES.md / 1), 4)`]
+  - หัวข้อ `2) ของต้องห้าม` ข้อ 1 ห้าม `unwrap()`/`expect()` ในเส้นทางรับ input จากผู้ใช้ ขณะที่หัวข้อ `8)` และ `8.1)` อนุญาต `expect()` เฉพาะตอน bootstrap และใช้ `unwrap()` ใน Golden example ของเทสต์ [`HOUSE_RULES.md / 2), 8), 8.1)`]
+- **ข้อขัดแย้งภายใน `CPP_STACK.md`**:
+  - หัวข้อ `1)` อนุญาต `GoogleTest ≥ 1.13` หรือ `Catch2 ≥ 3.5` แต่หัวข้อ `5)` กำหนดเฟรมเวิร์กเฉพาะ `GoogleTest (GoogleTest ≥ 1.13)` [`CPP_STACK.md / 1), 5)`]
+  - หัวข้อ `2)` ข้อ 4 ระบุให้ *"จัดการ error ผ่านกลไกเดียว (exception หรือ `std::expected` ตามโครงการ)"* แต่หัวข้อ `4)` กำหนดให้ใช้ทั้ง *exception* (ข้อผิดพลาดที่ไม่คาดคิด) และ `std::optional`/`std::expected` (หรือ `tl::expected`) ร่วมกัน และหัวข้อ `7)` ข้อ 4 ระบุเฉพาะการใช้ exception [`CPP_STACK.md / 2), 4), 7)`]
+  - หัวข้อ `1)` ระบุ `clang-format` ใช้ style `Google` หรือ `LLVM` ตามที่กำหนดใน `.clang-format` แต่ไฟล์ `.clang-format` ยังไม่ปรากฏใน digest [`CPP_STACK.md / 1)`]
+- **ข้อมูลที่ยังไม่สมบูรณ์/ถูกตัดตอน**:
+  - `CPP_STACK.md` หัวข้อ `7)` ขาดข้อความท้ายข้อที่ 5 (`"...ระดับ glo"`) และขาดข้อที่ 6 [`CPP_STACK.md / 7)`]
+  - ไม่พบไฟล์ `*_STACK.md` ของ Rust/TypeScript, `<contract.json>`, `bin/check_script.py`, และ `bin/gen_code.py` ใน digest [`HOUSE_RULES.md / 1), 9)`, `CPP_STACK.md / ส่วนหัว`]
+
+---
+
+### 5) คำแนะนำเชิงปฏิบัติ 3 ข้อ
+1. **ปฏิบัติตามกติกาส่วนหัวของ `HOUSE_RULES.md` โดยหยุดถามก่อนลงมือทำ**: เนื่องจาก `CPP_STACK.md` ขัดกับ `HOUSE_RULES.md` หัวข้อ `1)` (Stack ที่อนุญาต) และหัวข้อ `7)` (Template ชื่อไฟล์) ให้ถามเจ้าของโปรเจกต์เพื่อยืนยันว่าโปรเจกต์นี้จะใช้ Rust/TypeScript ตาม `HOUSE_RULES.md` หรืออนุญาตให้ใช้ `CPP_STACK.md` ในส่วนใด พร้อมบันทึกเหตุผล ขนาด และทางเลือกหากต้องเพิ่ม dependency ตาม `HOUSE_RULES.md` หัวข้อ `1)` [`HOUSE_RULES.md / ส่วนหัว, 1), 7)`, `CPP_STACK.md / 1), 3)`]
+2. **แก้ไขความขัดแย้งและเติมส่วนที่ขาดใน `CPP_STACK.md`**: เติมข้อความข้อ 5 และข้อ 6 ในหัวข้อ `7) เช็กลิสต์ก่อนส่งงาน` ให้ครบ 6 ข้อ, ปรับหัวข้อ `1)` กับ `5)` เรื่อง `GoogleTest`/`Catch2` และหัวข้อ `2)` ข้อ 4 กับหัวข้อ `4)` เรื่องกลไกจัดการ error ให้สอดคล้องกัน รวมถึงระบุแหล่งอ้างอิงให้ตัวเลข `80%` และ `10%` ในหัวข้อ `5)` เพื่อให้สอดคล้องกับ `HOUSE_RULES.md` หัวข้อ `2)` ข้อ 6 และหัวข้อ `5)` [`HOUSE_RULES.md / 2), 5)`, `CPP_STACK.md / 1), 2), 4), 5), 7)`]
+3. **จัดเตรียมสเปกและโครงร่างที่อ้างถึงใน digest ให้ครบ**: ตรวจสอบหรือจัดทำ `*_STACK.md` สำหรับ Stack ที่อนุญาตใน `HOUSE_RULES.md` หัวข้อ `1)` (Rust, TypeScript/React) รวมถึงชี้แจงขอบเขตของ `ruff` ในหัวข้อ `4)` และกำหนดโครงสร้าง `<contract.json>` สำหรับ `bin/check_script.py` ตาม `HOUSE_RULES.md` หัวข้อ `9)` ก่อนเริ่มสร้างโค้ด [`HOUSE_RULES.md / 1), 4), 9)`]
+
+---
+
+### 6) แหล่งอ้างอิงท้ายรายงาน
+- URL: ไม่พบข้อมูล
+- เอกสารจาก digest:
+  - `HOUSE_RULES.md` — ส่วนหัว และหัวข้อ `1)` ถึง `9)` (รวม `8.1)`)
+  - `CPP_STACK.md` — ส่วนหัว และหัวข้อ `1)` ถึง `7)`
+
+ไฟล์เต็ม: /shared/tests/spec_review_latest.md
+
+To stop or manage this job, send me a new message (e.g. "stop reminder spec-review-0810 (groq ฟรี)").

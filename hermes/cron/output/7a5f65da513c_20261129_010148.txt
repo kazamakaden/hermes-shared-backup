@@ -1,0 +1,56 @@
+Cronjob Response: World Impact Daily Brief (TH)
+(job_id: 7a5f65da513c)
+-------------
+
+@everyone 🌍 **WORLD IMPACT BRIEF — วันอาทิตย์ที่ 29 พ.ย. 2026**
+
+**1) ฮูตียิงขีปนาวุธใส่ริยาด (อัปเดต)**
+ซาอุฯ สกัด cruise missile เหนือริยาดเมื่อคืนศุกร์ พร้อมยิง ballistic missile ตกที่ Al-Shuqaiq · ฮูตี้อ้างถล่มสนามบิน King Khalid, โรงกลั่น Jazan (400,000 bpd), Hawiyah gas complex และสถานีไฟฟ้า 2 แห่งใน 48 ชม. (ไม่มีหลักฐานอิสระยืนยัน)
+ทำไม: โจมตีโครงสร้างพลังงานซาอุฯ ต่อเนื่องทุกวัน = supply premium ฝังลึกในราคาน้ำมัน
+ตลาด: เบรนต์ $95.44 (-1.2% ศุกร์ แต่ +3% สัปดาห์แรกของ พ.ย.) · WTI $83.08 · ANZ ชี้ทะลุ $100 ได้หากซัพพลายตึงจริง
+
+**2) OPEC+ ประชุมวันนี้ — คงโควตา แต่รอยร้าวอิรัก**
+4 การประชุมวันนี้ · 3 แหล่งข่าว Reuters: ตกลงเบื้องต้นคงเป้า Q1/2027 · อิรักขอฐาน 6 ล้าน bpd ขณะผู้ประเมินอิสระให้ 4.9 ล้าน (โควตาปัจจุบัน 4.431 ล้าน) · คาซัคสถานค้านเช่นกัน
+ทำไม: UAE ออกไปแล้ว — ถ้าอิรักไม่ได้รับตามที่ขอ เสี่ยง "OPEC แตก" จริง
+ตลาด: ยังไม่มีผลตัดสิน; เบรนต์แกว่ง $93-96 รอประกาศ
+
+**3) ไต้หวัน: DPP ผลดีสุดในรอบทศวรรษ แต่ KMT ยังคุมไทเป**
+DPP ชนะ 10 จาก 22 เขต (จาก 5 เมื่อ 4 ปีก่อน) พลิกได้ไทจุง · KMT ได้ 10 เขต · เชียงวาน-อันชนะ Puma Shen 53.8%-45.6% ที่ไทเป · จีนส่งเครื่องบินรบ 33 ลำ + เรือ 8 ลำล้อมเกาะช่วงศุกร์-เสาร์
+ทำไม: ฐานเสียง Lai แข็งขึ้นก่อนศึก 2028 แต่ปักกิ่งยังกดดัน — cross-strait premium ยังไม่คลาย
+ตลาด: ปิด weekend, จับตาวันจันทร์
+
+**4) แฮกเกอร์เจาะ Cloud One ของกองทัพอากาศสหรัฐฯ**
+Reuters (EXCLUSIVE): พบการบุกรุก ~1 เดือนก่อนระหว่างอัปเกรดระบบ · บล็อกการอัปเดตแอปทั้งแพลตฟอร์ม · Cyber Command เข้าประเมิน ยังไม่รู้ตัวตน/ขอบเขต/ข้อมูลหลุด
+ทำไม: Cloud One ถือข้อมูลเรดาร์ ระบบติดตามขีปนาวุธ และ logistics — ต่อเนื่องจาก FBI NCIC (21 พ.ย.)
+ตลาด: ยังไม่มีปฏิกิริยาชัด
+
+**5) WaPo: อิหร่านใช้ Starlink โจมตีกองทัพสหรัฐฯ**
+พบการใช้ Starlink โดยไม่ได้รับอนุญาต 2 ครั้งที่โยงกับการโจมตี · สหรัฐฯ ใช้ Starshield กับโดรนทางเดียวในแพ็กเกจถูก · Musk โกรธหลังทราบ
+ทำไม: ขอบเขตพลเรือน/ทหารของโครงข่ายดาวเทียมกลายเป็นความเสี่ยงเชิงยุทธศาสตร์
+ตลาด: ไม่กระทบโดยตรง แต่จับตาสัญญารัฐ-SpaceX
+
+**6) เรือรบรัสเซียจมที่เบงกาซี — ขบวนเสบียงต้องกลับลำ**
+โดรนทะเลยูเครนจม corvette Merkury ที่ท่าเบนกาซี 22 พ.ย. · ขบวนเรือ 3 ลำพร้อม frigate Golovko กลับลำแถบช่องแคบซิซิลี · Zelensky ยืนยันไม่ได้ประสานพันธมิตร
+ทำไม: สงครามลามสู่เมดิเตอร์เรเนียน กระทบฐานรัสเซียในลิเบีย/แอฟริกา
+ตลาด: ยังไม่มีปฏิกิริยา
+
+**7) สเปนเลือกตั้งวันนี้ — PP+Vox จ่อได้เสียงข้างมาก**
+โพลชี้ PP ~31% + Vox ~18% เกิน 176 ที่นั่ง · PSOE ~29-30% · CIS เป็นข้อยกเว้นชี้ฝั่งซ้ายชนะ
+ทำไม: รัฐบาลขวาจัดครั้งแรกหลังยุค Franco = ความเสี่ยงนโยบาย EU/ยูเครน/พลังงาน
+ตลาด: ผลคืนนี้, บุนด์/ยูโรอาจผันผวนวันจันทร์
+
+**มุมมองวันนี้**
+• OPEC+ วันนี้ (เวลาไทย): คงโควตา = เบรนต์ $93-97; ถ้าแตกแถวเรื่อง capacity = ผันผวนขึ้นแรง
+• เปิดตลาดจันทร์: ต้องตอบ 3 เรื่องพร้อมกัน (ฮูตี/ไต้หวัน/สเปน) — น้ำมัน ทอง ดอลลาร์ ได้แรงหนุนมากกว่าหุ้น
+• ทิศทางหลัก: risk-off เบา ๆ จาก geo premium + cyber ยังไม่ใช่ risk-off ทั้งระบบ
+
+🔗 **แหล่งข่าว**
+1. https://www.reuters.com/world/middle-east/saudi-arabia-intercepts-missiles-houthis-claim-attacks-riyadh-airport-energy-2026-11-28/ | https://www.miamiherald.com/news/business/article318273973.html
+2. https://www.reuters.com/business/energy/opec-set-keep-oil-production-targets-steady-first-quarter-sources-say-2026-11-27/ | https://www.reuters.com/business/energy/opec-may-roll-over-current-oil-output-targets-sunday-meeting-sources-say-2026-11-26/
+3. https://www.bloomberg.com/news/articles/2026-11-28/taiwan-goes-to-polls-in-tight-local-elections-as-china-watches | https://apnews.com/article/a7e3622548f69a41da3e1ec6ce9c9f19
+4. https://www.reuters.com/world/hackers-breach-us-air-force-flagship-cloud-one-computing-platform-2026-11-27/
+5. https://www.thenewstribune.com/news/nation-world/world/article318297756.html
+6. https://www.timeslive.co.za/news/2026-11-28-russian-military-flotilla-bound-for-libya-turns-around-after-warship-sunk-on-november-22-sources-say/
+7. https://www.reuters.com/world/europe/spains-snap-election-why-it-matters-who-might-win-2026-11-26/ | https://www.reuters.com/graphics/SPAIN-ELECTION/RESULTS/gkplygylbvb/
+
+To stop or manage this job, send me a new message (e.g. "stop reminder World Impact Daily Brief (TH)").

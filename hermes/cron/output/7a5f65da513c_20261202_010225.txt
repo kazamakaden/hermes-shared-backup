@@ -1,0 +1,56 @@
+Cronjob Response: World Impact Daily Brief (TH)
+(job_id: 7a5f65da513c)
+-------------
+
+@everyone 🌍 **WORLD IMPACT BRIEF — วันพุธที่ 2 ธ.ค. 2026**
+
+**1) Warren Buffett เสียชีวิตวัย 96 — จบยุค "Oracle of Omaha"**
+Berkshire แถลงช่วงเช้ามืดวันนี้ (เวลาไทย) ว่า Buffett ประธานกิตติมศักดิ์ ผู้เพิ่งวางมือจากเก้าอี้ chairman เมื่อ ก.ย. เสียชีวิตอย่างสงบ · Greg Abel เป็น CEO, Howard Buffett เป็น chairman · ทรัพย์สินส่วนตัว ~$160bn
+ทำไม: Berkshire มูลค่าเกิน $1tn ถือหุ้นใหญ่ Apple/ประกัน/ราง — ตลาดต้องทดสอบว่า "Buffett premium" ยังอยู่ไหม
+ตลาด: ประกาศหลังปิดตลาดสหรัฐฯ — ยังไม่มีปฏิกิริยา; จับตาพรีมาร์เก็ต BRK.A/BRK.B วันนี้
+
+**2) (อัปเดต) ฮอร์มุซ: เรือ 3 ลำชนทุ่นระเบิด — น้ำมันพุ่ง ~5%**
+IRGC อ้างเรือน้ำมัน 3 ลำชนทุ่นระเบิดและไฟไหม้ ขณะออกจากช่องแคบทางเส้นทางที่เตหะรานไม่รับรอง · หัวหน้าคณะเจรจา Qalibaf ขู่ "ถ้าอิหร่านส่งออกไม่ได้ คนอื่นก็ไม่ได้" · เจ้าหน้าที่สหรัฐฯ ปฏิเสธว่าไม่มีเรือถูกยิงใน 24 ชม.
+ทำไม: เรือเปล่าเข้าอ่าวเหลือน้อยลง 40% ตั้งแต่ ส.ค. = ความเสี่ยงขาดซัพพลายจริง ไม่ใช่แค่ risk premium
+ตลาด: เบรนต์ (ก.พ.) settle $94.79 (+4.8%), WTI $86.41 (+4.9%) · TASI -0.3%, DFM -0.9%
+
+**3) US 10Y กลับเหนือ 5% — ข้อมูลแรง ล็อก Fed ขึ้น 9 ธ.ค.**
+JOLTS ต.ค. 7.739 ล้าน (สูงสุดในรอบ 2.5 ปี), ISM 55.4 · FedWatch ให้ 25bp เกือบ 100% และ 50bp ~8% · payrolls ศุกร์นี้ชี้ขาด
+ทำไม: yield 5%+ คือเพดานใหม่ของสินทรัพย์เสี่ยงทั้งโลก โดยเฉพาะ AI ที่ก่อหนี้มหาศาล
+ตลาด: 10Y +13bp, 2Y +10bp · DXY 104.45 (ขึ้นวันที่ 4) · ทอง $3,611 (-0.4%) · S&P +0.8%, Nasdaq +1.3%
+
+**4) Nvidia: เอกสาร Megaspeed เผยสัญญา $13.3bn — Huang แถลงสดพรุ่งนี้**
+Huang ให้การปิดประตูเมื่อวาน ปฏิเสธรู้ว่า Alice Huang เป็นสายจีน · Reuters เผยเอกสารภายใน: สัญญา $13.3bn รวม Alibaba unit และผู้ขายโยง Inspur · พฤหัสนี้แถลง Senate Banking และร่างกฎหมายคุมชิปอาจถูกรวมเข้า NDAA
+ทำไม: ถ้ากฎหมายผ่าน = กำแพงถาวรกับท่อส่งชิป AI ผ่านเอเชียตะวันออกเฉียงใต้
+ตลาด: SOX +2.7%, KOSPI +2.8%, Taiex +2% — ตลาดเดิมพันว่าการสืบสวนไม่ลดยอดขาย
+
+**5) ยูโรโซน: เงินเฟ้อ 3.7% ต่ำคาด — ECB ขึ้น 17 ธ.ค. แน่นอน**
+HICP พ.ย. 3.7% (คาด 3.9%), core 2.4%, services 3.1% · ตลาดให้โอกาสขึ้น 25bp เป็น 2.75% ~92% และเห็นแค่ครั้งเดียวหลังจากนั้น
+ทำไม: ถ้าจริง = รอบขึ้นดอกเบี้ยโลกจบเร็วกว่าที่กลัว ต่างจาก Fed ที่ยังไปต่อ
+ตลาด: EUR/USD 1.089 ใกล้ต่ำสุดตั้งแต่ เม.ย. 2025
+
+**6) รัสเซียถล่ม Kyiv กลางวัน — เอสโตเนียปิดชายแดนรัสเซียทั้งหมด**
+ขีปนาวุธ 40 ลูก + โดรน ~100 ลำ, ตาย 5, สะพานข้าม Dnipro เสียหาย · เอสโตเนียปิดจุดผ่านแดนทั้ง 210 ไมล์ หลังเหตุ sabotage · Rutte ชี้รัสเซีย "หมดทาง"
+ทำไม: ขีปนาวุธรัสเซียเคยเข้าโปแลนด์เมื่อเดือนก่อน — สงครามกำลังลาก NATO เข้าไปตรง ๆ
+ตลาด: ยังไม่มีปฏิกิริยาชัด; จับตีก๊าซยุโรป
+
+**7) รูเปียห์อินโดนีเซียอ่อนสุดเป็นประวัติการณ์ 18,397/$**
+-9.3% ปีนี้ แย่สุดในเอเชีย · ต่างชาติขายหุ้น $5.38bn ปีนี้ สูงสุดตั้งแต่ 2011 · MSCI เตือนลดชั้น 2 ขั้นเป็น "standalone"
+ทำไม: เฟดขึ้นดอกเบี้ย + น้ำมันแพงกด EM ขาดดุล — ทะลุ 18,400 เมื่อไรเสี่ยงลามอาเซียน
+ตลาด: MSCI EM +0.2% แต่เงินไหลออกอินโดฯ ต่อ
+
+**มุมมองวันนี้**
+• เปิดตลาดสหรัฐฯ วันนี้เป็นรอบแรกที่ price ข่าว Buffett พร้อม ADP — จับ BRK.A/B และหุ้นที่ Berkshire ถือหนัก (Apple, BAC, AXP)
+• พฤหัส 22:00 ไทย Huang แถลงสด Senate Banking = จุดเสี่ยงสุดของหุ้น AI/ชิปเอเชีย; ศุกร์ payrolls (คาด ~90k) ตัดสิน 25 vs 50bp
+• ทิศทาง: risk-off เอียง — น้ำมัน +5%, 10Y >5%, ดอลลาร์แข็งพร้อมกัน = สภาพคล่องตึง; ถ้าเรือถูกยิงซ้ำที่ฮอร์มุซ = เร่งขาย
+
+**🔗 แหล่งข่าว**
+1. https://www.cnbc.com/2026/12/01/warren-buffett-dies-at-age-96.html | https://apnews.com/press-release/business-wire/press-release-f3f7c5ac39cc46eb8342595ad31082af
+2. https://www.reuters.com/world/middle-east/major-gulf-markets-fall-saudi-houthi-conflict-widens-2026-12-01/ | https://www.nationthailand.com/news/world/40074157
+3. https://www.reuters.com/5f374b32b07b/world/africa/dollar-hovers-near-20-month-high-ahead-us-labour-data-2026-12-01/ | https://www.fidelity.com/news/article/international/202612011135RTRSNEWSCOMBINED_L1N47C0RC_1
+4. https://www.reuters.com/world/china/megaspeed-records-reveal-13-billion-nvidia-deals-with-alibaba-unit-inspur-linked-2026-12-01/ | https://apnews.com/live/nvidia-jensen-huang-congress-news-updates-12-01-2026
+5. https://www.reuters.com/markets/europe/euro-zone-inflation-eases-december-rate-hike-still-likely-2026-12-01/
+6. https://www.reuters.com/world/rutte-says-desperate-russias-aggression-against-nato-will-not-succeed-2026-12-01/ | https://www.heraldsun.com/news/nation-world/world/article318332197.html
+7. https://www.fidelity.com/news/article/default/202612010038RTRSNEWSCOMBINED_L4N47C0AR_1
+
+To stop or manage this job, send me a new message (e.g. "stop reminder World Impact Daily Brief (TH)").

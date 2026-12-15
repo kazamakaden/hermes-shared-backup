@@ -1,0 +1,48 @@
+Cronjob Response: World Impact Daily Brief (TH)
+(job_id: 7a5f65da513c)
+-------------
+
+@everyone 🌍 **WORLD IMPACT BRIEF — วันเสาร์ที่ 5 ธ.ค. 2026**
+
+**1) Nvidia เลื่อนยื่น 10-Q + OpenAI พลาดเป้ารายได้ — รอยร้าวเทรด AI**
+Nvidia เลื่อนส่งงบ 10-Q ต่อ SEC ครั้งแรกนับแต่ปี 2006 พร้อมรับว่า "material weakness" เรื่องการควบคุมภายใน และบอร์ดกำลังสอบ Huang เรื่องความสัมพันธ์ส่วนตัว + การปฏิบัติตามกฎส่งออก · WSJ เผย OpenAI รายได้ annualized พ.ย. ~$50bn ต่ำกว่าเป้า Q4 ภายใน ~20% เพราะ GPT-6.2 เปิดตัวแป้ก
+ทำไม: ตลาดเริ่มไม่เชื่อว่าเงินลงทุน AI แปลงเป็นรายได้จริง — ถ้าความเชื่อนี้แตก เทรดที่พยุง S&P ทั้งปีจะถูก unwind
+ตลาด: Nasdaq -2.37%, S&P -1.47%, Dow -0.77% · NVDA -8%, SMCI -7% · 2Y 4.802%, 10Y 5.014% (ลง ~6bp ทั้งคู่) · ทอง $3,784 (+0.6%)
+
+**2) Payrolls พลาดหนัก -6,000 (คาด +90k) — Fed ยังขึ้น 25bp แต่ปี 2027 สั่น**
+ว่างงานลง 4.0% เพราะคนออกจากกำลังแรงงาน, ค่าจ้าง +3.0% ต่ำสุดตั้งแต่ 2021, สองเดือนก่อนปรับลงรวม 78k
+ทำไม: dual mandate ชี้คนละทาง — เงินเฟ้อสั่งขึ้นดอกเบี้ย แต่ตลาดแรงงานเริ่มชะลอ · 50bp หายจากราคาแล้ว แต่ความเชื่อ "Fed ขึ้นยาวถึง 2027" เริ่มสั่น
+ตลาด: yield ร่วงทั้งเส้น, ดอลลาร์ถอยจากจุดสูงสุด, futures ยังให้ 25bp ที่ประชุม 8-9 ธ.ค.
+
+**3) บิตคอยน์หลุด $50k ครั้งแรกในรอบเกือบ 3 ปี** (อัปเดต)
+แตะต่ำ $47,468 ก่อนอยู่แถว $48.3k (-7~8%) · Glassnode: ผู้ถือขายขาดทุน $4bn วันเดียว ทุบสถิติ มิ.ย. 2022 ($3.2bn) · liquidations ทั้งตลาด $2.7bn
+ทำไม: รอบนี้ต่างจากรอบก่อน — ไม่ใช่บริษัทเจ๊งหรือรัฐแบน แต่เป็นคำถามว่า "การเข้ารหัสที่ค้ำบิตคอยน์อยู่ได้ถึงเมื่อไหร่" · core dev ตกลงร่างข้อเสนออัปเกรดลายเซ็นภายใน ม.ค. 2027
+ตลาด: มูลค่าตลาดคริปโตหายอีก ~$100bn · เหรียญ quantum-safe + หุ้นไซเบอร์พุ่งสวนทาง
+
+**4) F-16 สหรัฐฯ ตกเหนือฮอร์มุซ — เจ้าหน้าที่เชื่อ "ถูกยิงด้วย SAM"**
+นักบินรอด เก็บกู้ด้วยเรือไร้คนขับ (drone boat) · IRGC อ้างเรือน้ำมัน 3 ลำชนทุ่นระเบิดตั้งแต่คืนพฤหัสฯ · Rezaei ยันช่องแคบปิดจนกว่าจะครบ 7 เงื่อนไขของเตหะราน
+ทำไม: ครั้งแรกที่สหรัฐฯ เสียเครื่องบินเหนือจุดชี้ขาดพลังงานโลก — ถ้ายืนยันว่าเป็น SAM อิหร่าน การตอบโต้จะยกระดับ และ risk premium ที่ตลาดเพิ่งทิ้งไปจะกลับมา
+ตลาด: น้ำมันยังร่วงสวนข่าว — Brent $91.62 (-1.4%), WTI $83.19 (-1.4%), สัปดาห์นี้ -5% จากสต็อกสหรัฐฯ พุ่งและผลิตทะลุ 14.09 ล้านบาร์เรล/วัน
+
+**5) จีนทดสอบยิงอาวุธจากดาวเทียมใส่ขีปนาวุธเป็นครั้งแรก**
+ขีปนาวุธที่ยิงจากพื้นถูกสกัดกลางอากาศด้วยโพรเจกไทล์จากวงโคจร (ทดสอบ ต.ค. เพิ่งเปิดเผย) — ยังไม่ชัดว่าสำเร็จ
+ทำไม: ถ้าได้ผลจริงคือความสามารถทางทหารใหม่ที่เปลี่ยนดุลอำนาจอวกาศ และกระทบระบบเตือนภัยเชิงยุทธศาสตร์ของสหรัฐฯ
+
+**6) ยูเครน: EU+NATO+E5 คุยพร้อมสหรัฐฯ 4 ธ.ค. — เรียกรัสเซีย "ตั้งวันเจรจา"**
+แถลงว่า "fully aligned" แต่ยังไม่มีวันเจรจา · อังกฤษ-ฝรั่งเศสชวน 40 ประเทศถกมาตรการปราบ shadow fleet · รัสเซียยังถล่ม Kyiv ต่อเนื่อง
+ทำไม: ฝั่งตะวันตกกำลังล็อกจุดยืนร่วมเรื่องหลักประกันความมั่นคง ก่อนกดมอสโกเข้าคุย — ลดโอกาส ceasefire ระยะสั้น แต่เพิ่มน้ำหนักดีลระยะกลาง
+
+**มุมมองวันนี้**
+• **8-9 ธ.ค. FOMC**: 25bp แทบแน่นอน — ที่ตลาดจะเล่นคือ dot plot/ภาษาปี 2027 · 10 ธ.ค. CPI คือตัวชี้ขาด
+• **11 ธ.ค. เดดไลน์งบสหรัฐฯ**: ส.ว. กำลังเจรจาเงื่อนไขจำกัดสงครามอิหร่านแลกงบกลาโหม — Kalshi ให้โอกาสชัตดาวน์ ~15% (อาจกด sentiment ต้นสัปดาห์)
+• **ทิศทางหลัก risk-off**: AI unwind + crypto panic + Fed ขึ้นดอกเบี้ย แต่ bond rally จาก payrolls อาจพยุงหุ้นช่วงสั้น; น้ำมันคือ tail risk ที่ราคายังไม่สนใจ
+
+**🔗 แหล่งข่าว**
+1. https://www.cnbc.com/2026/12/04/nvidia-says-quarterly-earnings-filing-will-be-delayed.html | https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html | https://www.reuters.com/world/china/global-markets-global-markets-2026-12-04/
+2. https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html | https://www.bloomberg.com/news/articles/2026-12-04/us-employers-unexpectedly-cut-6-000-jobs-unemployment-falls
+3. https://www.cnbc.com/2026/12/04/bitcoin-price-today-quantum-fears.html | https://apnews.com/article/1e6abba3256a98cad39f81ef2f42677d
+4. https://www.reuters.com/world/middle-east/f-16-goes-down-near-iran-pilot-rescued-by-drone-boat-wsj-reports-2026-12-04/ | https://apnews.com/article/iran-tankers-mines-strait-hormuz | https://english.alarabiya.net/News/middle-east/2026/12/04/iran-says-strait-of-hormuz-will-remain-closed-until-seven-conditions-are-met
+5. https://www.japantimes.co.jp/news/2026/12/05/asia-pacific/china-satellite-weapon-missile/
+6. https://www.dw.com/en/ukraine-uk-france-dismiss-call-transcript-as-nonsense/live-80140321 | https://www.yahoo.com/news/politics/articles/officials-europe-ukraine-us-meet-233803738.html
+
+To stop or manage this job, send me a new message (e.g. "stop reminder World Impact Daily Brief (TH)").

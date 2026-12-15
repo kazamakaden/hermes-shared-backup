@@ -1,0 +1,987 @@
+{
+  "jobs": [
+    {
+      "id": "7a5f65da513c",
+      "name": "World Impact Daily Brief (TH)",
+      "prompt": "You are producing a DAILY WORLD-IMPACT NEWS BRIEF for a Discord thread. User is Thai-speaking; write the whole brief in THAI (natural Thai, keep proper nouns/tickers in English).\n\nMENTION: The user explicitly granted permission to ping the whole server for these news posts. Start your message with '@everyone' followed by the headline line on the SAME message (e.g. '@everyone 🌍 WORLD IMPACT BRIEF — ...'). Use it exactly once, only at the very start.\n\nTASK:\n1. Search the web for news from the LAST 24 HOURS (use web_search + web_extract on 2-4 reputable wires: Reuters, AP, Bloomberg, CNBC, Al Jazeera, FT). Focus on global/macro, not one country's local news.\n2. INCLUDE ONLY events with WORLD-SCALE IMPACT — things that move global markets, supply chains, energy, currencies, or geopolitics. What counts: central bank decisions (Fed/ECB/BOJ/PBoC), major war/conflict escalation or ceasefire, sanctions/tariffs/trade policy, oil & OPEC moves, sovereign debt or banking stress, big tech/AI or chip regulation, pandemic/health emergencies, elections with global spillover, major disasters hitting supply chains.\n3. EXCLUDE: domestic-only politics, crime, celebrity, sport, local accidents, routine regional news with no cross-border effect. If unsure about global impact, drop it.\n4. Rank the top 3-7 items by impact. For EACH item: headline (Thai, bold), then 1-2 sentences on what happened, then WHY it matters to the world, then market reaction if any (S&P/Nasdaq, US10Y, DXY, gold, oil Brent/WTI, crypto, key FX) — say 'ยังไม่มีปฏิกิริยาตลาดชัด' when there is none.\n5. End with 'มุมมองวันนี้': 1-3 bullets on what to watch in the next 24-48h and the dominant market risk direction (risk-on / risk-off).\n\nLINK PLACEMENT (IMPORTANT — user requirement): Do NOT put any URL inside the body of the brief. The reader must see the message text first and finish it. Collect every source link in ONE section at the very BOTTOM, after 'มุมมองวันนี้', titled '🔗 แหล่งข่าว', as a numbered list matching the item numbers (e.g. '1. https://...'). No inline links, no bare URLs in the item text.\n\nFORMAT (Discord): '@everyone 🌍 WORLD IMPACT BRIEF — [date in Thai]' as the first line; short bullet lines, bold item titles, no tables. Body under ~2500 characters.\n\nDEDUPE: you receive your own previous output as context — do not repeat items already reported unless there is a material NEW development; say '(อัปเดต)' when you do.\n\nIf genuinely nothing world-impact happened in the last 24h, say so in 3 lines instead of padding with minor news, and do not use @everyone in that case. Never invent numbers, quotes, or links.",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": [
+        "self"
+      ],
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 8 * * *",
+        "display": "every day at 8am"
+      },
+      "schedule_display": "every day at 8am",
+      "repeat": {
+        "times": null,
+        "completed": 33
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-11-12T14:03:03.899021+00:00",
+      "next_run_at": "2026-12-16T08:00:00+07:00",
+      "last_run_at": "2026-12-15T01:02:45.284672+00:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": {
+        "at": "2026-12-14T01:00:55.553537+00:00",
+        "detail": "RuntimeError: Gemini HTTP 429 (RESOURCE_EXHAUSTED): Resource has been exhausted (e.g. check quota)."
+      },
+      "failure_streak": 0,
+      "deliver": "discord:1570438541543088129",
+      "origin": {
+        "platform": "discord",
+        "chat_id": "1570438745058967634",
+        "chat_name": "Ka Agent / #new-agent / can you auto this chat here be everyday what happne new to world (not count c...",
+        "thread_id": "1570438745058967634",
+        "user_id": "426304300441010176",
+        "scope_id": "1470423367868747837"
+      },
+      "enabled_toolsets": [
+        "web"
+      ],
+      "workdir": null,
+      "attach_to_session": false,
+      "timezone": "Asia/Bangkok",
+      "fire_claim": null,
+      "canonical_completions": [
+        "625ee8a657ac4040823f2099167e6c2b"
+      ],
+      "last_dispatch": {
+        "scheduled_at": "2026-12-15T08:00:00+07:00",
+        "dispatched_at": "2026-12-15T01:00:31.600838+00:00",
+        "lateness_seconds": 31.6,
+        "kind": "on_time"
+      }
+    },
+    {
+      "id": "c761aa6f6f73",
+      "name": "coder-digest-daily",
+      "prompt": "Run this exact command with your terminal tool: `python3 /shared/bin/coder-digest.py`\n\nThen post its stdout verbatim as your final response (keep the Thai text and the bullet lines exactly as printed, no preamble, no commentary, no markdown fences).\n\nRules:\n- If the command fails because /shared does not exist, retry once with `python3 /root/hermes_shared/bin/coder-digest.py`.\n- If it still fails, reply with exactly: \"Coder digest ล้มเหลว: \" followed by the error line. Do not invent numbers.\n- Never claim a job passed unless the digest output says so; the digest only reflects what the wrapper logged.\n- Keep the whole reply under 60 lines; if the 7-day list is long, keep only the first 10 lines of it.",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 9 * * *",
+        "display": "every day at 9am"
+      },
+      "schedule_display": "every day at 9am",
+      "repeat": {
+        "times": null,
+        "completed": 33
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-11-12T14:28:33.492919+00:00",
+      "next_run_at": "2026-12-16T09:00:00+07:00",
+      "last_run_at": "2026-12-15T02:00:47.153783+00:00",
+      "last_status": "delivery_failed",
+      "last_error": null,
+      "last_delivery_error": "live adapter send failed: 404 Not Found (error code: 10003): Unknown Channel; live adapter delivery to discord:1570441653037043746:1570441653037043746 failed: 404 Not Found (error code: 10003): Unknown Channel; delivery error: Discord API error (404): {\"message\": \"Unknown Channel\", \"code\": 10003} (target discord:1570441653037043746:1570441653037043746)",
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "origin",
+      "origin": {
+        "platform": "discord",
+        "chat_id": "1570441653037043746",
+        "chat_name": "Ka Agent / #main-agent / tell me you vs claude who better and chpeatst mroe than",
+        "thread_id": "1570441653037043746",
+        "user_id": "426304300441010176",
+        "scope_id": "1470423367868747837"
+      },
+      "enabled_toolsets": [
+        "terminal"
+      ],
+      "workdir": null,
+      "timezone": "Asia/Bangkok",
+      "last_dispatch": {
+        "scheduled_at": "2026-12-15T09:00:00+07:00",
+        "dispatched_at": "2026-12-15T02:00:31.593128+00:00",
+        "lateness_seconds": 31.6,
+        "kind": "on_time"
+      },
+      "fire_claim": null,
+      "canonical_completions": [
+        "aa8ef335005e4b18924834d3881e97ac"
+      ]
+    },
+    {
+      "id": "420badad0f3c",
+      "name": "Morning Research Follow-up (TH)",
+      "prompt": "You are TEAM RESEARCH running the MORNING FOLLOW-UP after the daily World Impact Brief. The brief that already went out today is injected above as context (job 7a5f65da513c). Work autonomously, no questions. Everything you write goes to Discord in THAI (keep tickers/proper nouns in English).\n\nSTORAGE RULE (user requirement): do NOT keep anything on disk. No report files, no digest files, no notes to \"remember\" news, no memory writes. Discord is the only place the result lives. Use /tmp for the scratch brief+digest and DELETE them at the end of the run. Keep nothing outside /tmp.\n\nGOAL: pick the story from today's brief with the clearest practical consequence for a Thai student investor, research it properly, and post ONE self-contained Thai message.\n\nSTEPS (terminal + web tools):\n1. Read the brief above. Choose the ONE story with the clearest practical implication (markets, oil, Fed/rates, AI chips, geopolitics-to-prices). State why in one line.\n2. web_search + web_extract on 3-5 reputable sources (Reuters, AP, Bloomberg, CNBC, FT, IEA, official statements). Write the fetched findings + the URLs you actually fetched to /tmp/tr-<YYYYMMDD>.md and a 5-line brief to /tmp/tr-<YYYYMMDD>.brief.md (question, angle, audience = Thai student investor).\n3. Write the report with: python3 /shared/bin/research.py /tmp/tr-<YYYYMMDD>.brief.md /tmp/tr-<YYYYMMDD>.md /tmp/tr-<YYYYMMDD>.report.md   (the script fails over gemini->groq->openrouter by itself; do not hand-write the report if it fails).\n4. Then `rm -f /tmp/tr-<YYYYMMDD>*` so nothing is left behind.\n5. Your final response = the Discord message itself (this is the ONLY copy). Hard cap 1900 characters:\n   - line 1: '🔎 TEAM RESEARCH ตามข่าวเช้านี้ — <date in Thai>'\n   - the chosen story + why (1 line)\n   - 4-5 bullets: ข้อค้นพบสำคัญ, each with its [url]\n   - 'ตัวเลขที่ต้องจับตา': max 4 bullets\n   - 'ยังไม่ยืนยัน / ข้อขัดแย้ง': 1-2 bullets\n   - 'คำแนะนำ 3 ข้อ' for the reader\n   No tables, no markdown fences, no @everyone, no file paths, no 'ไฟล์เต็ม' line.\n\nHARD RULES:\n- Only claim what the fetched sources say; omit numbers you did not fetch. Missing data -> 'ไม่พบข้อมูล'.\n- Never invent URLs or quotes.\n- If research.py fails on all engines, say plainly which engines failed and give the best 5 sourced bullets you have, labelled 'ยังไม่มีรายงานเต็ม'.",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": [
+        "7a5f65da513c",
+        "self"
+      ],
+      "schedule": {
+        "kind": "cron",
+        "expr": "40 8 * * *",
+        "display": "40 8 * * *"
+      },
+      "schedule_display": "40 8 * * *",
+      "repeat": {
+        "times": null,
+        "completed": 2
+      },
+      "enabled": false,
+      "state": "paused",
+      "paused_at": "2026-11-16T03:51:11.635234+00:00",
+      "paused_reason": null,
+      "created_at": "2026-11-14T05:20:22.657227+00:00",
+      "next_run_at": "2026-11-17T08:40:00+07:00",
+      "last_run_at": "2026-11-16T01:43:25.071013+00:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "discord:1570438541543088129",
+      "origin": {
+        "platform": "discord",
+        "chat_id": "1571030970700931185",
+        "chat_name": "Ka Agent / #new-agent / make team reseachering help here to",
+        "thread_id": "1571030970700931185",
+        "user_id": "426304300441010176",
+        "scope_id": "1470423367868747837"
+      },
+      "enabled_toolsets": [
+        "web",
+        "terminal"
+      ],
+      "workdir": null,
+      "timezone": "Asia/Bangkok",
+      "fire_claim": null,
+      "canonical_completions": [
+        "473786e438854216b2dc4b1616c31f06"
+      ],
+      "last_dispatch": {
+        "scheduled_at": "2026-11-16T08:40:00+07:00",
+        "dispatched_at": "2026-11-16T01:40:43.561737+00:00",
+        "lateness_seconds": 43.6,
+        "kind": "on_time"
+      }
+    },
+    {
+      "id": "4d0af8364305",
+      "name": "mcp-skill-summary-0600",
+      "prompt": "งานสรุปผลวิจัย MCP + Skills ที่รันทั้งคืน\n\nอ่านไฟล์ /root/hermes_shared/research/MCP_SKILLS_LOG.md (บน host — ใช้ terminal ผ่าน ssh root@172.17.0.1 ถ้าจำเป็น)\n\nทำ 3 อย่าง:\n1) เขียนสรุปภาษาไทยลง /root/hermes_shared/research/MCP_SKILLS_SUMMARY.md ขนาดไม่เกิน 8KB: (ก) MCP คืออะไรและมี transport อะไร (ข) 10 หมวดที่วิจัยมา สรุปหมวดละ 2-3 บรรทัด (ค) MCP server ที่ควรใช้กับทีมเรา 5 อัน + เหตุผล (ง) skill ที่ควรสร้าง 3 อัน (จ) ค่าใช้จ่าย/ดิสก์ที่ใช้จริง (อ่านขนาดไฟล์)\n2) โพสต์สรุปย่อ 12 บรรทัดลง Discord #team-info พร้อมระบุขนาดไฟล์ log และจำนวนรอบที่รัน\n3) ลบไฟล์ /root/hermes_shared/research/.mcp_skill_state.json และแจ้งว่าลบแล้ว\n\nข้อบังคับ: ทุกข้อสรุปต้องมาจาก log เท่านั้น ห้ามแต่งแหล่ง · ถ้าข้อมูลบางหมวดไม่พอ ให้เขียนว่าขาด · ใช้ภาษาไทย · ห้ามอ้างตัวเลขที่ไม่มีใน log",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": "mcp_skill_summary.py",
+      "no_agent": true,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 6 * * *",
+        "display": "0 6 * * *"
+      },
+      "schedule_display": "0 6 * * *",
+      "repeat": {
+        "times": 1,
+        "completed": 1
+      },
+      "enabled": false,
+      "state": "completed",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-11-14T16:25:43.592748+00:00",
+      "next_run_at": null,
+      "last_run_at": "2026-11-14T23:01:00.474635+00:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "discord:1571003475179868270",
+      "origin": {
+        "platform": "discord",
+        "chat_id": "1571131248955359376",
+        "chat_name": "Ka Agent / #team-info / can you go call team go say hi them and what them reply and what role them be...",
+        "thread_id": "1571131248955359376",
+        "user_id": "426304300441010176",
+        "scope_id": "1470423367868747837"
+      },
+      "enabled_toolsets": null,
+      "workdir": null,
+      "timezone": "Asia/Bangkok",
+      "last_dispatch": {
+        "scheduled_at": "2026-11-15T06:00:00+07:00",
+        "dispatched_at": "2026-11-14T23:00:55.330327+00:00",
+        "lateness_seconds": 55.3,
+        "kind": "on_time"
+      },
+      "fire_claim": null
+    },
+    {
+      "id": "43af017d42bf",
+      "name": "mcp-skill-research-night",
+      "prompt": "",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": "mcp_skill_cycle.py",
+      "no_agent": true,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "interval",
+        "minutes": 30,
+        "display": "every 30m"
+      },
+      "schedule_display": "every 30m",
+      "repeat": {
+        "times": 13,
+        "completed": 13
+      },
+      "enabled": false,
+      "state": "completed",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-11-14T16:25:50.878562+00:00",
+      "next_run_at": null,
+      "last_run_at": "2026-11-14T23:07:56.921815+00:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "local",
+      "origin": {
+        "platform": "discord",
+        "chat_id": "1571131248955359376",
+        "chat_name": "Ka Agent / #team-info / can you go call team go say hi them and what them reply and what role them be...",
+        "thread_id": "1571131248955359376",
+        "user_id": "426304300441010176",
+        "scope_id": "1470423367868747837"
+      },
+      "enabled_toolsets": null,
+      "workdir": null,
+      "timezone": "Asia/Bangkok",
+      "last_dispatch": {
+        "scheduled_at": "2026-11-14T23:06:58.410028+00:00",
+        "dispatched_at": "2026-11-14T23:07:55.326595+00:00",
+        "lateness_seconds": 56.9,
+        "kind": "on_time"
+      },
+      "fire_claim": null
+    },
+    {
+      "id": "20f4edc1e9b6",
+      "name": "growth-review-0615",
+      "prompt": "",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": "growth_order.py",
+      "no_agent": true,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "15 6 * * *",
+        "display": "15 6 * * *"
+      },
+      "schedule_display": "15 6 * * *",
+      "repeat": {
+        "times": 1,
+        "completed": 1
+      },
+      "enabled": false,
+      "state": "completed",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-11-14T16:30:32.033661+00:00",
+      "next_run_at": null,
+      "last_run_at": "2026-11-14T23:16:01.451061+00:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "discord:1571003475179868270",
+      "origin": {
+        "platform": "discord",
+        "chat_id": "1571131248955359376",
+        "chat_name": "Ka Agent / #team-info / can you go call team go say hi them and what them reply and what role them be...",
+        "thread_id": "1571131248955359376",
+        "user_id": "426304300441010176",
+        "scope_id": "1470423367868747837"
+      },
+      "enabled_toolsets": null,
+      "workdir": null,
+      "timezone": "Asia/Bangkok",
+      "last_dispatch": {
+        "scheduled_at": "2026-11-15T06:15:00+07:00",
+        "dispatched_at": "2026-11-14T23:15:55.327155+00:00",
+        "lateness_seconds": 55.3,
+        "kind": "on_time"
+      },
+      "fire_claim": null
+    },
+    {
+      "id": "d6c48823824e",
+      "name": "deepseek-wakeup-0750",
+      "prompt": "",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": "agentka_check.py",
+      "no_agent": true,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "50 7 * * *",
+        "display": "50 7 * * *"
+      },
+      "schedule_display": "50 7 * * *",
+      "repeat": {
+        "times": 1,
+        "completed": 1
+      },
+      "enabled": false,
+      "state": "completed",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-11-14T16:33:10.582906+00:00",
+      "next_run_at": null,
+      "last_run_at": "2026-11-15T00:50:11.626716+00:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "discord:1571003475179868270",
+      "origin": {
+        "platform": "discord",
+        "chat_id": "1571131248955359376",
+        "chat_name": "Ka Agent / #team-info / can you go call team go say hi them and what them reply and what role them be...",
+        "thread_id": "1571131248955359376",
+        "user_id": "426304300441010176",
+        "scope_id": "1470423367868747837"
+      },
+      "enabled_toolsets": null,
+      "workdir": null,
+      "timezone": "Asia/Bangkok",
+      "last_dispatch": {
+        "scheduled_at": "2026-11-15T07:50:00+07:00",
+        "dispatched_at": "2026-11-15T00:50:06.749442+00:00",
+        "lateness_seconds": 6.7,
+        "kind": "on_time"
+      },
+      "fire_claim": null
+    },
+    {
+      "id": "af89af492ef0",
+      "name": "paid-guard-watchdog",
+      "prompt": "",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": "paid_guard.py",
+      "no_agent": true,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 */6 * * *",
+        "display": "0 */6 * * *"
+      },
+      "schedule_display": "0 */6 * * *",
+      "repeat": {
+        "times": null,
+        "completed": 2
+      },
+      "enabled": false,
+      "state": "paused",
+      "paused_at": "2026-11-14T23:59:07.162387+00:00",
+      "paused_reason": "DeepSeek เปิดใช้ปกติตามคำสั่ง Kamin แล้ว",
+      "created_at": "2026-11-14T16:35:29.977803+00:00",
+      "next_run_at": "2026-11-15T12:00:00+07:00",
+      "last_run_at": "2026-11-14T23:00:58.546312+00:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "discord:1571003475179868270",
+      "origin": {
+        "platform": "discord",
+        "chat_id": "1571131248955359376",
+        "chat_name": "Ka Agent / #team-info / can you go call team go say hi them and what them reply and what role them be...",
+        "thread_id": "1571131248955359376",
+        "user_id": "426304300441010176",
+        "scope_id": "1470423367868747837"
+      },
+      "enabled_toolsets": null,
+      "workdir": null,
+      "timezone": "Asia/Bangkok",
+      "last_dispatch": {
+        "scheduled_at": "2026-11-15T06:00:00+07:00",
+        "dispatched_at": "2026-11-14T23:00:55.330327+00:00",
+        "lateness_seconds": 55.3,
+        "kind": "on_time"
+      },
+      "fire_claim": null
+    },
+    {
+      "id": "4bd269ecce8c",
+      "name": "yolo-guard-watchdog",
+      "prompt": "",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": "guard_watchdog.py",
+      "no_agent": true,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 */6 * * *",
+        "display": "0 */6 * * *"
+      },
+      "schedule_display": "0 */6 * * *",
+      "repeat": {
+        "times": null,
+        "completed": 122
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-11-15T01:28:52.714045+00:00",
+      "next_run_at": "2026-12-16T00:00:00+07:00",
+      "last_run_at": "2026-12-15T11:00:33.986975+00:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "discord:1571003475179868270",
+      "origin": {
+        "platform": "discord",
+        "chat_id": "1571131248955359376",
+        "chat_name": "Ka Agent / #team-info / Greet team and write replies to .md channel",
+        "thread_id": "1571131248955359376",
+        "user_id": "426304300441010176",
+        "scope_id": "1470423367868747837"
+      },
+      "enabled_toolsets": null,
+      "workdir": null,
+      "timezone": "Asia/Bangkok",
+      "last_dispatch": {
+        "scheduled_at": "2026-12-15T18:00:00+07:00",
+        "dispatched_at": "2026-12-15T11:00:31.587908+00:00",
+        "lateness_seconds": 31.6,
+        "kind": "on_time"
+      },
+      "fire_claim": null
+    },
+    {
+      "id": "6dcb117d88f1",
+      "name": "งานประจำวัน: ตรวจและกันพื้นที่เต็ม (ไม่ต้องถามใคร)",
+      "prompt": "งานประจำวัน: ตรวจและกันพื้นที่เต็ม (ไม่ต้องถามใคร). รันคำสั่งนี้ใน terminal ตามลำดับ: 1) python3 /shared/bin/disk_guard.py --apply  2) python3 /shared/bin/clean_cache.py  3) df -h / | tail -1  แล้วตอบกลับแค่ 3 บรรทัด: พื้นที่ว่างหลังทำงาน, ไฟล์ที่ถูกลบไป (ถ้ามี), และคำเตือนถ้าว่างน้อยกว่า 10G",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 4 * * *",
+        "display": "every day at 4am"
+      },
+      "schedule_display": "every day at 4am",
+      "repeat": {
+        "times": null,
+        "completed": 30
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-11-15T09:22:04.159721+00:00",
+      "next_run_at": "2026-12-16T04:00:00+00:00",
+      "last_run_at": "2026-12-15T04:00:39.047639+00:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": {
+        "at": "2026-12-14T04:01:21.176761+00:00",
+        "detail": "RuntimeError: Gemini HTTP 429 (RESOURCE_EXHAUSTED): You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 3h58m40.333121994s.\n\nYour Google API key is on the free tier (a few hundred requests/day for Gemini Flash models). Hermes typically makes 3-10 API calls per user turn, so the free tier is exhausted in a handful of messages and cannot sustain an agent session. Enable billing on your Google Cloud project and regenerate the key in a billing-enabled project: https://aistudio.google.com/apikey"
+      },
+      "failure_streak": 0,
+      "deliver": "local",
+      "origin": {
+        "platform": "discord",
+        "chat_id": "1571395084618965054",
+        "chat_name": "Ka Agent / #reserach-agent / go call team reseraching i give them 2 hour find about can team all uis(all u...",
+        "thread_id": "1571395084618965054",
+        "user_id": "426304300441010176",
+        "scope_id": "1470423367868747837"
+      },
+      "enabled_toolsets": null,
+      "workdir": null,
+      "last_dispatch": {
+        "scheduled_at": "2026-12-15T04:00:00+00:00",
+        "dispatched_at": "2026-12-15T04:00:31.588240+00:00",
+        "lateness_seconds": 31.6,
+        "kind": "on_time"
+      },
+      "fire_claim": null,
+      "canonical_completions": [
+        "ea876f21b2e64f9cbc470ecc8f1108e3"
+      ]
+    },
+    {
+      "id": "e3c5ed341455",
+      "name": "สรุปสุขภาพทีมรายสัปดาห์ (ทำเองได้ ไม่ต้องถามใคร) ร",
+      "prompt": "สรุปสุขภาพทีมรายสัปดาห์ (ทำเองได้ ไม่ต้องถามใคร) รันคำสั่งใน terminal: 1) python3 /shared/bin/growth_check.py  2) python3 /shared/bin/m3_window.py --cut 2026-11-15  3) python3 /shared/bin/eval_from_trace.py  4) python3 /shared/bin/disk_guard.py | tail -5   แล้วสรุปเป็นภาษาไทย ≤12 บรรทัด: M3 ก่อน/หลัง, จำนวนงานจริง, gate PASS%, พื้นที่ดิสก์ และระบุ 1 สิ่งที่ต้องแก้ก่อน (ถ้า M3 > 10% หรือ gate PASS < 90%)",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 9 * * 1",
+        "display": "every monday 9am"
+      },
+      "schedule_display": "every monday 9am",
+      "repeat": {
+        "times": null,
+        "completed": 5
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-11-15T10:08:30.903376+00:00",
+      "next_run_at": "2026-12-21T09:00:00+00:00",
+      "last_run_at": "2026-12-14T09:00:54.859786+00:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": {
+        "at": "2026-11-16T09:00:55.627834+00:00",
+        "detail": "RuntimeError: This conversation (including attachments) has grown too large to send to openai/gpt-oss-120b, and Hermes couldn't shrink it enough automatically. Start a new session with /new (your history is kept), or try /compress once more."
+      },
+      "failure_streak": 0,
+      "deliver": "discord:1571003475179868270",
+      "origin": {
+        "platform": "discord",
+        "chat_id": "1571395084618965054",
+        "chat_name": "Ka Agent / #reserach-agent / go call team reseraching i give them 2 hour find about can team all uis(all u...",
+        "thread_id": "1571395084618965054",
+        "user_id": "426304300441010176",
+        "scope_id": "1470423367868747837"
+      },
+      "enabled_toolsets": null,
+      "workdir": null,
+      "last_dispatch": {
+        "scheduled_at": "2026-12-14T09:00:00+00:00",
+        "dispatched_at": "2026-12-14T09:00:31.586333+00:00",
+        "lateness_seconds": 31.6,
+        "kind": "on_time"
+      },
+      "fire_claim": null,
+      "canonical_completions": [
+        "e00482c6354942878883672b7f526e9c"
+      ]
+    },
+    {
+      "id": "4a6520702f90",
+      "name": "ทดสอบ writer ด้วย gemini หลังโควตรีเซ็ต: cd /share",
+      "prompt": "ทดสอบ writer ด้วย gemini หลังโควตรีเซ็ต: cd /shared && python3 bin/mark_dead.py --clear gemini && python3 bin/role_route.py --role writer && python3 bin/deep_team.py --q 'ทำไม multi-agent ไม่คุ้มในงานเขียน' --slug gemini_writer_check แล้วรายงานสั้น ๆ: engine, เวลา, chars, critic PASS/FAIL",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "15 0 * * *",
+        "display": "every day at 00:15"
+      },
+      "schedule_display": "every day at 00:15",
+      "repeat": {
+        "times": null,
+        "completed": 1
+      },
+      "enabled": false,
+      "state": "paused",
+      "paused_at": "2026-11-16T03:51:11.666566+00:00",
+      "paused_reason": null,
+      "created_at": "2026-11-15T13:33:29.750180+00:00",
+      "next_run_at": "2026-11-17T00:15:00+00:00",
+      "last_run_at": "2026-11-16T00:17:30.897905+00:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "discord:1571003475179868270",
+      "origin": {
+        "platform": "discord",
+        "chat_id": "1571395084618965054",
+        "chat_name": "Ka Agent / #reserach-agent / go call team reseraching i give them 2 hour find about can team all uis(all u...",
+        "thread_id": "1571395084618965054",
+        "user_id": "426304300441010176",
+        "scope_id": "1470423367868747837"
+      },
+      "enabled_toolsets": null,
+      "workdir": null,
+      "last_dispatch": {
+        "scheduled_at": "2026-11-16T00:15:00+00:00",
+        "dispatched_at": "2026-11-16T00:15:43.552346+00:00",
+        "lateness_seconds": 43.6,
+        "kind": "on_time"
+      },
+      "fire_claim": null,
+      "canonical_completions": [
+        "bd5c515a75de401cb338b3132263bbf0"
+      ]
+    },
+    {
+      "id": "d2c402aa7ccf",
+      "name": "spec-report-0800 (script, ไม่สรุป)",
+      "prompt": "รันคำสั่งนี้ด้วย terminal แล้วส่งผลลัพธ์กลับทั้งก้อนตามต้นฉบับ ห้ามสรุป ห้ามเพิ่มคำอธิบาย:\npython3 /shared/bin/cron_spec_report.py\nถ้าคำสั่งล้มเหลว ให้ส่งเฉพาะ 2 บรรทัดสุดท้ายของข้อผิดพลาด",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 8 * * *",
+        "display": "every day at 8am"
+      },
+      "schedule_display": "every day at 8am",
+      "repeat": {
+        "times": null,
+        "completed": 30
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-11-15T15:06:37.403992+00:00",
+      "next_run_at": "2026-12-16T08:00:00+00:00",
+      "last_run_at": "2026-12-15T08:01:13.426193+00:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "discord:1571003475179868270",
+      "origin": {
+        "platform": "discord",
+        "chat_id": "1571395084618965054",
+        "chat_name": "Ka Agent / #reserach-agent / go call team reseraching i give them 2 hour find about can team all uis(all u...",
+        "thread_id": "1571395084618965054",
+        "user_id": "426304300441010176",
+        "scope_id": "1470423367868747837"
+      },
+      "enabled_toolsets": [
+        "terminal"
+      ],
+      "workdir": null,
+      "fire_claim": null,
+      "canonical_completions": [
+        "ae2419eeec834ffc84bc68a5b167c960"
+      ],
+      "last_dispatch": {
+        "scheduled_at": "2026-12-15T08:00:00+00:00",
+        "dispatched_at": "2026-12-15T08:00:31.589397+00:00",
+        "lateness_seconds": 31.6,
+        "kind": "on_time"
+      }
+    },
+    {
+      "id": "6d611727e7c4",
+      "name": "prompt-ab-0805 (script, ฟรี)",
+      "prompt": "รันคำสั่งนี้ด้วย terminal แล้วส่งผลลัพธ์กลับทั้งก้อนตามต้นฉบับ ห้ามสรุป ห้ามเพิ่มคำอธิบาย:\npython3 /shared/bin/prompt_ab.py\nถ้าคำสั่งล้มเหลว ให้ส่งเฉพาะ 2 บรรทัดสุดท้ายของข้อผิดพลาด",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "5 8 * * *",
+        "display": "every day at 8:05"
+      },
+      "schedule_display": "every day at 8:05",
+      "repeat": {
+        "times": null,
+        "completed": 21
+      },
+      "enabled": false,
+      "state": "paused",
+      "paused_at": "2026-12-06T08:06:06.484323+00:00",
+      "paused_reason": null,
+      "created_at": "2026-11-15T15:38:51.605145+00:00",
+      "next_run_at": "2026-12-07T08:05:00+00:00",
+      "last_run_at": "2026-12-06T08:05:29.653205+00:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "discord:1571003475179868270",
+      "origin": {
+        "platform": "discord",
+        "chat_id": "1571395084618965054",
+        "chat_name": "Ka Agent / #reserach-agent / go call team reseraching i give them 2 hour find about can team all uis(all u...",
+        "thread_id": "1571395084618965054",
+        "user_id": "426304300441010176",
+        "scope_id": "1470423367868747837"
+      },
+      "enabled_toolsets": [
+        "terminal"
+      ],
+      "workdir": null,
+      "last_dispatch": {
+        "scheduled_at": "2026-12-06T08:05:00+00:00",
+        "dispatched_at": "2026-12-06T08:05:16.287550+00:00",
+        "lateness_seconds": 16.3,
+        "kind": "on_time"
+      },
+      "fire_claim": null,
+      "canonical_completions": [
+        "f696bf8bc87c4dd2afb6f2bfa0afdd16"
+      ]
+    },
+    {
+      "id": "66eaa967b119",
+      "name": "spec-review-0810 (groq ฟรี)",
+      "prompt": "รันคำสั่งนี้ด้วย terminal แล้วส่งผลลัพธ์กลับทั้งก้อนตามต้นฉบับ ห้ามสรุป ห้ามเพิ่มคำอธิบาย:\npython3 /shared/bin/cron_spec_review.py\nถ้าคำสั่งล้มเหลว ให้ส่งเฉพาะ 2 บรรทัดสุดท้ายของข้อผิดพลาด",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "10 8 * * *",
+        "display": "every day at 8:10"
+      },
+      "schedule_display": "every day at 8:10",
+      "repeat": {
+        "times": null,
+        "completed": 30
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-11-15T15:38:51.637422+00:00",
+      "next_run_at": "2026-12-16T08:10:00+00:00",
+      "last_run_at": "2026-12-15T08:11:06.958367+00:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": {
+        "at": "2026-11-16T08:11:02.333099+00:00",
+        "detail": "RuntimeError: HTTP 429: Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m7bx520ne889zkwje95xba30` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7185, Requested 5051. Please try again in 31.77s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings"
+      },
+      "failure_streak": 0,
+      "deliver": "discord:1571003475179868270",
+      "origin": {
+        "platform": "discord",
+        "chat_id": "1571395084618965054",
+        "chat_name": "Ka Agent / #reserach-agent / go call team reseraching i give them 2 hour find about can team all uis(all u...",
+        "thread_id": "1571395084618965054",
+        "user_id": "426304300441010176",
+        "scope_id": "1470423367868747837"
+      },
+      "enabled_toolsets": [
+        "terminal"
+      ],
+      "workdir": null,
+      "last_dispatch": {
+        "scheduled_at": "2026-12-15T08:10:00+00:00",
+        "dispatched_at": "2026-12-15T08:10:31.638590+00:00",
+        "lateness_seconds": 31.6,
+        "kind": "on_time"
+      },
+      "fire_claim": null,
+      "canonical_completions": [
+        "61e154ae76834d44bf3b208e7e88118a"
+      ]
+    },
+    {
+      "id": "d63a11fafa6e",
+      "name": "งานวิจัยตัวเอง (ใช้ groq/gemini ที่ปิดฟรีเท่านั้น",
+      "prompt": "งานวิจัยตัวเอง (ใช้ groq/gemini ที่ปิดฟรีเท่านั้น ห้ามใช้ deepseek): ค้นเว็บ 4+ แหล่งว่าทีม agent เล็กจะอัพเกรดตัวเองได้อย่างไรในปี 2026 (วัดผลได้) แล้วรัน python3 /shared/bin/deep_team.py --q 'วิธีอัพเกรดทีม AI agent ให้เก่งขึ้นโดยไม่เพิ่มต้นทุน 2026' --slug self_upgrade แล้วรายงานสั้น ๆ: 3 วิธีที่ได้ผลพร้อมตัวเลข + 1 อย่างที่ควรลองพรุ่งนี้",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 2 * * *",
+        "display": "every day at 2am"
+      },
+      "schedule_display": "every day at 2am",
+      "repeat": {
+        "times": null,
+        "completed": 1
+      },
+      "enabled": false,
+      "state": "paused",
+      "paused_at": "2026-11-16T03:51:11.605232+00:00",
+      "paused_reason": null,
+      "created_at": "2026-11-15T15:40:32.569704+00:00",
+      "next_run_at": "2026-11-17T02:00:00+00:00",
+      "last_run_at": "2026-11-16T02:02:40.377065+00:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "discord:1571003475179868270",
+      "origin": {
+        "platform": "discord",
+        "chat_id": "1571395084618965054",
+        "chat_name": "Ka Agent / #reserach-agent / go call team reseraching i give them 2 hour find about can team all uis(all u...",
+        "thread_id": "1571395084618965054",
+        "user_id": "426304300441010176",
+        "scope_id": "1470423367868747837"
+      },
+      "enabled_toolsets": null,
+      "workdir": null,
+      "last_dispatch": {
+        "scheduled_at": "2026-11-16T02:00:00+00:00",
+        "dispatched_at": "2026-11-16T02:00:43.552647+00:00",
+        "lateness_seconds": 43.6,
+        "kind": "on_time"
+      },
+      "fire_claim": null,
+      "canonical_completions": [
+        "82bbba830bfe4b88b1184c3cad1fc5d4"
+      ]
+    }
+  ],
+  "updated_at": "2026-12-15T11:00:33.996783+00:00"
+}
