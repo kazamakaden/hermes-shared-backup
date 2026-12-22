@@ -83,6 +83,42 @@ def main():
     except Exception as e:                                          # noqa: BLE001
         check("bot_room_v2 import", False, e)
 
+    # --- bot v2 transcript scoring ---
+    try:
+        import sqlite3 as _sq
+        bdb = SH / "growth" / "bot_room.db"
+        tps = []
+        if bdb.exists():
+            cc = _sq.connect(bdb)
+            tps = [r[0] for r in cc.execute("SELECT topic FROM transcripts GROUP BY topic ORDER BY max(id) DESC LIMIT 4")]
+
+            def _ng(s, k=5):
+                s = re.sub(r"\s+", "", s)
+                return {s[i:i + k] for i in range(max(0, len(s) - k + 1))}
+
+            scored = []
+            for tp in tps:
+                rows = cc.execute("SELECT text FROM transcripts WHERE topic=? ORDER BY id", (tp,)).fetchall()
+                texts = [r[0] for r in rows]
+                unc = 0
+                for t in texts:
+                    body = "\n".join(l for l in t.splitlines() if l.strip().upper().startswith(("DELTA", "CHALLENGE")))
+                    refs_none = "NONE" in t.upper().split("FACT_REFS")[-1].split("\n")[0] if "FACT_REFS" in t.upper() else True
+                    if re.search(r"\d", body) and refs_none and "(ต้องเช็ค)" not in t and "[ESTIMATE]" not in t:
+                        unc += 1
+                mx = 0.0
+                for i in range(1, len(texts)):
+                    X, Y = _ng(texts[i - 1]), _ng(texts[i])
+                    if X and Y:
+                        mx = max(mx, len(X & Y) / len(X))
+                scored.append((tp, len(texts), round(mx * 100, 1), unc))
+                print(f"   transcript {tp}: turns={len(texts)} max_overlap={mx*100:.0f}% uncited_turns={unc}")
+            check("bot v2 transcripts scored (>=4)", len(scored) >= 4, scored)
+        else:
+            check("bot v2 transcripts scored (>=4)", False, "no db")
+    except Exception as e:                                          # noqa: BLE001
+        check("bot v2 transcripts scored", False, e)
+
     ok = sum(1 for _, p in RES if p)
     print(f"\n{ok}/{len(RES)} passed")
     return 0 if ok == len(RES) else 1

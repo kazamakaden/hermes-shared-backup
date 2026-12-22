@@ -26,6 +26,7 @@ def store():
     c.execute("CREATE TABLE IF NOT EXISTS boards(id INTEGER PRIMARY KEY, topic TEXT UNIQUE, goal TEXT, facts TEXT DEFAULT '[]', "
               "rejected TEXT DEFAULT '[]', draft TEXT DEFAULT '', rounds INTEGER DEFAULT 0, status TEXT DEFAULT 'open', "
               "created INTEGER, updated INTEGER)")
+    c.execute("CREATE TABLE IF NOT EXISTS transcripts(id INTEGER PRIMARY KEY, topic TEXT, ts INTEGER, name TEXT, text TEXT, parsed INTEGER)")
     return c
 
 
@@ -137,6 +138,12 @@ def main():
         print(f"\n[{name}] {msg}")
         if not a.no_post: post(name, msg)
         logln(f"**{name}:** {msg}\n")
+        try:
+            c.execute("INSERT INTO transcripts(topic,ts,name,text,parsed) VALUES(?,?,?,?,?)",
+                      (topic, int(time.time()), name, msg[:2000], 1 if parse_env(msg) else 0))
+            c.commit()
+        except Exception:
+            pass
     if not a.no_post: post("Ka · Order", f"📋 งาน v2: {goal}")
     turns = []
     t0 = time.time(); cost = 0.0
@@ -168,7 +175,12 @@ def main():
                  f"กติกา: ห้ามเห็นด้วยจนกว่าจะเจอ failure mode ≥2 อย่าง หรือ ข้ออ้างที่ยังไม่ยืนยัน\nfacts/ความเสี่ยง: {json.dumps(board['facts'], ensure_ascii=False)[:800]}\n"
                  "คำตอบของทีม:\n" + ctx[:2000] + "\n\nตอบตามแบบฟอร์ม envelope เดียวกัน (DELTA/CHALLENGE/FACT_REFS/CONFIDENCE/ACTION/NEXT)")
     rt = red_team(rt_prompt)
-    env = parse_env(rt)
+    dup_rt = max([overlap(rt, t) for t in turns] or [0])
+    if dup_rt > 0.55:
+        rt = f"[guard] Red-Teamer ซ้ำกับข้อความเดิม {dup_rt:.0%} > 55% — ตัดออก"
+        env = None
+    else:
+        env = parse_env(rt)
     turns.append(rt)
     board["facts"].append("[F-rt] Red-Teamer: " + (env.get("CHALLENGE", "") if env else rt[:200]))
     say("Red-Teamer", rt[:900])
