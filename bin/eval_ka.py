@@ -72,6 +72,17 @@ def main():
     r = run("python3", B / "file_index.py", "search", "Migration")
     check("file_index finds astra pdf", "agentka_vs_astra63.pdf" in r.stdout, r.stdout[:120])
 
+    # --- bot_room_v2 envelope ---
+    try:
+        sys.path.insert(0, str(B))
+        import bot_room_v2 as b2
+        good = b2.parse_env("DELTA: x\nCHALLENGE: y\nFACT_REFS: NONE\nCONFIDENCE: HIGH\nACTION: PROPOSE\nNEXT: z")
+        bad = b2.parse_env("DELTA: x only")
+        check("bot_room_v2 envelope valid parsed", bool(good and good.get("ACTION") == "PROPOSE"))
+        check("bot_room_v2 envelope invalid rejected", bad is None)
+    except Exception as e:                                          # noqa: BLE001
+        check("bot_room_v2 import", False, e)
+
     ok = sum(1 for _, p in RES if p)
     print(f"\n{ok}/{len(RES)} passed")
     return 0 if ok == len(RES) else 1

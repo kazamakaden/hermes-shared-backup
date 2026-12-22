@@ -58,10 +58,25 @@ ul {{ padding-left:5mm; }} li {{ margin-bottom:1mm; }}
 </body></html>"""
 
 
+def mem_avail_mb():
+    d = {}
+    for l in pathlib.Path("/proc/meminfo").read_text().splitlines():
+        k, v = l.split(":", 1); d[k] = int(v.strip().split()[0])
+    return (d.get("MemAvailable", 0) + d.get("SwapFree", 0)) // 1024
+
+
 def main():
     a = sys.argv[1:]
     if len(a) < 3:
         print(__doc__ or "usage: pdf_factory.py TYPE TITLE LINES..."); return 1
+    import fcntl
+    lock = open("/tmp/ka_pdf_factory.lock", "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        print("busy: pdf_factory กำลังทำงานอยู่"); return 2
+    if mem_avail_mb() < 450:
+        print(f"RAM ไม่พอ: avail+swap {mem_avail_mb()} MB (<450) — ลองใหม่ทีหลัง"); return 3
     kind, title, lines = a[0], a[1], a[2:]
     err = lint(lines)
     if err:
@@ -71,9 +86,17 @@ def main():
     html = pathlib.Path(f"/tmp/pf_{int(time.time())}.html")
     html.write_text(build_html(kind, title, lines), encoding="utf-8")
     pdf = OUT / f"{time.strftime('%Y%m%d_%H%M')}_{slug}.pdf"
-    p = subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage",
-                        "--no-pdf-header-footer", f"--print-to-pdf={pdf}", "file://" + str(html)],
-                       capture_output=True, text=True, timeout=120)
+    try:
+        p = subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage",
+                            "--no-pdf-header-footer", f"--print-to-pdf={pdf}", "file://" + str(html)],
+                           capture_output=True, text=True, timeout=120)
+    except subprocess.TimeoutExpired:
+        subprocess.run(["pkill", "-f", f"--print-to-pdf={pdf}"], capture_output=True)
+        html.unlink(missing_ok=True)
+        print("chrome timeout -> killed"); return 1
+    finally:
+        if subprocess.run(["pgrep", "-f", f"--print-to-pdf={pdf}"], capture_output=True).returncode == 0:
+            subprocess.run(["pkill", "-f", f"--print-to-pdf={pdf}"], capture_output=True)
     html.unlink(missing_ok=True)
     if not pdf.exists():
         print("chrome fail:", (p.stderr or "")[-200:]); return 1

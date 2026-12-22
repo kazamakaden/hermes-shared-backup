@@ -100,6 +100,13 @@ def main():
     try:
         import subprocess as sp
         footer = "\n" + sp.run(["python3", str(SH / "bin" / "cost_log.py"), "today"], capture_output=True, text=True, timeout=15).stdout.strip()
+        fr = sp.run(["python3", str(SH / "bin" / "friction.py"), "today"], capture_output=True, text=True, timeout=15).stdout.strip()
+        if fr: footer += "\n" + fr
+        mi = {}
+        for l in pathlib.Path("/proc/meminfo").read_text().splitlines():
+            k, v = l.split(":", 1); mi[k] = int(v.strip().split()[0])
+        swap_u = 100 * (1 - mi.get("SwapFree", 0) / max(1, mi.get("SwapTotal", 1)))
+        footer += f"\nRAM avail {mi.get('MemAvailable', 0) // 1024} MB · swap used {swap_u:.0f}%"
     except Exception:
         pass
     post(CH_SUM, f"📊 **สรุปเงินเข้า-ออก** {now.strftime('%d/%m %H:%M')}\n"
