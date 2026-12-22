@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kazamakaden.github.io/agentka-hermes/sitemap.xml

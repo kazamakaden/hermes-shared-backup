@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Ka — Hermes vs Chat Bot</title>
+<meta name="description" content="Agent Ka (Personal Agent on Hermes Agent) vs Claude, ChatGPT, Grok, Muse — choose who to compare">
+<style>
+@font-face{font-family:'Imagine';src:url('/agentka/fonts/imagine.otf') format('opentype');font-display:swap;}
+:root{--bg:#04070f;--panel:#0b1424;--line:#24406b;--blue:#4c8dff;--blue2:#9cc3ff;--ink:#e6eefc;--muted:#8ea3c2;}
+*{box-sizing:border-box;}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes sheen{0%{background-position:-200% 0}100%{background-position:200% 0}}
+body{margin:0;background:radial-gradient(1100px 560px at 50% -10%,#102649 0%,#04070f 60%);color:var(--ink);font-family:'Sarabun','Noto Sans Thai',system-ui,sans-serif;line-height:1.65;}
+body.en{font-family:'Sarabun','Noto Sans Thai',system-ui,sans-serif;}
+header{background:linear-gradient(135deg,#071022 0%,#12325f 50%,#071022 100%);border-bottom:1px solid var(--blue);padding:50px 18px 38px;animation:rise .7s ease both;}
+.wrap{max-width:920px;margin:0 auto;padding:0 18px;}
+header h1{margin:0 0 8px;font-size:34px;font-weight:700;font-family:'Imagine','Sarabun',sans-serif;color:transparent;background:linear-gradient(90deg,#9cc3ff,#4c8dff,#9cc3ff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;animation:sheen 6s linear infinite;}
+header p{margin:0;color:#c7d6ef;font-size:15px;}
+main{max-width:920px;margin:0 auto;padding:24px 18px 60px;animation:rise .9s ease both;}
+h2{color:var(--blue2);font-size:21px;margin:34px 0 10px;padding-left:12px;border-left:3px solid var(--blue);}
+p,li{font-size:16px;color:var(--ink);}
+table{width:100%;border-collapse:collapse;background:var(--panel);margin:14px 0 22px;box-shadow:0 0 0 1px var(--line),0 10px 30px rgba(0,0,0,.45);}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top;font-size:15px;}
+th{background:#0e2342;color:var(--blue2);}
+th.our{background:#123a6b;color:#dbeeff;}
+tr:nth-child(even) td{background:#081120;}
+tr:hover td{background:#0d1c33;}
+.box{background:var(--panel);border:1px solid var(--line);padding:16px 18px;margin:14px 0;box-shadow:0 10px 24px rgba(0,0,0,.35);}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px;}
+.pick button{cursor:pointer;background:#0b1424;color:var(--blue2);border:1px solid var(--blue);padding:8px 14px;border-radius:999px;font-size:15px;transition:all .22s ease;}
+.pick button:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(76,141,255,.35);}
+.pick button.on{background:linear-gradient(135deg,#4c8dff,#1b4fa8);color:#021024;font-weight:700;}
+.muted{color:var(--muted);font-size:13.5px;}
+a{color:var(--blue2);text-decoration:none;border-bottom:1px solid var(--blue);}
+footer{border-top:1px solid var(--line);margin-top:38px;padding-top:14px;font-size:13px;color:var(--muted);}
+.lang{display:flex;gap:6px;margin-bottom:14px;}
+.lang button{cursor:pointer;background:#0b1424;color:var(--blue2);border:1px solid var(--blue);padding:5px 12px;border-radius:999px;font-size:13px;}
+.lang button.on{background:linear-gradient(135deg,#4c8dff,#1b4fa8);color:#021024;font-weight:700;}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="lang"><button id="bth" class="on" onclick="setLang('th')">ไทย</button><button id="ben" onclick="setLang('en')">English</button></div>
+  <h1 id="h1">Agent Ka vs Chat Bot</h1>
+  <p id="sub">Personal Agent บน Hermes Agent — เลือกคู่ที่อยากเทียบ</p>
+</div></header>
+<main>
+<p class="muted" id="note"></p>
+<div class="pick" id="pick"></div>
+<table><thead><tr>
+  <th style="width:22%" id="lh">หัวข้อ</th><th class="our" style="width:32%" id="ka">Agent Ka — Hermes (ของเรา)</th><th style="width:46%" id="opp">ChatGPT (GPT-6.3 Astra)</th>
+</tr></thead><tbody id="tb">
+<tr><td><b>คืออะไร</b></td><td>Personal Agent (Hermes Agent บน VPS ตัวเอง)</td><td>chat เว็บ/แอป/API + Codex</td></tr>
+<tr><td><b>ค่าใช้จ่าย</b></td><td>ไม่มีการสมัครรายเดือน — จ่ายค่า VPS + API ตามใช้ (ใช้ฟรีก่อน → งานประจำ ≈ $0)</td><td>สมัครรายเดือน + ค่า API</td></tr>
+<tr><td><b>ทำงานอัตโนมัติ</b></td><td>มี — cron ทุก 1-5 นาที, webhook, tasks.db คิวงานข้ามวัน</td><td>มี tasks/agents บางระดับ — ไม่ได้คุมเครื่องเราตรง</td></tr>
+<tr><td><b>เครื่องมือ</b></td><td>มีครบ — shell, ไฟล์, Google (2 บัญชี), Discord/LINE, GitHub, SQLite, web</td><td>connectors / code interpreter — ไม่ใช่เชลล์บนเครื่องเรา</td></tr>
+<tr><td><b>ความจำข้ามวัน</b></td><td>มี — memory.db ข้ามวัน (person/project/decision/rule)</td><td>จำกัดในแอป</td></tr>
+<tr><td><b>หลายโมเดลช่วยกัน</b></td><td>มี — 12 ที่นั่ง + Bot-to-Bot v2 (blind round, Red-Teamer คนละรุ่น)</td><td>โมเดลเดียว</td></tr>
+<tr><td><b>ข้อมูล/ความเป็นส่วนตัว</b></td><td>ข้อมูลอยู่บน VPS เราเอง — backup เข้ารหัสขึ้น Drive</td><td>คลาวด์ OpenAI</td></tr>
+<tr><td><b>ภาษาไทย</b></td><td>ดีมาก — เขียน/ตรวจไทยมี gate เฉพาะ</td><td>ดี</td></tr>
+<tr><td><b>ตรวจก่อนส่ง</b></td><td>มี — gate ตรวจตัวเลข/อักษร/lang + eval 18 checks</td><td>ไม่มี gate ของเรา</td></tr>
+<tr><td><b>เหมาะกับ</b></td><td>งานประจำอัตโนมัติ, เงินเข้า-ออก, ไฟล์/เอกสาร, คุมเครื่องจริง</td><td>งานทั่วไป/สร้างภาพ/เสียง/วิเคราะห์</td></tr>
+<tr><td><b>ข้อจำกัด</b></td><td>ต้องตั้งค่าและดูแลเอง, VPS เล็ก, งานคิดลึก/โค้ดทั้งโปรเจกต์ยาวและงานวิดีโอยังสู้ frontier model ไม่ได้</td><td>ใช้ได้ทันทีและเก่งงานคิดลึก/หลายไฟล์/มัลติมีเดีย แต่จ่ายแพงกว่า ข้อมูลอยู่คลาวด์ และไม่มี cron/shell อัตโนมัติบนเครื่องเรา</td></tr>
+</tbody></table>
+
+<h2 id="h2a"></h2>
+<div class="box"><ul id="points"></ul></div>
+<p class="muted" id="footlink"></p>
+<footer id="foot"></footer>
+</main>
+<script>
+const T = {
+  th: {
+    h1: "Agent Ka — Hermes vs Chat Bot", sub: "Personal Agent บน Hermes Agent — เลือกคู่ที่อยากเทียบ",
+    note: "กดปุ่มเลือกบอทที่อยากเทียบกับ Agent Ka (ข้อมูลของบอทอื่นเป็นภาพกว้าง ณ ธ.ค. 2026 — ตรวจสอบกับเว็บผู้ให้บริการอีกครั้ง)",
+    ths: ["หัวข้อ", "Agent Ka — Hermes (ของเรา)", "คู่เทียบ"],
+    all: "เทียบทั้งหมด",
+    tradeLabel: "ข้อจำกัด", tradeKA: "ต้องตั้งค่าและดูแลเอง, VPS เล็ก, งานคิดลึก/โค้ดทั้งโปรเจกต์ยาวและงานวิดีโอยังสู้ frontier model ไม่ได้", tradeBot: "ใช้ได้ทันทีและเก่งงานคิดลึก/หลายไฟล์/มัลติมีเดีย แต่จ่ายแพงกว่า ข้อมูลอยู่คลาวด์ และไม่มี cron/shell อัตโนมัติบนเครื่องเรา",
+    labels: {form:"คืออะไร", cost:"ค่าใช้จ่าย", auto:"ทำงานอัตโนมัติ", tools:"เครื่องมือ", mem:"ความจำข้ามวัน", multi:"หลายโมเดลช่วยกัน", priv:"ข้อมูล/ความเป็นส่วนตัว", thai:"ภาษาไทย", verify:"ตรวจก่อนส่ง", best:"เหมาะกับ"},
+    h2a: "จุดที่ Agent Ka — Hermes ต่างจาก Chat Bot ทั่วไป",
+    points: ["<b>อยู่บนเครื่องเราเอง</b> — VPS 1 vCPU / RAM 1.9 GB / ดิสก์ 13 GB · ข้อมูลไม่ต้องออกคลาวด์",
+      "<b>ทำงานได้</b> — รันคำสั่ง อ่าน-เขียนไฟล์ ตั้ง cron เรียก API ทำงานเองแม้ปิดแชท",
+      "<b>จำข้ามวัน</b> — memory.db (person / project / decision / rule)",
+      "<b>หลายโมเดลช่วยกัน</b> — blind round + Red-Teamer คนละตระกูลโมเดล + blackboard [F#] (Bot-to-Bot v2)",
+      "<b>ตรวจก่อนส่ง</b> — gate กันตัวเลขไม่มีที่มา อักษรต่างภาษา ข้อความซ้ำ",
+      "<b>ต้นทุนต่ำ</b> — ใช้ API ฟรีก่อน (Gemini / Groq / Cloudflare) — งานประจำวัน ≈ $0"],
+    link: "<a href=\"/agentka/\">หน้า Agent Ka — Hermes</a>",
+    foot: "Agent Ka — Hermes · personal agent on Hermes Agent · Created by Kamin Duangmala (คามิน ดวงมาลา) · ข้อมูลคู่เทียบเป็นลักษณะทั่วไป ไม่ใช่ตัวเลขทางการของผู้ให้บริการ"
+  },
+  en: {
+    h1: "Agent Ka — Hermes vs Chat Bot", sub: "Personal Agent on Hermes Agent — pick who to compare",
+    note: "Tap a button to compare Agent Ka with a bot (other bots' info is a general picture as of Dec 2026 — check the vendor site)",
+    ths: ["Aspect", "Agent Ka — Hermes (ours)", "Compared bot"],
+    all: "Compare all",
+    tradeLabel: "Trade-offs", tradeKA: "Needs setup and self-maintenance, small VPS; deep reasoning, whole-project long code and video work still lose to frontier models", tradeBot: "Ready instantly and strong at deep reasoning / multi-file / multimedia, but costs more, data lives in the cloud, and no automated cron/shell on your machine",
+    labels: {form:"What it is", cost:"Cost", auto:"Automation", tools:"Tools", mem:"Cross-day memory", multi:"Multi-model teamwork", priv:"Data & privacy", thai:"Thai language", verify:"Pre-send checks", best:"Best for"},
+    h2a: "Where Agent Ka — Hermes differs from a typical chat bot",
+    points: ["<b>Runs on our own machine</b> — VPS 1 vCPU / 1.9 GB RAM / 13 GB disk · data stays off the cloud",
+      "<b>It acts</b> — runs commands, reads/writes files, schedules cron, calls APIs even with chat closed",
+      "<b>Cross-day memory</b> — memory.db (person / project / decision / rule)",
+      "<b>Multiple models together</b> — blind round + cross-family Red-Teamer + blackboard [F#] (Bot-to-Bot v2)",
+      "<b>Pre-send checks</b> — gate for unsourced numbers, foreign characters, duplicate text",
+      "<b>Low cost</b> — free APIs first (Gemini / Groq / Cloudflare) — daily work ≈ $0"],
+    link: "<a href=\"/agentka/\">Agent Ka main page</a>",
+    foot: "Agent Ka — Hermes · personal agent on Hermes Agent · Created by Kamin Duangmala · comparison data is a general overview, not official vendor figures"
+  }
+};
+const KA = {th:{
+  form:"Personal Agent (Hermes Agent บน VPS ตัวเอง)", cost:"ไม่มีการสมัครรายเดือน — จ่ายค่า VPS + API ตามใช้ (ใช้ฟรีก่อน → งานประจำ ≈ $0)",
+  auto:"มี — cron ทุก 1-5 นาที, webhook, tasks.db คิวงานข้ามวัน", tools:"มีครบ — shell, ไฟล์, Google (2 บัญชี), Discord/LINE, GitHub, SQLite, web",
+  mem:"มี — memory.db ข้ามวัน (person/project/decision/rule)", multi:"มี — 12 ที่นั่ง + Bot-to-Bot v2 (blind round, Red-Teamer คนละรุ่น)",
+  priv:"ข้อมูลอยู่บน VPS เราเอง — backup เข้ารหัสขึ้น Drive", thai:"ดีมาก — เขียน/ตรวจไทยมี gate เฉพาะ",
+  verify:"มี — gate ตรวจตัวเลข/อักษร/lang + eval 18 checks", best:"งานประจำอัตโนมัติ, เงินเข้า-ออก, ไฟล์/เอกสาร, คุมเครื่องจริง"
+}, en:{
+  form:"Personal Agent (Hermes Agent on own VPS)", cost:"No monthly subscription — pay VPS + API usage (free engines first → daily work ≈ $0)",
+  auto:"Yes — cron every 1-5 min, webhooks, tasks.db multi-step queue", tools:"Full — shell, files, Google (2 accounts), Discord/LINE, GitHub, SQLite, web",
+  mem:"Yes — memory.db across days (person/project/decision/rule)", multi:"Yes — 12 seats + Bot-to-Bot v2 (blind round, cross-family Red-Teamer)",
+  priv:"Data on our own VPS — encrypted backup to Drive", thai:"Very good — Thai writing with dedicated gate",
+  verify:"Yes — number/language/overlap gate + 18 eval checks", best:"Daily automation, money in/out, files/docs, real machine ops"
+}};
+const OPP = {
+ claude:{name:"Claude (Anthropic)", th:{form:"chat บนเว็บ/แอป/API (มี connectors)", cost:"สมัครรายเดือน/ตาม token — ราคาดูเว็บ", auto:"มีบางส่วน (projects/artifacts) — ไม่ได้รัน cron บนเครื่องเรา", tools:"connectors (MCP) — ไม่ได้เข้าเครื่องเราตรง ๆ", mem:"จำใน project — ไม่มีฐานความจำของเราเอง", multi:"โมเดลเดียว (ตระกูลเดียว)", priv:"คลาวด์ Anthropic", thai:"ดี", verify:"ไม่มี gate เฉพาะของเรา", best:"งานเขียน/โค้ด/วิเคราะห์ในแชท, เอกสารยาว"},
+   en:{form:"Web/app chat + API (with connectors)", cost:"Monthly plan / per-token — see vendor site", auto:"Partial (projects/artifacts) — no cron on your machine", tools:"Connectors (MCP) — not a shell on your machine", mem:"Project-level memory — no own memory database", multi:"Single model family", priv:"Anthropic cloud", thai:"Good", verify:"No dedicated gate of ours", best:"Writing/code/analysis in chat, long documents"}},
+ chatgpt:{name:"ChatGPT (GPT-6.3 Astra)", th:{form:"chat เว็บ/แอป/API + Codex", cost:"สมัครรายเดือน + ค่า API", auto:"มี tasks/agents บางระดับ — ไม่ได้คุมเครื่องเราตรง", tools:"connectors / code interpreter — ไม่ใช่เชลล์บนเครื่องเรา", mem:"จำกัดในแอป", multi:"โมเดลเดียว", priv:"คลาวด์ OpenAI", thai:"ดี", verify:"ไม่มี gate ของเรา", best:"งานทั่วไป/สร้างภาพ/เสียง/วิเคราะห์"},
+   en:{form:"Web/app chat + API + Codex", cost:"Monthly plan + API usage", auto:"Tasks/agents on some tiers — no direct control of your machine", tools:"Connectors / code interpreter — not a shell on your machine", mem:"Limited in-app memory", multi:"Single model", priv:"OpenAI cloud", thai:"Good", verify:"No gate of ours", best:"General work / images / audio / analysis"}},
+ grok:{name:"Grok (xAI)", th:{form:"chat เว็บ/แอป/API", cost:"สมัครรายเดือน/API", auto:"จำกัด", tools:"บราวซ์เว็บ / ข้อมูล X เรียลไทม์", mem:"จำกัด", multi:"โมเดลเดียว", priv:"คลาวด์ xAI", thai:"พอใช้", verify:"ไม่มี", best:"ตามข่าว/โซเชียลเรียลไทม์"},
+   en:{form:"Web/app chat + API", cost:"Monthly plan / API", auto:"Limited", tools:"Web browsing / real-time X data", mem:"Limited", multi:"Single model", priv:"xAI cloud", thai:"Fair", verify:"None", best:"News / social real-time"}},
+ muse:{name:"Muse", th:{form:"chat/แอป (แล้วแต่ผู้ให้บริการ)", cost:"สมัคร/API", auto:"แล้วแต่แพลตฟอร์ม — ไม่ได้รันบนเครื่องเรา", tools:"แล้วแต่บริการ", mem:"จำกัด", multi:"โมเดลเดียว", priv:"คลาวด์", thai:"แล้วแต่รุ่น", verify:"ไม่มี", best:"งานสร้างสรรค์/สนทนา"},
+   en:{form:"Chat/app (per provider)", cost:"Subscription / API", auto:"Depends on platform — not on your machine", tools:"Depends on service", mem:"Limited", multi:"Single model", priv:"Cloud", thai:"Depends on model", verify:"None", best:"Creative / conversation"}}
+};
+const KEYS = ["form","cost","auto","tools","mem","multi","priv","thai","verify","best"];
+let LANG = "th", WHO = "chatgpt";
+function render(){
+  const t = T[LANG], ka = KA[LANG];
+  document.body.classList.toggle('en', LANG==='en');
+  document.getElementById('h1').textContent = t.h1;
+  document.getElementById('sub').textContent = t.sub;
+  document.getElementById('note').textContent = t.note;
+  document.getElementById('lh').textContent = t.ths[0];
+  document.getElementById('ka').textContent = t.ths[1];
+  document.getElementById('h2a').textContent = t.h2a;
+  document.getElementById('points').innerHTML = t.points.map(p=>'<li>'+p+'</li>').join('');
+  document.getElementById('footlink').innerHTML = t.link;
+  document.getElementById('foot').textContent = t.foot;
+  const pick = document.getElementById('pick'); pick.innerHTML = '';
+  ['claude','chatgpt','grok','muse','all'].forEach(k=>{
+    const b = document.createElement('button');
+    b.textContent = (k==='all') ? t.all : ('vs ' + OPP[k].name.split(' ')[0]);
+    if (k===WHO) b.classList.add('on');
+    b.onclick = ()=>{ WHO = k; render(); };
+    pick.appendChild(b);
+  });
+  const opp = document.getElementById('opp'), tb = document.getElementById('tb');
+  if (WHO === 'all'){
+    opp.textContent = "Claude · ChatGPT · Grok · Muse";
+    tb.innerHTML = KEYS.map(k => `<tr><td><b>${t.labels[k]}</b></td><td>${ka[k]}</td><td>${Object.values(OPP).map(o=>o.name.split(' ')[0]+': '+o[LANG][k]).join('<br>')}</td></tr>`).join('')
+      + `<tr><td><b>${t.tradeLabel}</b></td><td>${t.tradeKA}</td><td>${Object.values(OPP).map(o=>o.name.split(' ')[0]+': '+t.tradeBot).join('<br>')}</td></tr>`;
+  } else {
+    const o = OPP[WHO]; opp.textContent = o.name;
+    tb.innerHTML = KEYS.map(k => `<tr><td><b>${t.labels[k]}</b></td><td>${ka[k]}</td><td>${o[LANG][k]}</td></tr>`).join('')
+      + `<tr><td><b>${t.tradeLabel}</b></td><td>${t.tradeKA}</td><td>${t.tradeBot}</td></tr>`;
+  }
+  document.getElementById('bth').classList.toggle('on', LANG==='th');
+  document.getElementById('ben').classList.toggle('on', LANG==='en');
+  document.documentElement.lang = LANG;
+}
+function setLang(l){ LANG = l; try{ localStorage.setItem('agentka_lang', l); }catch(e){} render(); }
+try{ const s = localStorage.getItem('agentka_lang'); if (s==='en') LANG='en'; }catch(e){}
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Ka — Hermes vs Claude vs ChatGPT</title>
+<meta name="description" content="เปรียบเทียบ 3 ตัว: Agent Ka — Hermes (Personal Agent บน Hermes Agent) vs Claude (Anthropic) vs ChatGPT (GPT-6.3 Astra)">
+<style>
+@font-face{font-family:'Imagine';src:url('/agentka/fonts/imagine.otf') format('opentype');font-display:swap;}
+:root{--bg:#04070f;--panel:#0b1424;--line:#24406b;--blue:#4c8dff;--blue2:#9cc3ff;--ink:#e6eefc;--muted:#8ea3c2;}
+*{box-sizing:border-box;}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes sheen{0%{background-position:-200% 0}100%{background-position:200% 0}}
+body{margin:0;background:radial-gradient(1100px 560px at 50% -10%,#102649 0%,#04070f 60%);color:var(--ink);font-family:'Sarabun','Noto Sans Thai',system-ui,sans-serif;line-height:1.65;}
+header{background:linear-gradient(135deg,#071022 0%,#12325f 50%,#071022 100%);border-bottom:1px solid var(--blue);padding:50px 18px 38px;animation:rise .7s ease both;}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px;}
+header h1{margin:0 0 8px;font-size:30px;font-weight:700;font-family:'Imagine','Sarabun',sans-serif;color:transparent;background:linear-gradient(90deg,#9cc3ff,#4c8dff,#9cc3ff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;animation:sheen 6s linear infinite;}
+header p{margin:0;color:#c7d6ef;font-size:15px;}
+main{max-width:1040px;margin:0 auto;padding:24px 18px 60px;animation:rise .9s ease both;}
+table{width:100%;border-collapse:collapse;background:var(--panel);margin:14px 0 22px;box-shadow:0 0 0 1px var(--line),0 10px 30px rgba(0,0,0,.45);}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top;font-size:14.5px;}
+th{background:#0e2342;color:var(--blue2);}
+th.our{background:#123a6b;color:#dbeeff;}
+tr:nth-child(even) td{background:#081120;}
+tr:hover td{background:#0d1c33;}
+.muted{color:var(--muted);font-size:13.5px;}
+a{color:var(--blue2);text-decoration:none;border-bottom:1px solid var(--blue);}
+footer{border-top:1px solid var(--line);margin-top:38px;padding-top:14px;font-size:13px;color:var(--muted);}
+.lang{display:flex;gap:6px;margin-bottom:14px;}
+.lang button{cursor:pointer;background:#0b1424;color:var(--blue2);border:1px solid var(--blue);padding:5px 12px;border-radius:999px;font-size:13px;}
+.lang button.on{background:linear-gradient(135deg,#4c8dff,#1b4fa8);color:#021024;font-weight:700;}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="lang"><button id="bth" class="on" onclick="setLang('th')">ไทย</button><button id="ben" onclick="setLang('en')">English</button></div>
+  <h1>Agent Ka — Hermes vs Claude vs ChatGPT</h1>
+  <p id="sub">ตารางเทียบ 3 ตัว — Agent Ka — Hermes · Claude (Anthropic) · ChatGPT (GPT-6.3 Astra)</p>
+</div></header>
+<main>
+
+<div id="th">
+<p class="muted">ข้อมูลของ Claude/ChatGPT เป็นภาพกว้าง ณ ธ.ค. 2026 — ตรวจสอบราคา/สเปกกับเว็บผู้ให้บริการอีกครั้ง</p>
+<table>
+<thead><tr>
+  <th style="width:20%">หัวข้อ</th>
+  <th class="our" style="width:28%">Agent Ka — Hermes</th>
+  <th style="width:26%">Claude (Anthropic)</th>
+  <th style="width:26%">ChatGPT (GPT-6.3 Astra)</th>
+</tr></thead>
+<tbody>
+<tr><td><b>คืออะไร</b></td><td>Personal Agent (Hermes Agent บน VPS ตัวเอง)</td><td>chat เว็บ/แอป/API (มี connectors)</td><td>chat เว็บ/แอป/API + Codex</td></tr>
+<tr><td><b>ค่าใช้จ่าย</b></td><td>ไม่มีการสมัครรายเดือน — จ่ายค่า VPS + API ตามใช้ (ใช้ฟรีก่อน → งานประจำ ≈ $0)</td><td>สมัครรายเดือน / ตาม token</td><td>สมัครรายเดือน + ค่า API</td></tr>
+<tr><td><b>ทำงานอัตโนมัติ</b></td><td>มี — cron ทุก 1-5 นาที, webhook, tasks.db คิวงานข้ามวัน</td><td>มีบางส่วน (projects/artifacts) — ไม่มี cron บนเครื่องเรา</td><td>มี tasks/agents บางระดับ — ไม่ได้คุมเครื่องเราตรง</td></tr>
+<tr><td><b>เครื่องมือ</b></td><td>มีครบ — shell, ไฟล์, Google (2 บัญชี), Discord/LINE, GitHub, SQLite, web</td><td>connectors (MCP) — ไม่ใช่เชลล์บนเครื่องเรา</td><td>connectors / code interpreter — ไม่ใช่เชลล์บนเครื่องเรา</td></tr>
+<tr><td><b>ความจำข้ามวัน</b></td><td>มี — memory.db ข้ามวัน (person/project/decision/rule)</td><td>จำระดับ project — ไม่มีฐานความจำของเราเอง</td><td>จำกัดในแอป</td></tr>
+<tr><td><b>หลายโมเดลช่วยกัน</b></td><td>มี — 12 ที่นั่ง + Bot-to-Bot v2 (blind round, Red-Teamer คนละรุ่น)</td><td>โมเดลตระกูลเดียว</td><td>โมเดลเดียว</td></tr>
+<tr><td><b>ข้อมูล/ความเป็นส่วนตัว</b></td><td>ข้อมูลอยู่บน VPS เราเอง — backup เข้ารหัสขึ้น Drive</td><td>คลาวด์ Anthropic</td><td>คลาวด์ OpenAI</td></tr>
+<tr><td><b>ภาษาไทย</b></td><td>ดีมาก — เขียน/ตรวจไทยมี gate เฉพาะ</td><td>ดี</td><td>ดี</td></tr>
+<tr><td><b>ตรวจก่อนส่ง</b></td><td>มี — gate ตรวจตัวเลข/อักษร/lang + eval 18 checks</td><td>ไม่มี gate ของเรา</td><td>ไม่มี gate ของเรา</td></tr>
+<tr><td><b>เหมาะกับ</b></td><td>งานประจำอัตโนมัติ, เงินเข้า-ออก, ไฟล์/เอกสาร, คุมเครื่องจริง</td><td>งานเขียน/โค้ด/วิเคราะห์, เอกสารยาว</td><td>งานทั่วไป/สร้างภาพ/เสียง/วิเคราะห์</td></tr>
+<tr><td><b>ข้อจำกัด</b></td><td>ต้องตั้งค่าและดูแลเอง, VPS เล็ก, งานคิดลึก/โค้ดทั้งโปรเจกต์ยาวและงานวิดีโอยังสู้ frontier model ไม่ได้</td><td>ใช้ได้ทันทีและเก่งงานคิดลึก/หลายไฟล์/มัลติมีเดีย แต่จ่ายแพงกว่า ข้อมูลอยู่คลาวด์ และไม่มี cron/shell อัตโนมัติบนเครื่องเรา</td><td>ใช้ได้ทันทีและเก่งงานคิดลึก/หลายไฟล์/มัลติมีเดีย แต่จ่ายแพงกว่า ข้อมูลอยู่คลาวด์ และไม่มี cron/shell อัตโนมัติบนเครื่องเรา</td></tr>
+</tbody>
+</table>
+<p class="muted"><a href="./">← หน้า Agent Ka — Hermes</a> · <a href="agentka_vs_bots.html">Agent Ka vs Chat Bot (Claude · ChatGPT · Grok · Muse)</a></p>
+</div>
+
+<div id="en" style="display:none">
+<p class="muted">Claude/ChatGPT info is a general picture as of Dec 2026 — check pricing/specs on the vendor site.</p>
+<table>
+<thead><tr>
+  <th style="width:20%">Aspect</th>
+  <th class="our" style="width:28%">Agent Ka — Hermes</th>
+  <th style="width:26%">Claude (Anthropic)</th>
+  <th style="width:26%">ChatGPT (GPT-6.3 Astra)</th>
+</tr></thead>
+<tbody>
+<tr><td><b>What it is</b></td><td>Personal Agent (Hermes Agent on own VPS)</td><td>Web/app chat + API (with connectors)</td><td>Web/app chat + API + Codex</td></tr>
+<tr><td><b>Cost</b></td><td>No monthly subscription — pay VPS + API usage (free engines first → daily work ≈ $0)</td><td>Monthly plan / per token</td><td>Monthly plan + API usage</td></tr>
+<tr><td><b>Automation</b></td><td>Yes — cron every 1-5 min, webhooks, tasks.db multi-step queue</td><td>Partial (projects/artifacts) — no cron on your machine</td><td>Tasks/agents on some tiers — no direct control of your machine</td></tr>
+<tr><td><b>Tools</b></td><td>Full — shell, files, Google (2 accounts), Discord/LINE, GitHub, SQLite, web</td><td>Connectors (MCP) — not a shell on your machine</td><td>Connectors / code interpreter — not a shell on your machine</td></tr>
+<tr><td><b>Cross-day memory</b></td><td>Yes — memory.db across days (person/project/decision/rule)</td><td>Project-level memory — no own memory database</td><td>Limited in-app memory</td></tr>
+<tr><td><b>Multi-model teamwork</b></td><td>Yes — 12 seats + Bot-to-Bot v2 (blind round, cross-family Red-Teamer)</td><td>Single model family</td><td>Single model</td></tr>
+<tr><td><b>Data &amp; privacy</b></td><td>Data on our own VPS — encrypted backup to Drive</td><td>Anthropic cloud</td><td>OpenAI cloud</td></tr>
+<tr><td><b>Thai language</b></td><td>Very good — Thai writing with dedicated gate</td><td>Good</td><td>Good</td></tr>
+<tr><td><b>Pre-send checks</b></td><td>Yes — number/language/overlap gate + 18 eval checks</td><td>No gate of ours</td><td>No gate of ours</td></tr>
+<tr><td><b>Best for</b></td><td>Daily automation, money in/out, files/docs, real machine ops</td><td>Writing/code/analysis, long documents</td><td>General work / images / audio / analysis</td></tr>
+<tr><td><b>Trade-offs</b></td><td>Needs setup and self-maintenance, small VPS; deep reasoning, whole-project long code and video work still lose to frontier models</td><td>Ready instantly and strong at deep reasoning / multi-file / multimedia, but costs more, data lives in the cloud, and no automated cron/shell on your machine</td><td>Ready instantly and strong at deep reasoning / multi-file / multimedia, but costs more, data lives in the cloud, and no automated cron/shell on your machine</td></tr>
+</tbody>
+</table>
+<p class="muted"><a href="./">← Agent Ka — Hermes main page</a> · <a href="agentka_vs_bots.html">Agent Ka vs Chat Bot (Claude · ChatGPT · Grok · Muse)</a></p>
+</div>
+
+<footer>
+  Agent Ka — Hermes · personal agent on Hermes Agent · Created by Kamin Duangmala (คามิน ดวงมาลา) · comparison data is a general overview, not official vendor figures
+</footer>
+</main>
+<script>
+function setLang(l){
+  document.getElementById('th').style.display = (l==='th') ? '' : 'none';
+  document.getElementById('en').style.display = (l==='en') ? '' : 'none';
+  document.getElementById('bth').classList.toggle('on', l==='th');
+  document.getElementById('ben').classList.toggle('on', l==='en');
+  document.documentElement.lang = l;
+  try{ localStorage.setItem('agentka_lang', l); }catch(e){}
+}
+try{ const s = localStorage.getItem('agentka_lang'); if(s==='en') setLang('en'); }catch(e){}
+</script>
+</body>
+</html>

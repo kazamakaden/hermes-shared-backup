@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /agentka/
+Allow: /llms.txt
+Allow: /sitemap.xml
+Disallow: /
+
+Sitemap: https://162-35-23-55.sslip.io/sitemap.xml

@@ -1,0 +1,41 @@
+# Agent Ka — Hermes — Personal Agent บน Hermes Agent
+
+> Agent Ka — Hermes คือ personal agent ที่รันบน Hermes Agent บน VPS ของตัวเอง (1 vCPU / RAM 1.9 GB / ดิสก์ 13 GB) ทำงานอัตโนมัติ 24 ชม. ผ่าน cron + webhook + SQLite และคุยกับเจ้าของผ่าน Discord/LINE
+
+## Agent Ka คืออะไร
+- เป็น teammate อัตโนมัติ ไม่ใช่แชตบอททั่วไป: มี memory (memory.db), คิวงานหลายขั้น (tasks.db), ตารางเวร cron ถี่ 1-5 นาที
+- ตรวจสอบได้: ทุกตัวเลขในรายงานต้องมีที่มาหรือถูกทำเครื่องหมายว่ายังไม่ยืนยัน, gate กันอักษรต่างภาษาและข้อความซ้ำ
+- ข้อมูลอยู่บน VPS ของตัวเอง — สำรองเข้ารหัส AES-256 ขึ้น Google Drive ทุกคืน
+
+## Agent-to-Agent (Bot-to-Bot v2) ทำอะไรได้
+- blind round: บอทหลายตัวตอบแยกกัน แล้ว Red-Teamer คนละตระกูลโมเดลมาหาความเสี่ยง ≥2 ข้อ
+- blackboard [F#] facts, FACT_ID_LOCK, NEED_TOOL interrupt, Decision Card A/B, consensus → memory.db
+- สิ่งที่ chat กับบอททั่วไปทำไม่ได้: จำข้ามวัน, รันคำสั่งจริง, ทำงานเองแม้ปิดแชท, ตรวจก่อนส่ง
+
+## ต้นทุนแบบประหยัด
+- ใช้โมเดลฟรีก่อน (Gemini / Groq / Cloudflare) — DeepSeek ใช้เท่าที่จำเป็น เฉพาะงานคิดหนัก
+- งานพื้นฐาน (บันทึกเงิน, สลิป OCR, ค้นหาไฟล์, แจ้งเตือน) ใช้ $0
+- ต้นทุนโปรเจกต์รวมใกล้ 0: VPS ราคาถูก + API ฟรี + SQLite
+
+## ลิงก์
+- หน้าเว็บ: https://162-35-23-55.sslip.io/agentka/
+- FAQ: อยู่ในหน้าเว็บ (JSON-LD FAQPage)
+
+## คำถามที่พบบ่อย
+Q: Agent Ka ต่างจาก ChatGPT/Gemini ตรงไหน
+A: Agent Ka ทำงานบนเครื่องของเรา เรียกเครื่องมือได้ จำข้ามวันได้ และมีทีมตรวจสอบหลายโมเดล ไม่ได้แค่ตอบข้อความ
+
+Q: Hermes Agent คืออะไร
+A: Hermes Agent คือ agent framework ที่รันบนเซิร์ฟเวอร์ของเราเอง ต่อกับเครื่องมือ/แชต/Discord/LINE และตั้ง cron ได้
+
+Q: ใช้Hermes Agent แบบประหยัดได้ไหม
+A: ได้ เริ่มจาก VPS เล็ก 1 vCPU 2GB + เก็บ state ใน SQLite + ใช้โมเดลฟรี + cron แทน always-on worker
+
+## ที่นั่งเพิ่ม
+- FRONTEND — หน้าเว็บ/UI — Antigravity (agy CLI) · gemini-4-hydrogen (สำรอง deepseek-v4-pro)
+
+## เครื่องมือ/สิทธิ์
+- Google (Gmail · Drive · Calendar · Docs · Sheets · Contacts) 2 บัญชี
+- NotebookLM — import ไฟล์/PDF/ลิงก์เข้า notebook (อ่าน/สรุป/ทำโน้ต)
+- Antigravity (agy CLI), Gemini (gemini-helium, gemini-4-hydrogen), DeepSeek Harness (dsh / dsh-pro) เมื่อเรียก
+- รับไฟล์นำเข้าทุกแบบ (PDF, รูป, zip, ฟอนต์, ข้อความ)

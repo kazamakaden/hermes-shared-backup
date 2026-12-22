@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Ka — Hermes · Personal Agent บน Hermes Agent</title>
+<meta name="description" content="Agent Ka — Hermes — Personal Agent บน Hermes Agent สร้างโดย Kamin Duangmala: ทีม 12 ที่นั่ง, หลายโมเดล, ทำงานอัตโนมัติบน VPS ตัวเอง">
+<style>
+@font-face{font-family:'Speedcraft';src:url('/agentka/fonts/fc-speedcraft-italic.otf') format('opentype');font-display:swap;}
+@font-face{font-family:'Teoran';src:url('/agentka/fonts/teoran.otf') format('opentype');font-display:swap;}
+@font-face{font-family:'Imagine';src:url('/agentka/fonts/imagine.otf') format('opentype');font-display:swap;}
+:root{--bg:#04070f;--panel:#0b1424;--line:#24406b;--blue:#4c8dff;--blue2:#9cc3ff;--ink:#e6eefc;--muted:#8ea3c2;}
+*{box-sizing:border-box;}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes sheen{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 1px var(--line),0 8px 24px rgba(0,0,0,.45)}50%{box-shadow:0 0 0 1px var(--blue),0 8px 34px rgba(76,141,255,.25)}}
+body{margin:0;background:radial-gradient(1100px 560px at 50% -10%,#102649 0%,#04070f 60%);color:var(--ink);font-family:'Sarabun','Noto Sans Thai',system-ui,sans-serif;line-height:1.65;}
+header{background:linear-gradient(135deg,#071022 0%,#12325f 50%,#071022 100%);border-bottom:1px solid var(--blue);padding:50px 18px 38px;animation:rise .7s ease both;position:relative;}
+.wrap{max-width:920px;margin:0 auto;padding:0 18px;}
+header h1{margin:0 0 8px;font-size:38px;letter-spacing:1px;font-weight:700;font-family:'Imagine','Speedcraft','Sarabun',sans-serif;color:transparent;background:linear-gradient(90deg,#9cc3ff,#4c8dff,#9cc3ff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;animation:sheen 6s linear infinite;}
+header p{margin:0;color:#c7d6ef;font-size:15px;}
+.creator{margin-top:10px;font-size:14px;color:#9cc3ff;}
+main{max-width:920px;margin:0 auto;padding:24px 18px 60px;animation:rise .9s ease both;}
+h2{color:var(--blue2);font-size:21px;margin:34px 0 10px;padding-left:12px;border-left:3px solid var(--blue);letter-spacing:.4px;font-family:'Sarabun','Noto Sans Thai',sans-serif;font-weight:700;}
+p,li{font-size:16px;color:var(--ink);}
+table{width:100%;border-collapse:collapse;background:var(--panel);margin:14px 0 22px;box-shadow:0 0 0 1px var(--line),0 10px 30px rgba(0,0,0,.45);}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top;font-size:15px;}
+th{background:#0e2342;color:var(--blue2);letter-spacing:.3px;}
+th.our{background:#123a6b;color:#dbeeff;}
+tr:nth-child(even) td{background:#081120;}
+tr:hover td{background:#0d1c33;}
+.box{background:var(--panel);border:1px solid var(--line);padding:16px 18px;margin:14px 0;box-shadow:0 10px 24px rgba(0,0,0,.35);transition:transform .25s ease,box-shadow .25s ease;}
+.box:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(76,141,255,.16);}
+.tag{display:inline-block;background:#0d1c33;color:var(--blue2);border:1px solid var(--blue);border-radius:999px;padding:2px 11px;font-size:13px;margin:3px 5px 3px 0;transition:background .2s ease,color .2s ease;}
+.tag:hover{background:var(--blue);color:#04101f;}
+.muted{color:var(--muted);font-size:13.5px;}
+a{color:var(--blue2);text-decoration:none;border-bottom:1px solid var(--blue);transition:color .2s ease;}
+a:hover{color:#fff;}
+footer{border-top:1px solid var(--line);margin-top:38px;padding-top:14px;font-size:13px;color:var(--muted);}
+code{background:#0d1c33;color:var(--blue2);padding:1px 6px;border-radius:4px;}
+#en{font-family:'Sarabun','Noto Sans Thai',system-ui,sans-serif;}
+#en h2{font-family:'Sarabun','Noto Sans Thai',system-ui,sans-serif;}
+.lang{display:flex;gap:6px;margin-bottom:14px;}
+.lang button{cursor:pointer;background:#0b1424;color:var(--blue2);border:1px solid var(--blue);padding:5px 12px;border-radius:999px;font-size:13px;}
+.lang button.on{background:linear-gradient(135deg,#4c8dff,#1b4fa8);color:#021024;font-weight:700;}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;}}
+.dcard{background:#0b1424;border:1px solid var(--line);border-left:3px solid var(--blue);padding:12px 14px;margin:14px 0;overflow:auto;font:13px/1.55 ui-monospace,Consolas,monospace;color:#cfe0ff;white-space:pre-wrap;}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="lang"><button id="bth" class="on" onclick="setLang('th')">ไทย</button><button id="ben" onclick="setLang('en')">English</button></div>
+  <h1>Agent Ka — Hermes</h1>
+  <p>Personal Agent บน Hermes Agent — ทำงานจริง 24 ชม. ด้วยทีม 12 ที่นั่ง</p>
+  <div class="creator">Created by Kamin Duangmala · สร้างโดย คามิน ดวงมาลา</div>
+</div></header>
+<main>
+
+<div id="th">
+<h2>ประวัติย่อ</h2>
+<div class="box">
+<p>Agent Ka — Hermes เริ่มจาก Hermes Agent ตัวเดียวบน VPS เล็ก (1 vCPU · RAM 1.9 GB · ดิสก์ 13 GB) แล้วพัฒนาเป็น Personal OS:</p>
+<ul>
+  <li><b>พ.ย. 2026</b> — ตั้งทีม 11 ที่นั่ง + gate ตรวจตัวเลข/อักษรต่างภาษา</li>
+  <li><b>ธ.ค. 2026</b> — เงินเข้า-ออกอัตโนมัติ, Syncthing มือถือ ↔ VPS, FTS5, memory.db, backup เข้ารหัสขึ้น Drive, Bot-to-Bot v2</li>
+  <li><b>หลักการ</b> — ถูก (ใช้โมเดลฟรีก่อน) · ตรวจสอบได้ (ทุกตัวเลขมีที่มา) · ข้อมูลอยู่บนเครื่องตัวเอง</li>
+</ul>
+</div>
+
+<h2>ทีม 12 ที่นั่ง และโมเดลที่ใช้</h2>
+<table>
+<tr><th style="width:20%">ที่นั่ง</th><th style="width:40%">หน้าที่</th><th>โมเดล / เครื่องมือ</th></tr>
+<tr><td>PLANNER</td><td>วางแผน สั่งงาน ตรวจ gate</td><td>deepseek-flash</td></tr>
+<tr><td>CODER</td><td>โค้ดยาก (SQL, TS, Rust, Go)</td><td>samba gpt-oss-120b (หลัก) · งานเบา groq → cer → cf · Gemini Helium (สำรอง)</td></tr>
+<tr><td>WORKER</td><td>งานซ้ำ / batch</td><td>groq · gpt-oss-120b</td></tr>
+<tr><td>ADVISOR</td><td>คิดยาก / รีวิวซ้อน</td><td>deepseek-v4-pro (dsh-pro)</td></tr>
+<tr><td>GROQ</td><td>เร็วสุด / สำรองตัวแรก</td><td>groq · gpt-oss-120b</td></tr>
+<tr><td>IMAGE</td><td>สร้างรูปฟรี</td><td>pollinations · Cloudflare flux</td></tr>
+<tr><td>GOOGLE</td><td>Gmail · Drive · Calendar (2 บัญชี)</td><td>Google API (OAuth)</td></tr>
+<tr><td>BRAVE</td><td>ค้นเว็บ</td><td>Brave Search API</td></tr>
+<tr><td>SANDBOX</td><td>รัน/ทดสอบในคอนเทนเนอร์</td><td>Docker</td></tr>
+<tr><td>RESEARCHER</td><td>วิจัย/เรียบเรียงไทย + อ้างอิง</td><td>Gemini → Groq → DeepSeek (failover)</td></tr>
+<tr><td>WRITER</td><td>พาดหัว/ข้อความขาย</td><td>Groq → Gemini</td></tr>
+<tr><td>FRONTEND</td><td>หน้าเว็บ / UI (HTML, CSS, React, Tailwind)</td><td>Antigravity (agy CLI) · gemini-4-hydrogen (สำรอง deepseek-v4-pro)</td></tr>
+</table>
+<p class="muted">โมเดลที่ใช้: deepseek-flash · samba gpt-oss-120b · groq gpt-oss-120b · gemini-helium · cloudflare · cerebras<br>กติกาเงิน: samba ใช้เฉพาะงานโค้ด (cap 200 req/วัน ≈ $0.10/วัน)<br>รวม 12 ที่นั่ง (11 ที่นั่งหลัก + FRONTEND) + Red-Teamer ของ Bot-to-Bot v2 (คนละตระกูลโมเดล: gemini-helium / deepseek-chat) · ทุกตัวมี circuit breaker (cb.db) และ cost ledger (cost.db)</p>
+
+<h2>Chat กับบอท vs Agent-to-Agent</h2>
+<table>
+<tr><th style="width:26%">หัวข้อ</th><th style="width:37%">Chat กับบอททั่วไป</th><th class="our" style="width:37%">Agent Ka (agent-to-agent)</th></tr>
+<tr><td>ความจำ</td><td>จำได้แค่ในบทสนทนา</td><td>memory.db — person / project / decision / rule ข้ามวัน</td></tr>
+<tr><td>เครื่องมือ</td><td>แค่พิมพ์ตอบ</td><td>รันคำสั่ง อ่าน/เขียนไฟล์ เรียก API ตั้ง cron ทำงานเอง</td></tr>
+<tr><td>หลายตัวช่วยกัน</td><td>ไม่มี</td><td>blind round → blackboard [F#] → Red-Teamer คนละโมเดล → consensus / Decision Card</td></tr>
+<tr><td>ตรวจก่อนส่ง</td><td>ไม่มี</td><td>gate ตรวจตัวเลขที่ไม่มีที่มา, อักษรต่างภาษา, ความซ้ำ &gt;55%</td></tr>
+<tr><td>ทำงานต่อเนื่อง</td><td>ต้องคุยใหม่ทุกครั้ง</td><td>cron + tasks.db คิวงานหลายขั้นทำงานเองแม้ปิดแชท</td></tr>
+<tr><td>ข้อมูล</td><td>อยู่บนคลาวด์ผู้ให้บริการ</td><td>อยู่บน VPS ของเราเอง — backup เข้ารหัสขึ้น Drive</td></tr>
+</table>
+
+<h2>Agent-to-Agent ทำได้ แต่ chat-to-bot ทำไม่ได้</h2>
+<ul>
+  <li><b>แยกบทบาทแล้วหักล้างกัน</b> — บอทหนึ่งเสนอ อีกตัวต้องหาจุดพัง ≥2 ข้อ ก่อนสรุป</li>
+  <li><b>Fact-ID lock</b> — ตัวเลขที่ไม่มี [F#] หรือป้าย "(ต้องเช็ค)" ถูกเตือน/ตัดก่อนรอบถัดไป</li>
+  <li><b>Blackboard ไม่ใช่แชทยาว</b> — ส่งเฉพาะ goal · verified_facts · rejected · disagreement · draft</li>
+  <li><b>NEED_TOOL interrupt</b> — บอทขอ tool กลางวงได้ ระบบรัน lookup แล้วเพิ่ม [F-T] ก่อนคุยต่อ</li>
+  <li><b>Auto-distill</b> — consensus ถูกบันทึกลง memory.db เป็น decision</li>
+  <li><b>Decision Card</b> — ถ้าไม่ลงเอย ส่ง A/B ให้เจ้าของเลือก</li>
+</ul>
+
+<h2>Bot-to-Bot v2 — แผนภาพวงทำงาน</h2>
+<svg viewBox="0 0 900 190" role="img" aria-label="Bot-to-Bot v2 loop" style="width:100%;height:auto;margin:14px 0;background:#0b1424;border:1px solid #24406b;border-radius:8px">
+<defs><marker id="ar" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#4c8dff"/></marker></defs>
+<g font-family="Sarabun,Noto Sans Thai,sans-serif" font-size="12" fill="#e6eefc">
+  <rect x="10" y="36" width="160" height="78" rx="8" fill="#0e2342" stroke="#24406b"/>
+  <text x="90" y="58" text-anchor="middle" font-weight="700" fill="#9cc3ff">1 · Blind Round</text>
+  <text x="90" y="76" text-anchor="middle" font-size="10.5">แยกกันตอบ ไม่เห็นกัน</text>
+  <text x="90" y="92" text-anchor="middle" font-size="10.5">builder + critic</text>
+  <line x1="172" y1="75" x2="196" y2="75" stroke="#4c8dff" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="198" y="36" width="160" height="78" rx="8" fill="#0e2342" stroke="#24406b"/>
+  <text x="278" y="58" text-anchor="middle" font-weight="700" fill="#9cc3ff">2 · Blackboard [F#]</text>
+  <text x="278" y="76" text-anchor="middle" font-size="10.5">goal · facts · rejected</text>
+  <text x="278" y="92" text-anchor="middle" font-size="10.5">disagreement · draft</text>
+  <line x1="360" y1="75" x2="384" y2="75" stroke="#4c8dff" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="386" y="36" width="170" height="78" rx="8" fill="#0e2342" stroke="#24406b"/>
+  <text x="471" y="58" text-anchor="middle" font-weight="700" fill="#9cc3ff">3 · Red-Teamer</text>
+  <text x="471" y="76" text-anchor="middle" font-size="10.5">คนละตระกูลโมเดล</text>
+  <text x="471" y="92" text-anchor="middle" font-size="10.5">หาจุดพัง ≥2 ข้อ</text>
+  <line x1="558" y1="75" x2="582" y2="75" stroke="#4c8dff" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="584" y="36" width="140" height="78" rx="8" fill="#0e2342" stroke="#24406b"/>
+  <text x="654" y="58" text-anchor="middle" font-weight="700" fill="#9cc3ff">4 · NEED_TOOL</text>
+  <text x="654" y="76" text-anchor="middle" font-size="10.5">รัน lookup → [F-T]</text>
+  <text x="654" y="92" text-anchor="middle" font-size="10.5">แล้วคุยต่อ</text>
+  <line x1="726" y1="75" x2="750" y2="75" stroke="#4c8dff" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="752" y="36" width="140" height="78" rx="8" fill="#0e2342" stroke="#24406b"/>
+  <text x="822" y="58" text-anchor="middle" font-weight="700" fill="#9cc3ff">5 · Decision Card</text>
+  <text x="822" y="76" text-anchor="middle" font-size="10.5">consensus / A − B</text>
+  <path d="M822,114 C822,150 90,150 90,116" fill="none" stroke="#4c8dff" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+  <text x="456" y="168" text-anchor="middle" font-size="10.5" fill="#8ea3c2">fact-id lock · novelty guard (≤55% overlap) · budget cap → consensus → memory.db</text>
+</g></svg>
+<h2>Decision Card (ตัวอย่างจริง — ลบข้อมูลอ่อนไหวแล้ว)</h2>
+<pre class="dcard">DECISION CARD #D-12 · Bot-to-Bot v2
+Goal  : เก็บ log ของ cron กี่วันบนดิสก์ 13 GB
+Facts : [F1] log ≈ 2.1 MB/วัน · [F2] ดิสก์เหลือ 13.2 GB
+A) 7 วัน  — ใช้ดิสก์น้อย แต่ย้อนหลังไม่พอ
+B) 30 วัน — ย้อนหลังได้ ใช้เพิ่ม ≈ 0.06 GB
+กังวล : [CHALLENGE] ถ้า log โตเร็ว ปิดไม่ทัน
+สถานะ: deadlock → รอเจ้าของเลือก
+ตอบ   : A หรือ B</pre>
+
+
+<h2>Agent Ka ทำอะไรได้</h2>
+<div class="box">
+<span class="tag">เงินเข้า-ออก realtime</span><span class="tag">สลิป OCR</span><span class="tag">แจ้งเตือน SSH login</span>
+<span class="tag">ops watch HTTP/SSL</span><span class="tag">search ไฟล์ FTS5</span><span class="tag">tasks.db คิวงาน</span>
+<span class="tag">memory.db</span><span class="tag">backup เข้ารหัส</span><span class="tag">Syncthing</span>
+<span class="tag">Thai PDF</span><span class="tag">eval 18 checks</span><span class="tag">approval gate</span>
+<ul>
+  <li>รับแจ้งเตือนจากมือถือ → บันทึกเงินเข้า/ออก → โพสต์ Discord 3 ช่อง + สรุปวันละครั้ง</li>
+  <li>อ่านสลิป/ใบเสร็จ (OCR) → บันทึกอัตโนมัติ · รับข้อความ/เสียง → เงินเข้า-ออก / เตือนปฏิทิน / บันทึกโน้ต</li>
+  <li>ค้นหาไฟล์ในมือถือ/VPS (PDF, MD, TXT) ด้วย FTS5 ทั้งไทยและอังกฤษ</li>
+  <li>คิวงานหลายขั้น (tasks.db) รันทุก 5 นาที · สำรองข้อมูลคืนละครั้ง → Drive (AES-256) · ทดสอบ restore รายสัปดาห์</li>
+  <li>Bot-to-Bot v2: ทีมบอทคุยกันบน blackboard ผลตรวจสอบได้ + บันทึก decision</li>
+</ul>
+</div>
+
+<h2>Agent Ka ช่วยเรื่องอะไรในชีวิต</h2>
+<table>
+<tr><th style="width:20%">ด้าน</th><th>สิ่งที่ช่วยได้</th></tr>
+<tr><td>เงิน</td><td>เงินเข้า-ออก realtime จากแจ้งเตือนมือถือ/Gmail · OCR สลิป-ใบเสร็จ · สรุปรายสัปดาห์เทียบ 4 สัปดาห์ · เตือนบิลครบกำหนด</td></tr>
+<tr><td>งาน / เอกสาร</td><td>brief รายวัน (Drive/Calendar/Gmail) · ค้นไฟล์ทั้งมือถือ+VPS (FTS5 ไทย-อังกฤษ) · คิวงานหลายขั้น tasks.db · PDF ไทย · ร่างข้อความ (ไม่ส่งเอง)</td></tr>
+<tr><td>วิจัย / เรียน</td><td>ค้นเว็บหลายแหล่ง → อ่าน/สรุป → รายงานไทยพร้อมอ้างอิง · import ไฟล์/ลิงก์เข้า NotebookLM เพื่ออ่านและทำโน้ต</td></tr>
+<tr><td>โค้ด / เว็บ</td><td>CODER (samba) เขียนโค้ดยาก · FRONTEND (Antigravity) ทำหน้าเว็บ/UI · SANDBOX รันทดสอบ · GitHub + Pages</td></tr>
+<tr><td>ระบบ / VPS</td><td>แจ้งเตือน SSH login · ops watch HTTP/SSL · backup เข้ารหัส AES-256 ขึ้น Drive · disk/RAM check · circuit breaker</td></tr>
+<tr><td>รูปภาพ</td><td>สร้างรูปฟรี (pollinations / Cloudflare flux) · อ่านภาพ/สลิปด้วย vision</td></tr>
+<tr><td>ท่องเที่ยว / อย่างอื่น</td><td>เก็บโน้ต/แผนเที่ยวเป็นไฟล์สรุป · เตือนปฏิทิน · จดบันทึกจากข้อความ/เสียง</td></tr>
+</table>
+
+<h2>สิทธิ์และเครื่องมือที่เรียกใช้ได้</h2>
+<div class="box">
+<span class="tag">Google: Gmail · Drive · Calendar · Docs · Sheets · Contacts</span><span class="tag">NotebookLM</span>
+<span class="tag">Antigravity (agy)</span><span class="tag">Gemini</span><span class="tag">DeepSeek Harness (dsh)</span>
+<span class="tag">Brave Search</span><span class="tag">Docker Sandbox</span><span class="tag">GitHub</span>
+<span class="tag">Discord · LINE</span><span class="tag">รับไฟล์ทุกแบบ</span>
+</div>
+<div class="box"><ul>
+  <li><b>Google</b> — 2 บัญชี (บัญชีส่วนตัว + บัญชีงาน) ใช้ Gmail/Drive/Calendar/Docs/Sheets/Contacts</li>
+  <li><b>NotebookLM</b> — import ไฟล์/PDF/ลิงก์เข้า notebook · อ่าน/สรุป/ทำโน้ตต่อ</li>
+  <li><b>Antigravity (agy CLI)</b> — FRONTEND seat สำหรับหน้าเว็บ/UI</li>
+  <li><b>Gemini</b> — วิจัย/อ่านภาพ (gemini-helium, gemini-4-hydrogen) · <b>DeepSeek Harness (dsh / dsh-pro)</b> — เปิดเมื่อผู้ใช้เรียก</li>
+  <li><b>รับไฟล์นำเข้า</b> — PDF, รูปภาพ, zip, ฟอนต์, ข้อความ: ส่งเข้าแชทหรือโฟลเดอร์ Inbox ที่ซิงก์จากมือถือ → จัดประเภทและบันทึกต่อ</li>
+  <li><b>กติกาความปลอดภัย</b> — งานภายนอก/ลบไฟล์/ส่งอีเมล ต้องขออนุมัติก่อน · อีเมลทำเป็น draft เท่านั้น · ไม่แตะโฟลเดอร์มือถือโดยไม่สั่ง</li>
+</ul></div>
+
+<h2>จุดที่ยังไม่สมบูรณ์</h2>
+<div class="box"><ul>
+  <li><b>VPS เล็ก</b> (1 vCPU / RAM 1.9 GB / ดิสก์ 13 GB) — รันโมเดลใหญ่ในเครื่องไม่ได้ และทำงานหนักพร้อมกันหลายงานไม่ไหว</li>
+  <li><b>พึ่งพา API/โควตา</b> — ผู้ให้บริการฟรี/ถูกอาจโดน 401/429 ได้ (มี cb.db สลับตัวช่วย แต่ไม่ได้กันได้ทุกกรณี)</li>
+  <li><b>ไม่มี video/animation generation ในตัว</b> และดูวิดีโอยาวไม่ได้ — งานแนวนี้ยังต้องใช้ frontier model</li>
+  <li><b>ต้องดูแลเอง</b> — ต้องติดตั้ง, เฝ้าระวัง, และแก้บั๊กเป็นครั้งคราว ไม่ใช่ plug-and-play 1 คลิก</li>
+</ul></div>
+<p style="margin-top:10px"><a href="/agentka/agentka_vs_bots.html">Agent Ka vs Chat Bot (Claude · ChatGPT · Grok · Muse) →</a> · <a href="/agentka/agentka_vs_3.html">Agent Ka vs Claude vs ChatGPT →</a></p>
+</div>
+
+<div id="en" style="display:none">
+<h2>Brief History</h2>
+<div class="box">
+<p>Agent Ka started as a single Hermes Agent on a small VPS (1 vCPU · 1.9 GB RAM · 13 GB disk) and grew into a Personal OS:</p>
+<ul>
+  <li><b>Nov 2026</b> — 11-seat team + gates for numbers / foreign characters</li>
+  <li><b>Dec 2026</b> — real-time money in/out, Syncthing phone ↔ VPS, FTS5 search, memory.db, encrypted backup to Drive, Bot-to-Bot v2</li>
+  <li><b>Principles</b> — cheap (free models first) · verifiable (every number has a source) · private (data stays on our own machine)</li>
+</ul>
+</div>
+
+<h2>12 Seats and the Models They Use</h2>
+<table>
+<tr><th style="width:20%">Seat</th><th style="width:40%">Role</th><th>Model / Tool</th></tr>
+<tr><td>PLANNER</td><td>Plan, dispatch, gate checks</td><td>deepseek-flash</td></tr>
+<tr><td>CODER</td><td>Hard code (SQL, TS, Rust, Go)</td><td>samba gpt-oss-120b (primary) · light jobs groq → cer → cf · Gemini Helium (fallback)</td></tr>
+<tr><td>WORKER</td><td>Repetitive / batch jobs</td><td>groq · gpt-oss-120b</td></tr>
+<tr><td>ADVISOR</td><td>Deep thinking / layered review</td><td>deepseek-v4-pro (dsh-pro)</td></tr>
+<tr><td>GROQ</td><td>Fastest / first fallback</td><td>groq · gpt-oss-120b</td></tr>
+<tr><td>IMAGE</td><td>Free image generation</td><td>pollinations · Cloudflare flux</td></tr>
+<tr><td>GOOGLE</td><td>Gmail · Drive · Calendar (2 accounts)</td><td>Google API (OAuth)</td></tr>
+<tr><td>BRAVE</td><td>Web search</td><td>Brave Search API</td></tr>
+<tr><td>SANDBOX</td><td>Run / test in container</td><td>Docker</td></tr>
+<tr><td>RESEARCHER</td><td>Research &amp; Thai report writing</td><td>Gemini → Groq → DeepSeek (failover)</td></tr>
+<tr><td>WRITER</td><td>Headlines / sales copy</td><td>Groq → Gemini</td></tr>
+<tr><td>FRONTEND</td><td>Web pages / UI (HTML, CSS, React, Tailwind)</td><td>Antigravity (agy CLI) · gemini-4-hydrogen (fallback deepseek-v4-pro)</td></tr>
+</table>
+<p class="muted">Models used: deepseek-flash · samba gpt-oss-120b · groq gpt-oss-120b · gemini-helium · cloudflare · cerebras<br>Money rule: samba is code-only (cap 200 req/day ≈ $0.10/day)<br>12 seats total (11 core + FRONTEND) + the Bot-to-Bot v2 Red-Teamer (different model family: gemini-helium / deepseek-chat) · every engine has a circuit breaker (cb.db) and a cost ledger (cost.db)</p>
+
+<h2>Chat with a Bot vs Agent-to-Agent</h2>
+<table>
+<tr><th style="width:26%">Aspect</th><th style="width:37%">Typical chat bot</th><th class="our" style="width:37%">Agent Ka (agent-to-agent)</th></tr>
+<tr><td>Memory</td><td>Only within the chat session</td><td>memory.db — person / project / decision / rule across days</td></tr>
+<tr><td>Tools</td><td>Text reply only</td><td>Runs commands, reads/writes files, calls APIs, schedules cron jobs</td></tr>
+<tr><td>Multiple helpers</td><td>None</td><td>blind round → blackboard [F#] → Red-Teamer from another model family → consensus / Decision Card</td></tr>
+<tr><td>Pre-delivery check</td><td>None</td><td>Gate checks unsourced numbers, foreign characters, &gt;55% overlap</td></tr>
+<tr><td>Continuous work</td><td>Starts over every chat</td><td>cron + tasks.db multi-step queue keeps working while chat is closed</td></tr>
+<tr><td>Data</td><td>Provider cloud</td><td>Our own VPS — encrypted backup to Drive</td></tr>
+</table>
+
+<h2>What Agent-to-Agent Can Do That Chat-to-Bot Cannot</h2>
+<ul>
+  <li><b>Role split &amp; cross-challenge</b> — one bot proposes, another must find ≥2 failure modes before any conclusion</li>
+  <li><b>Fact-ID lock</b> — numbers without [F#] or a "(check)" tag are flagged or dropped before the next turn</li>
+  <li><b>Blackboard, not long chat</b> — only goal · verified_facts · rejected · disagreement · draft are passed</li>
+  <li><b>NEED_TOOL interrupt</b> — a bot can request a tool mid-debate; the system runs the lookup and adds [F-T]</li>
+  <li><b>Auto-distill</b> — a consensus is saved into memory.db as a decision</li>
+  <li><b>Decision Card</b> — if deadlocked, the owner gets an A/B choice</li>
+</ul>
+
+<h2>Bot-to-Bot v2 — how the loop works</h2>
+<svg viewBox="0 0 900 190" role="img" aria-label="Bot-to-Bot v2 loop" style="width:100%;height:auto;margin:14px 0;background:#0b1424;border:1px solid #24406b;border-radius:8px">
+<defs><marker id="ar2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#4c8dff"/></marker></defs>
+<g font-family="Sarabun,Noto Sans Thai,sans-serif" font-size="12" fill="#e6eefc">
+  <rect x="10" y="36" width="160" height="78" rx="8" fill="#0e2342" stroke="#24406b"/>
+  <text x="90" y="58" text-anchor="middle" font-weight="700" fill="#9cc3ff">1 · Blind Round</text>
+  <text x="90" y="76" text-anchor="middle" font-size="10.5">draft independently, no peeking</text>
+  <text x="90" y="92" text-anchor="middle" font-size="10.5">builder + critic</text>
+  <line x1="172" y1="75" x2="196" y2="75" stroke="#4c8dff" stroke-width="2" marker-end="url(#ar2)"/>
+  <rect x="198" y="36" width="160" height="78" rx="8" fill="#0e2342" stroke="#24406b"/>
+  <text x="278" y="58" text-anchor="middle" font-weight="700" fill="#9cc3ff">2 · Blackboard [F#]</text>
+  <text x="278" y="76" text-anchor="middle" font-size="10.5">goal · facts · rejected</text>
+  <text x="278" y="92" text-anchor="middle" font-size="10.5">disagreement · draft</text>
+  <line x1="360" y1="75" x2="384" y2="75" stroke="#4c8dff" stroke-width="2" marker-end="url(#ar2)"/>
+  <rect x="386" y="36" width="170" height="78" rx="8" fill="#0e2342" stroke="#24406b"/>
+  <text x="471" y="58" text-anchor="middle" font-weight="700" fill="#9cc3ff">3 · Red-Teamer</text>
+  <text x="471" y="76" text-anchor="middle" font-size="10.5">different model family</text>
+  <text x="471" y="92" text-anchor="middle" font-size="10.5">find ≥2 failure modes</text>
+  <line x1="558" y1="75" x2="582" y2="75" stroke="#4c8dff" stroke-width="2" marker-end="url(#ar2)"/>
+  <rect x="584" y="36" width="140" height="78" rx="8" fill="#0e2342" stroke="#24406b"/>
+  <text x="654" y="58" text-anchor="middle" font-weight="700" fill="#9cc3ff">4 · NEED_TOOL</text>
+  <text x="654" y="76" text-anchor="middle" font-size="10.5">รัน lookup → [F-T]</text>
+  <text x="654" y="92" text-anchor="middle" font-size="10.5">resume debate</text>
+  <line x1="726" y1="75" x2="750" y2="75" stroke="#4c8dff" stroke-width="2" marker-end="url(#ar2)"/>
+  <rect x="752" y="36" width="140" height="78" rx="8" fill="#0e2342" stroke="#24406b"/>
+  <text x="822" y="58" text-anchor="middle" font-weight="700" fill="#9cc3ff">5 · Decision Card</text>
+  <text x="822" y="76" text-anchor="middle" font-size="10.5">consensus / A − B</text>
+  <path d="M822,114 C822,150 90,150 90,116" fill="none" stroke="#4c8dff" stroke-dasharray="5 4" marker-end="url(#ar2)"/>
+  <text x="456" y="168" text-anchor="middle" font-size="10.5" fill="#8ea3c2">fact-id lock · novelty guard (≤55% overlap) · budget cap → consensus → memory.db</text>
+</g></svg>
+<h2>Decision Card (real example, redacted)</h2>
+<pre class="dcard">DECISION CARD #D-12 · Bot-to-Bot v2
+Goal  : keep cron logs for 7 or 30 days on a 13 GB disk
+Facts : [F1] log ≈ 2.1 MB/day · [F2] disk free 13.2 GB
+A) 7 days  — saves disk, short history
+B) 30 days — full history, ~0.06 GB more
+Risk  : [CHALLENGE] logs could grow faster than budgeted
+State : deadlock → owner decides
+Reply : A or B</pre>
+
+
+<h2>What Agent Ka Can Do</h2>
+<div class="box">
+<span class="tag">real-time money in/out</span><span class="tag">slip OCR</span><span class="tag">SSH login alerts</span>
+<span class="tag">ops watch HTTP/SSL</span><span class="tag">FTS5 file search</span><span class="tag">tasks.db queue</span>
+<span class="tag">memory.db</span><span class="tag">encrypted backup</span><span class="tag">Syncthing</span>
+<span class="tag">Thai PDF</span><span class="tag">18 eval checks</span><span class="tag">approval gate</span>
+<ul>
+  <li>Phone notifications → record money in/out → post to 3 Discord channels + daily summary</li>
+  <li>Slip/receipt OCR → auto-record · text/voice → money in-out / calendar reminder / note</li>
+  <li>Full-text search across phone/VPS files (PDF, MD, TXT) in Thai and English (FTS5)</li>
+  <li>Multi-step job queue (tasks.db) every 5 minutes · nightly AES-256 backup to Drive · weekly restore test</li>
+  <li>Bot-to-Bot v2: team debates on a blackboard with verifiable outcomes + saved decisions</li>
+</ul>
+</div>
+
+<h2>What Agent Ka Helps With in Life</h2>
+<table>
+<tr><th style="width:20%">Area</th><th>What it does</th></tr>
+<tr><td>Money</td><td>Real-time money in/out from phone notifications/Gmail · slip-receipt OCR · weekly summary vs 4-week average · bill due reminders</td></tr>
+<tr><td>Work / documents</td><td>Daily brief (Drive/Calendar/Gmail) · full-text search across phone+VPS (FTS5 Thai-English) · tasks.db multi-step queue · Thai PDF · message drafts (never auto-send)</td></tr>
+<tr><td>Research / study</td><td>Multi-source web search → read/summarise → Thai report with citations · import files/links into NotebookLM</td></tr>
+<tr><td>Code / web</td><td>CODER (samba) for hard code · FRONTEND (Antigravity) for pages/UI · SANDBOX testing · GitHub + Pages</td></tr>
+<tr><td>System / VPS</td><td>SSH login alerts · ops watch HTTP/SSL · AES-256 encrypted backup to Drive · disk/RAM checks · circuit breaker</td></tr>
+<tr><td>Images</td><td>Free image generation (pollinations / Cloudflare flux) · vision reading of photos and slips</td></tr>
+<tr><td>Travel / other</td><td>Trip notes/summary files · calendar reminders · notes from text or voice</td></tr>
+</table>
+
+<h2>Permissions and Tools It Can Call</h2>
+<div class="box">
+<span class="tag">Google: Gmail · Drive · Calendar · Docs · Sheets · Contacts</span><span class="tag">NotebookLM</span>
+<span class="tag">Antigravity (agy)</span><span class="tag">Gemini</span><span class="tag">DeepSeek Harness (dsh)</span>
+<span class="tag">Brave Search</span><span class="tag">Docker Sandbox</span><span class="tag">GitHub</span>
+<span class="tag">Discord · LINE</span><span class="tag">Any file import</span>
+</div>
+<div class="box"><ul>
+  <li><b>Google</b> — two accounts (personal + work): Gmail/Drive/Calendar/Docs/Sheets/Contacts</li>
+  <li><b>NotebookLM</b> — import files/PDF/links into notebooks, read/summarise/take notes</li>
+  <li><b>Antigravity (agy CLI)</b> — the FRONTEND seat for web pages/UI</li>
+  <li><b>Gemini</b> — research/vision (gemini-helium, gemini-4-hydrogen) · <b>DeepSeek Harness (dsh / dsh-pro)</b> — invoked when the user calls it</li>
+  <li><b>File import</b> — PDF, images, zip, fonts, text: send in chat or drop into the phone-synced Inbox folder → classified and stored</li>
+  <li><b>Safety rules</b> — external actions/file deletes/sending email need approval · email is draft-only · phone folders untouched unless told</li>
+</ul></div>
+
+<h2>Not Flawless Yet</h2>
+<div class="box"><ul>
+  <li><b>Small VPS</b> (1 vCPU / 1.9 GB RAM / 13 GB disk) — cannot run large local models or several heavy tasks in parallel</li>
+  <li><b>API/quota reliance</b> — free/cheap providers can hit 401/429 limits (mitigated by cb.db failover, not immune)</li>
+  <li><b>No native video/animation generation</b> or long-video viewing — still needs frontier models for that</li>
+  <li><b>Self-hosted maintenance</b> — requires setup, monitoring and occasional debugging; not 1-click plug-and-play</li>
+</ul></div>
+<p style="margin-top:10px"><a href="/agentka/agentka_vs_bots.html">Agent Ka vs Chat Bot (Claude · ChatGPT · Grok · Muse) →</a> · <a href="/agentka/agentka_vs_3.html">Agent Ka vs Claude vs ChatGPT →</a></p>
+</div>
+
+<footer>
+  Agent Ka — Hermes · personal agent on Hermes Agent · Created by Kamin Duangmala (คามิน ดวงมาลา)<br>
+  Fonts: FC Speedcraft (non-commercial, Fontcraft) · Teoran v1.06 (CC BY-SA 3.0, FontStruct) ·
+  หน้านี้เป็น static ไม่มีข้อมูลส่วนตัวหรือรหัสใด ๆ
+</footer>
+</main>
+<script>
+function setLang(l){
+  document.getElementById('th').style.display = (l==='th') ? '' : 'none';
+  document.getElementById('en').style.display = (l==='en') ? '' : 'none';
+  document.getElementById('bth').classList.toggle('on', l==='th');
+  document.getElementById('ben').classList.toggle('on', l==='en');
+  document.documentElement.lang = l;
+  try{ localStorage.setItem('agentka_lang', l); }catch(e){}
+}
+try{ const s = localStorage.getItem('agentka_lang'); if(s==='en') setLang('en'); }catch(e){}
+</script>
+</body>
+</html>
