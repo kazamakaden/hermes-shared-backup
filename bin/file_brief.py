@@ -10,6 +10,7 @@ SH = pathlib.Path("/root/hermes_shared") if pathlib.Path("/root/hermes_shared/bi
 G = str(SH / "bin" / "g.sh")
 ENVF = pathlib.Path("/root/.hermes/.env")
 DRY = "--dry" in sys.argv
+ACC = sys.argv[sys.argv.index("--account") + 1] if "--account" in sys.argv else "default"
 DAYS = int(sys.argv[sys.argv.index("--days") + 1]) if "--days" in sys.argv else 1
 
 
@@ -24,7 +25,7 @@ def env(k, d=""):
 
 def g(*args):
     try:
-        p = subprocess.run(["bash", G] + list(args), capture_output=True, text=True, timeout=90)
+        p = subprocess.run(["bash", G] + (["-a", ACC] if ACC != "default" else []) + list(args), capture_output=True, text=True, timeout=90)
         return json.loads(p.stdout)
     except Exception as e:                                          # noqa: BLE001
         return [{"_err": str(e)[:120]}]
@@ -38,7 +39,7 @@ def main():
     files = g("drive", "search", "--raw-query", f'modifiedTime > "{since}"', "--max", "8")
     evs = g("calendar", "list", "--start", day0, "--end", day1, "--max", "8")
     mail = g("gmail", "search", "is:unread -category:promotions -category:social", "--max", "5")
-    L = [f"📌 **File/Task Briefing** {now.strftime('%d/%m %H:%M')}"]
+    L = [f"📌 **File/Task Briefing** [{ACC}] {now.strftime('%d/%m %H:%M')}"]
     L.append(f"📁 Drive แก้ล่าสุด {DAYS} วัน ({len(files)}):")
     L += [f"   • {f.get('name', '?')} — {str(f.get('modifiedTime', ''))[5:16].replace('T', ' ')}" for f in files[:8]]
     L.append(f"🗓️ Calendar วันนี้ ({len(evs)}):")
