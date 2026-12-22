@@ -137,6 +137,42 @@ paths. Fix every error; warnings are judgment calls.
 - **Stale duplication.** Once a lesson moves into SKILL.md, delete it from
   `references/`.
 
+## Lint the library (after any skill edit)
+
+Run the linter over every installed skill (local + plugin):
+
+```bash
+python3 /root/hermes_shared/bin/skill_lint.py        # VPS copy (host path)
+python3 scripts/skill_lint.py                        # same script shipped with this skill
+```
+
+It checks the agentskills.io rules enforced here: `SKILL.md` <= 500 lines,
+frontmatter `name` == folder name (lowercase/hyphens), `description` present
+and <= 1024 chars, no nested `references/*/*` folders, no README/CHANGELOG
+inside a skill dir. `errors=0` is the ship gate; `desc-no-Use-when` warnings are
+advisory and inherited from Hermes' original catalog.
+
+When a skill passes 500 lines, split it: `python3 /root/hermes_shared/bin/skill_split.py
+<skill>/SKILL.md "Section Title" --out references/<topic>.md` moves a `## ` (or
+`# `) section out and leaves a heading + pointer in place. Always back up first
+(`tar czf /root/hermes_shared/backups/...`). Verify with the linter, never by eye.
+
+Splitting is text surgery — three things it breaks that the linter will not catch:
+
+- **Line count creeps back over 500.** Each stub adds heading + pointer + blank
+  line, so a file cut to 497 lands at 501. After the split, collapse `\n{3,}` to
+  `\n\n` and re-run the linter; if still over, move one more section.
+- **Repeated stub headings read as clutter.** Several adjacent sections moved to
+  the same file (Deck Rules, Prototype Rules, Typography, Color …) collapse into
+  one heading listing them plus one `Full details: references/<file>.md.` line.
+- **In-body cross references go stale.** Prose saying "the patterns listed below",
+  "see PERSONALITY AND SOUL below", "patterns above" still points at removed text.
+  Grep the trimmed SKILL.md for `below` / `above` and rewrite each hit to name the
+  references file, or the reader is told to look at a section that no longer exists.
+
+Consolidate, don't narrate: move sections, keep the `## Title` heading + pointer in
+place so section order and any table of contents still resolve.
+
 ## Done Checklist
 
 - [ ] Trigger sentence matches how the user speaks
@@ -145,3 +181,5 @@ paths. Fix every error; warnings are judgment calls.
 - [ ] A Verify step with observable output exists
 - [ ] Support files referenced by relative path and actually present
 - [ ] `skills_list()` shows it; `skill_view()` reads cleanly
+- [ ] `python3 /root/hermes_shared/bin/skill_lint.py` reports `errors=0`
+- [ ] SKILL.md ≤ 500 lines; heavy detail in `references/` one level deep

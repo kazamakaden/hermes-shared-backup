@@ -1,2 +1,2 @@
 deepseek|PERMANENT Kamin 16 พ.ย.: ทีมใช้ฟรีเท่านั้น (deepseek พัก / peak 2x)
-gemini|2026-11-17 429 RESOURCE_EXHAUSTED free tier 20/day
+openrouter|PERMANENT Kamin 20 ธ.ค.: ไม่ใช้แล้ว (FIRE 15 พ.ย. rework 4 งาน)

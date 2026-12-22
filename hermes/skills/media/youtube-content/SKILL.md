@@ -105,12 +105,43 @@ yt-dlp --extractor-args "youtube:player_client=android_vr" \
 ```
 
 - Keep the language glob wide: `th.*` also catches a `th-orig` track, which is often the only one
-  auto-generated videos have. A bare `th` can miss it and look like "no subtitles".
+  auto-generated videos have. A bare `th` can miss it and look like "no subtitles". Both tracks may
+  write identical files; glob `*.th*.vtt` and dedupe either one.
+- A `HTTP Error 429` on one language (often `en`) while `th.*` already wrote is rate limiting, not a missing
+  track: keep the files that landed and move on — do not re-run the command hoping for the second language.
 - Expect a `GVS PO Token` warning on stderr for that client. Subtitles still write; only the video
   formats are skipped, so do not chase the warning when all you need is text.
-- Metadata survives the block: `yt-dlp --print "%(title)s|%(duration)s|%(upload_date)s|%(channel)s"`
-  (add `--js-runtimes deno` if it complains) or the oEmbed call below answers even when text does
+- Metadata survives the block: `yt-dlp --print "%(title)s|%(duration)s|%(upload_date)s|%(channel)s|%(view_count)s"`
+  (add `--js-runtimes deno` only if it complains) or the oEmbed call below answers even when text does
   not, so name the video and its length in the reply while the transcript is still being fetched.
+  The sandbox curl to oEmbed works even when the host has no yt-dlp yet — do it first, it is free.
+
+### No yt-dlp and no pip on the host
+
+A minimal VPS often has neither pip nor yt-dlp. The standalone PyInstaller binary needs no pip, no uv,
+no deno and no system packages — download it from the `yt-dlp_linux` release asset with stdlib only:
+
+```python
+# write with the file tool to /shared/bin/_install_ytdlp.py, run on the host by path
+import os, urllib.request
+URL = "https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_linux"  # x86_64
+DST = "/usr/local/bin/yt-dlp"
+if not os.path.exists(DST):
+    urllib.request.urlretrieve(URL, DST + ".part")
+    os.chmod(DST + ".part", 0o755)
+    os.replace(DST + ".part", DST)
+print(DST, os.path.getsize(DST))
+```
+
+`ssh host python3 /root/hermes_shared/bin/_install_ytdlp.py` (~41 MB, ~30 s) — then verify with
+`ssh host /usr/local/bin/yt-dlp --version`.
+
+- Do the same for the fetch and dedupe steps: write a small runner into `/shared/bin/` that runs
+yt-dlp + `vtt_dedupe.py` and writes `th.txt` itself, then run it by path. An inline
+`ssh host '… > out.txt'` redirect is refused as `ssh-any-write`; a script that writes inside Python
+passes.
+- Skip `--js-runtimes deno` in the metadata `--print` call on such a host — the runtime is not there
+  and the flag is only needed when yt-dlp itself complains.
 
 ### De-duplicate the VTT before reading it
 

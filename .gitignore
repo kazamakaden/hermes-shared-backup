@@ -25,3 +25,8 @@ google_client_secret.json
 # junk
 .probe_*
 *.log
+
+# cookies / local secrets
+nlm_cookies.json
+request_dump_*
+secrets.json

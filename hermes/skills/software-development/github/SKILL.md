@@ -30,6 +30,7 @@ starting that workflow, the body below only routes.
 | Carry an ISSUE to a verified PR (full delivery loop) | `references/issue-to-pr.md` |
 | Review someone's PR: diffs, inline comments, verdict | `references/code-review.md` |
 | Clone/create/fork repos, remotes, releases, **GitHub Pages** | `references/repo-management.md` |
+| Back a server's state up to GitHub before decommission (deploy key, push protection, big sqlite) | `references/backup-host-to-github.md` |
 
 Supporting assets: `scripts/gh-env.sh` + `scripts/git-credential-token.py`
 (auth helpers), `templates/` (PR bodies, bug report, feature request),

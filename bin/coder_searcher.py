@@ -13,6 +13,7 @@ import argparse, datetime, json, pathlib, re, sys, time
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import deep_research as dr          # mcp_call() ที่ทดสอบแล้ว
+from textcut import cut_lines        # ตัดที่ขอบบรรทัด + marker
 
 SH = pathlib.Path("/shared") if pathlib.Path("/shared").is_dir() else pathlib.Path("/root/hermes_shared")
 KEYF = SH / "kb" / "samba.key"
@@ -69,7 +70,7 @@ def search(queries):
             for u in re.findall(r"https?://[^\s\"'\\)\]]+", txt):   # นับ URL ไม่ซ้ำ
                 seen.add(u)
             if txt.strip():                                  # เก็บเนื้อหาเต็ม ไม่ใช่แค่บรรทัดที่มี URL
-                blocks.append(f"[{tool}] {txt.strip()[:3000]}")
+                blocks.append(f"[{tool}] {cut_lines(txt.strip(), 3000, kind='ของแหล่งนี้')}")
     return blocks, seen, round(secs, 2)
 
 
@@ -96,7 +97,7 @@ def main():
 
     # R2 — SEARCHER หาให้
     blocks, urls, sec = search(queries)
-    digest = "\n".join(blocks)[:6000]
+    digest = cut_lines("\n".join(blocks), 6000)
     lines += [f"\n## R2 SEARCHER ({sec}s, {len(urls)} URLs)", f"queries: {queries}", digest[:1200] + ("…" if len(digest) > 1200 else "")]
 
     # R3 — CODER เขียนผลงานจาก digest

@@ -1,0 +1,55 @@
+Cronjob Response: World Impact Daily Brief (TH)
+(job_id: 7a5f65da513c)
+-------------
+
+@everyone 🌍 WORLD IMPACT BRIEF — วันอังคารที่ 22 ธันวาคม 2026
+
+**1) (อัปเดต) สภาล่างสหรัฐผ่านกฎหมายคุมส่งออกชิป 331-0 – ขึ้นโต๊ะทรัมป์แล้ว**
+• เอกฉันท์วันจันทร์ ต่อจากสภาสูงวันอาทิตย์ รวม 5 ร่าง: ห้ามขาย Blackwell ให้จีน · บังคับชิปมีระบบติดตามตำแหน่ง · บังคับพันธมิตร (ASML DUV ฯ) คุมเครื่องจักรและงานซ่อม · เพิ่มโทษปรับ + อายุความ 10 ปี
+• ทำไม: ยังไม่ชัดว่าทรัมป์จะเซ็น (ทำเนียบขาวไม่ตอบ) – เซ็น = กดหุ้นชิป/เอเชีย, ASML เสี่ยง; ไม่เซ็น = ตลาดชิปเด้ง
+• ตลาด: S&P +0.66% (7,349.16) วันที่ 4 · Nasdaq +0.52% · SOX -0.7% · 10Y 5.02%
+
+**2) (อัปเดต) อ่าวเปอร์เซียยกระดับ: ฮูตีฆ่าคนที่ท่าเรือ Jazan + อ้างตีท่อ East-West · สหรัฐยิงรถในอิรัก 4 ศพ**
+• ซาอุยืนยันวันจันทร์: โพรเจกไทล์ถูกท่าเรือ Jazan วันอาทิตย์ ตาย 1 (แรงงานฟิลิปปินส์) เจ็บ 2 · ฮูตียังอ้างตีสถานีสูบน้ำมันท่อ East-West ใกล้ริยาด (ซาอุยังไม่ยืนยัน) · Axios: สหรัฐยิงโดรนใส่รถบนทางหลวงบัสราสายใต้ ตาย 4 รวมผู้บัญชาการ Kataib Hezbollah + ชาวอิหร่าน 2 (ที่ปรึกษา IRGC?)
+• ทำไม: ท่อ East-West (~5 ล้านบาร์เรล/วัน) คือทางเลี่ยง Hormuz ของซาอุ – ถ้าถูกตีจริงคือยกระดับใหญ่
+• ตลาด: Brent $90.61 (+0.66%) · WTI $81.94 (+0.85%) · Brent +50% YTD
+
+**3) Anthropic วันแรกใน Nasdaq 100 ร่วง – มูลค่าหาย ~$200B**
+• ร่วงถึง -11% ระหว่างวัน ปิด -4.2% (~$137) จากสถิติ $155.07 วันศุกร์ (มูลค่า >$2T) · JPMorgan ประเมินแรงซื้อ passive $12.8–18.7B
+• ทำไม: บททดสอบว่า rally AI ช่วงปลายปีอยู่ได้โดยไม่พึ่งแรงซื้อกองทุน index · FT เผยศูนย์ข้อมูล Nscale (เวสต์เวอร์จิเนีย) บางส่วนถล่มก่อนหยุดก่อสร้าง
+• ตลาด: หุ้นชิปอ่อน · Alphabet +2.7%, Meta +1.4% พยุงดัชนี
+
+**4) (อัปเดต) รถไฟสะพานไครเมียกลับมาเดินวันจันทร์ · IMF อนุมัติเงินกู้ $1.6B ให้ยูเครนวันนี้**
+• รัสเซียเปิดรถไฟอีกครั้งหลังยูเครนยิง 200+ ลูกเมื่อวันอาทิตย์ (สะพานเสียหาย 20+ จุด ไฟดับทั้งคาบสมุทร) · ผู้โดยสารทางไกลต้องนั่งเรือเฟอร์รี่ · หยุดยิง 3 ช่วงเริ่ม 24 ธ.ค.
+• ทำไม: บอร์ด IMF ประชุมวันนี้ คาดอนุมัติ tranche ~$1.6B (รวม disbursed $3.9B) ขณะยูเครนขาดเงิน >$50B ใน 2 ปี
+• ตลาด: ยังไม่มีปฏิกิริยาชัด
+
+**5) ทรัมป์ลงนามภาษี 100% anthracite coal – มีผล 11 ม.ค. 2027**
+• ใช้ Section 232 อ้างความมั่นคง (ใช้ในอุตสาหกรรมเหล็ก) · EU/ญี่ปุ่น/เกาหลี/ไต้หวัน/สวิส เพดานรวม 15% · UK 10% · ยังเจรจาได้อีก 180 วัน
+• ทำไม: ยืนยันว่าทรัมป์ยังใช้ภาษีเป็นเครื่องมือต่อเนื่องข้ามปี แม้สินค้าเล็ก
+• ตลาด: ไม่มีปฏิกิริยาชัด
+
+**6) UN ได้ "รักษาการเลขาธิการ" 2 เดือน – มหาอำนาจตกลงคนใหม่ไม่ได้**
+• คณะมั่นคงฯ เสนอ Catherine Pollard (รองเลขาฯ ฝ่ายบริหาร) ถึงสิ้น ก.พ. รอสมัชชาโหวต · วาระ Guterres สิ้น 31 ธ.ค. – ครั้งแรกที่ไม่มีผู้สืบทอดรอ
+• ทำไม: UN อ่อนแอที่สุดในรอบหลายทศวรรษ (ถูกตัดงบ ไม่มีบทบาทในสงครามใหญ่)
+• ตลาด: ไม่มีปฏิกิริยาชัด
+
+**7) จีนคง LPR 3.00%/3.50% เดือนที่ 19**
+• ตรงคาด · เหตุ: margin ธนาคารตึง + หนีค่าเงินหยวน (ส่วนต่างผลตอบแทนสหรัฐ-จีนกว้าง) · สัญญาณอาจลด RRR/ดอกเบี้ยต้นปี 2027
+• ตลาด: ไม่มีปฏิกิริยาชัด
+
+**มุมมองวันนี้**
+• วันนี้: ผล IMF ยูเครน · จับตาว่าทรัมป์เซ็นกฎหมายชิปหรือไม่ · สัปดาห์ซื้อขายสั้น (24 ครึ่งวัน, 25 ปิด) สภาพคล่องต่ำ เหวี่ยงแรง
+• พุธ 23 ธ.ค. 20:30 น.ไทย: PCE core พ.ย. (คาด +0.2% m/m, +3.4% y/y สูงสุดตั้งแต่ปลาย 2023) + GDP Q3 · Fed ขึ้นดอกเบี้ย 27 ม.ค. ถูกเดิมพัน ~85%
+• ทิศทาง: risk-on เปราะ – DXY 106.13 (จันทร์ -0.29%) · ทอง $3,625 (-0.9%) · US10Y 5.02% · ถ้า PCE ร้อนหรือซาอุยืนยันท่อ East-West ถูกตีจริง → risk-off เร็ว, Brent ทะลุ $92
+
+🔗 แหล่งข่าว
+1. https://www.nbcnews.com/business/economy/house-passes-ai-chip-export-limits-trump-nvidia-rcna615847 | https://www.marketscreener.com/news/wall-st-closes-higher-for-fourth-straight-day-as-alphabet-meta-climb-ce7850d3dd88f223
+2. https://tribune.com.pk/story/2646604/houthis-strike-saudi-gas-facility-threaten-ports | https://www.timesofisrael.com/commander-in-pro-iran-kataeb-hezbollah-said-among-4-killed-in-iraq-car-attack | https://www.thestar.com.my/business/2026/12/22/oil-rises-as-mideast-attacks-outweigh-supply-glut-fears
+3. https://www.heraldsun.com/news/business/article318660399.html
+4. https://www.huntingdondailynews.com/ap/business/crimea-rail-traffic-resumes/article_e4c045e4-4927-5f1c-b2fa-6960c70f1570.html | https://en.interfax.com.ua/news/economic/1255897.html
+5. https://www.reuters.com/world/us/trump-imposes-100-tariff-us-anthracite-coal-imports-2026-12-21/
+6. https://www.reuters.com/world/china/un-security-council-recommends-insider-caretaker-leader-after-deadlock-2026-12-21/
+7. https://tradingeconomics.com/china/interest-rate | https://www.reuters.com/world/china/global-markets-view-europe-2026-12-21
+
+To stop or manage this job, send me a new message (e.g. "stop reminder World Impact Daily Brief (TH)").

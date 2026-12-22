@@ -24,18 +24,19 @@ if [ "$ENGINE" = "auto" ] || [ -z "$ENGINE" ]; then
   case "$KIND" in
     json|schema|extract|data) ENGINE=groq ;;      # JSON 5/5 + เร็ว 0.8-2s (cf ได้ 0/5)
     # --- BORING (rename/format/summarize/boilerplate) -> ของฟรี ---
-    code|impl|function|short|free|backup|cheap|rename|format|summarize|classify) ENGINE=groq ;;
+    # --- Helium (Kamin 20 ธ.ค.): งานโค้ด/งานเล็ก -> Gemini Helium (ฟรี) ---
+    code|impl|function|short|free|backup|cheap|rename|format|summarize|classify) ENGINE=gemini ;;
     # --- HARD/BIG CODE (Kamin 16 พ.ย.): SQL / Rust / TS / งานโค้ดยาก -> samba (HEAD CODING) ---
     sql|postgres|mysql|rust|typescript|ts|golang|go|cpp|csharp|java|kotlin|swift|hardcode|bigcode|refactor|migrate)
                 ENGINE=samba ;;
-    # --- FRONTEND (Kamin 16 พ.ย.): gemini-4-hydrogen · ถ้า gemini ตาย/ไม่ตอบ -> deepseek-v4-pro อัตโนมัติ ---
+    # --- FRONTEND (Kamin 20 ธ.ค.): Gemini Helium · ถ้า gemini ตาย/ไม่ตอบ -> groq ---
     frontend|ui|css|html|react|vue|tailwind|landing|webui) ENGINE=gemini; FE=1 ;;
     # --- งานเขียน/ภาษาไทย (Kamin 16 พ.ย.): ไม่ใช้ samba -> ของฟรีร่าง + Agent Ka ตรวจ/เขียนทับ ---
     thai|copy|ad|writing-th|write-th|summary-th|post|content) ENGINE=groq ;;
     rules|rulemix|constraints) ENGINE=groq ;;     # groq 89.7% -> ถ้าตกไป dsh
     research|report|long|writing) ENGINE=gemini ;;
     deepresearch|deep-research) ENGINE=both ;;  # exa+parallel ฟรี: 18 แหล่ง vs 10 (วัด 16 พ.ย.) -> เนื้อหากว่าเท่าตัว
-    deep|design|review|arch|audit) ENGINE=dsh-pro ;;
+    deep|design|review|arch|audit) ENGINE=gemini ;;
     bulk|batch|repeat) ENGINE=groq ;;   # dsh ปลดจาก worker หลัก 15 พ.ย. (ช้ากว่า ~12 เท่า)
     agent|tooluse|tool-use) ENGINE=samba ;;  # samba: agent 3 ขั้นผ่าน · แต่ loop ยาวไม่เสถียร (วัด 16 พ.ย.) -> งานเกิน 3 ขั้นให้ผมคุม loop เอง
     *) ENGINE=groq ;;
@@ -53,7 +54,7 @@ fi
 # --- ถ้าปิดตัวจ่ายเงิน ให้ remap engine ไปตัวฟรีก่อนตั้ง chain ---
 if [ "${PAID_DISABLED:-0}" = "1" ]; then
   case "$ENGINE" in
-    dsh|dsh-pro|deepseek*|samba) ENGINE="groq"; echo "[route] PAID_DISABLED -> engine เปลี่ยนเป็น groq" ;;
+    dsh|dsh-pro|deepseek*|samba) ENGINE="gemini"; echo "[route] PAID_DISABLED -> engine เปลี่ยนเป็น gemini(Helium)" ;;
   esac
 fi
 # engine ที่ถูกปลด -> remap ไป groq ก่อนสร้าง chain
@@ -63,8 +64,8 @@ if is_blocked "$ENGINE"; then
 fi
 # frontend: ถ้า gemini ติด dead list -> สลับไป deepseek-v4-pro ทันที (ไม่ใช้ groq)
 if [ "${FE:-0}" = "1" ] && is_dead "gemini"; then
-  echo "[route] FRONTEND: gemini ไม่ตอบ/ติด dead list -> ใช้ deepseek-v4-pro"
-  ENGINE=dsh-pro
+  echo "[route] FRONTEND: gemini ไม่ตอบ/ติด dead list -> ใช้ groq"
+  ENGINE=groq
 fi
 # engine ที่ติด dead list วันนี้ (429/โควตาหมด/ปิดตามสั่ง) -> ใช้ groq แทน
 if is_dead "$ENGINE"; then
@@ -106,8 +107,8 @@ run() { echo "[route] -> $1"; "$HANDOFF" "$1" "$ORDER" "$WORKDIR"; }
 
 # 1st choice + failover chain (ฟรีทั้งสามตัว: gemini, groq, openrouter)
 case "$ENGINE" in
-  gemini)     if [ "${FE:-0}" = "1" ]; then CHAIN="gemini dsh-pro"; else CHAIN="gemini groq zai cf openrouter"; fi ;;
-  dsh-pro)    if [ "${FE:-0}" = "1" ]; then CHAIN="dsh-pro gemini"; else CHAIN="dsh-pro dsh"; fi ;;
+  gemini)     CHAIN="gemini groq cf" ;;
+  dsh-pro)    CHAIN="gemini groq" ;;
   groq)       CHAIN="groq samba cer zai gem cf openrouter gemini" ;;
   samba)      CHAIN="samba groq cer cf gemini" ;;
   openrouter) CHAIN="openrouter groq cf gemini" ;;
@@ -115,8 +116,8 @@ case "$ENGINE" in
   cer)        CHAIN="cer groq zai cf openrouter" ;;
   zai)        CHAIN="zai groq cf openrouter" ;;
   cf)         CHAIN="cf groq openrouter gemini" ;;
-  dsh)        CHAIN="dsh dsh-pro" ;;
-  dsh-pro)    CHAIN="dsh-pro dsh" ;;
+  dsh)        CHAIN="gemini groq" ;;
+  dsh-pro)    CHAIN="gemini groq" ;;
   *)          CHAIN="$ENGINE" ;;
 esac
 # ตัด engine ที่ถูกปลดออกจาก chain ทุกกรณี

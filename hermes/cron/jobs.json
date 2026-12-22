@@ -25,15 +25,15 @@
       "schedule_display": "every day at 8am",
       "repeat": {
         "times": null,
-        "completed": 33
+        "completed": 40
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-11-12T14:03:03.899021+00:00",
-      "next_run_at": "2026-12-16T08:00:00+07:00",
-      "last_run_at": "2026-12-15T01:02:45.284672+00:00",
+      "next_run_at": "2026-12-23T08:00:00+07:00",
+      "last_run_at": "2026-12-22T01:01:37.301467+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -60,12 +60,12 @@
       "timezone": "Asia/Bangkok",
       "fire_claim": null,
       "canonical_completions": [
-        "625ee8a657ac4040823f2099167e6c2b"
+        "27398af5e5254d649b0461b232c73b03"
       ],
       "last_dispatch": {
-        "scheduled_at": "2026-12-15T08:00:00+07:00",
-        "dispatched_at": "2026-12-15T01:00:31.600838+00:00",
-        "lateness_seconds": 31.6,
+        "scheduled_at": "2026-12-22T08:00:00+07:00",
+        "dispatched_at": "2026-12-22T01:00:31.651760+00:00",
+        "lateness_seconds": 31.7,
         "kind": "on_time"
       }
     },
@@ -92,15 +92,15 @@
       "schedule_display": "every day at 9am",
       "repeat": {
         "times": null,
-        "completed": 33
+        "completed": 39
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-11-12T14:28:33.492919+00:00",
-      "next_run_at": "2026-12-16T09:00:00+07:00",
-      "last_run_at": "2026-12-15T02:00:47.153783+00:00",
+      "next_run_at": "2026-12-22T09:00:00+07:00",
+      "last_run_at": "2026-12-21T02:00:45.090355+00:00",
       "last_status": "delivery_failed",
       "last_error": null,
       "last_delivery_error": "live adapter send failed: 404 Not Found (error code: 10003): Unknown Channel; live adapter delivery to discord:1570441653037043746:1570441653037043746 failed: 404 Not Found (error code: 10003): Unknown Channel; delivery error: Discord API error (404): {\"message\": \"Unknown Channel\", \"code\": 10003} (target discord:1570441653037043746:1570441653037043746)",
@@ -122,14 +122,14 @@
       "workdir": null,
       "timezone": "Asia/Bangkok",
       "last_dispatch": {
-        "scheduled_at": "2026-12-15T09:00:00+07:00",
-        "dispatched_at": "2026-12-15T02:00:31.593128+00:00",
+        "scheduled_at": "2026-12-21T09:00:00+07:00",
+        "dispatched_at": "2026-12-21T02:00:31.602164+00:00",
         "lateness_seconds": 31.6,
         "kind": "on_time"
       },
       "fire_claim": null,
       "canonical_completions": [
-        "aa8ef335005e4b18924834d3881e97ac"
+        "00a15597c8e54041bb0995fbd33ed63c"
       ]
     },
     {
@@ -512,15 +512,15 @@
       "schedule_display": "0 */6 * * *",
       "repeat": {
         "times": null,
-        "completed": 122
+        "completed": 148
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-11-15T01:28:52.714045+00:00",
-      "next_run_at": "2026-12-16T00:00:00+07:00",
-      "last_run_at": "2026-12-15T11:00:33.986975+00:00",
+      "next_run_at": "2026-12-22T12:00:00+07:00",
+      "last_run_at": "2026-12-21T23:00:33.897013+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -540,8 +540,8 @@
       "workdir": null,
       "timezone": "Asia/Bangkok",
       "last_dispatch": {
-        "scheduled_at": "2026-12-15T18:00:00+07:00",
-        "dispatched_at": "2026-12-15T11:00:31.587908+00:00",
+        "scheduled_at": "2026-12-22T06:00:00+07:00",
+        "dispatched_at": "2026-12-21T23:00:31.618334+00:00",
         "lateness_seconds": 31.6,
         "kind": "on_time"
       },
@@ -570,15 +570,15 @@
       "schedule_display": "every day at 4am",
       "repeat": {
         "times": null,
-        "completed": 30
+        "completed": 36
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-11-15T09:22:04.159721+00:00",
-      "next_run_at": "2026-12-16T04:00:00+00:00",
-      "last_run_at": "2026-12-15T04:00:39.047639+00:00",
+      "next_run_at": "2026-12-22T04:00:00+00:00",
+      "last_run_at": "2026-12-21T04:00:41.309161+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -600,14 +600,14 @@
       "enabled_toolsets": null,
       "workdir": null,
       "last_dispatch": {
-        "scheduled_at": "2026-12-15T04:00:00+00:00",
-        "dispatched_at": "2026-12-15T04:00:31.588240+00:00",
+        "scheduled_at": "2026-12-21T04:00:00+00:00",
+        "dispatched_at": "2026-12-21T04:00:31.600335+00:00",
         "lateness_seconds": 31.6,
         "kind": "on_time"
       },
       "fire_claim": null,
       "canonical_completions": [
-        "ea876f21b2e64f9cbc470ecc8f1108e3"
+        "5947bce7ac9142929c05d8fe1e172373"
       ]
     },
     {
@@ -633,15 +633,15 @@
       "schedule_display": "every monday 9am",
       "repeat": {
         "times": null,
-        "completed": 5
+        "completed": 6
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-11-15T10:08:30.903376+00:00",
-      "next_run_at": "2026-12-21T09:00:00+00:00",
-      "last_run_at": "2026-12-14T09:00:54.859786+00:00",
+      "next_run_at": "2026-12-28T09:00:00+00:00",
+      "last_run_at": "2026-12-21T09:00:51.877587+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -663,14 +663,14 @@
       "enabled_toolsets": null,
       "workdir": null,
       "last_dispatch": {
-        "scheduled_at": "2026-12-14T09:00:00+00:00",
-        "dispatched_at": "2026-12-14T09:00:31.586333+00:00",
+        "scheduled_at": "2026-12-21T09:00:00+00:00",
+        "dispatched_at": "2026-12-21T09:00:31.593725+00:00",
         "lateness_seconds": 31.6,
         "kind": "on_time"
       },
       "fire_claim": null,
       "canonical_completions": [
-        "e00482c6354942878883672b7f526e9c"
+        "5389aaac52d34792ad784a9227dd42e8"
       ]
     },
     {
@@ -756,15 +756,15 @@
       "schedule_display": "every day at 8am",
       "repeat": {
         "times": null,
-        "completed": 30
+        "completed": 36
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-11-15T15:06:37.403992+00:00",
-      "next_run_at": "2026-12-16T08:00:00+00:00",
-      "last_run_at": "2026-12-15T08:01:13.426193+00:00",
+      "next_run_at": "2026-12-22T08:00:00+00:00",
+      "last_run_at": "2026-12-21T08:00:41.407016+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -786,11 +786,11 @@
       "workdir": null,
       "fire_claim": null,
       "canonical_completions": [
-        "ae2419eeec834ffc84bc68a5b167c960"
+        "38b816f2b76640ae9bea4ca5adad9ca9"
       ],
       "last_dispatch": {
-        "scheduled_at": "2026-12-15T08:00:00+00:00",
-        "dispatched_at": "2026-12-15T08:00:31.589397+00:00",
+        "scheduled_at": "2026-12-21T08:00:00+00:00",
+        "dispatched_at": "2026-12-21T08:00:31.614505+00:00",
         "lateness_seconds": 31.6,
         "kind": "on_time"
       }
@@ -880,15 +880,15 @@
       "schedule_display": "every day at 8:10",
       "repeat": {
         "times": null,
-        "completed": 30
+        "completed": 36
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-11-15T15:38:51.637422+00:00",
-      "next_run_at": "2026-12-16T08:10:00+00:00",
-      "last_run_at": "2026-12-15T08:11:06.958367+00:00",
+      "next_run_at": "2026-12-22T08:10:00+00:00",
+      "last_run_at": "2026-12-21T08:14:11.483975+00:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -912,14 +912,14 @@
       ],
       "workdir": null,
       "last_dispatch": {
-        "scheduled_at": "2026-12-15T08:10:00+00:00",
-        "dispatched_at": "2026-12-15T08:10:31.638590+00:00",
+        "scheduled_at": "2026-12-21T08:10:00+00:00",
+        "dispatched_at": "2026-12-21T08:10:31.608784+00:00",
         "lateness_seconds": 31.6,
         "kind": "on_time"
       },
       "fire_claim": null,
       "canonical_completions": [
-        "61e154ae76834d44bf3b208e7e88118a"
+        "4b9e4580667d48e2b9f5c418854efb41"
       ]
     },
     {
@@ -981,7 +981,122 @@
       "canonical_completions": [
         "82bbba830bfe4b88b1184c3cad1fc5d4"
       ]
+    },
+    {
+      "id": "639c032bd67a",
+      "name": "agentka-daily-standup",
+      "prompt": "",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": "agentka_standup.py",
+      "no_agent": true,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 8 * * *",
+        "display": "every day at 8am"
+      },
+      "schedule_display": "every day at 8am",
+      "repeat": {
+        "times": null,
+        "completed": 1
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-12-21T04:52:21.874421+00:00",
+      "next_run_at": "2026-12-23T08:00:00+07:00",
+      "last_run_at": "2026-12-22T01:00:39.558283+00:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "origin",
+      "origin": {
+        "platform": "discord",
+        "chat_id": "1584428073884061708",
+        "chat_name": "Ka Agent / #reserach-agent / researching how may people use agent to agent and what most of them go do",
+        "thread_id": "1584428073884061708",
+        "user_id": "426304300441010176",
+        "scope_id": "1470423367868747837"
+      },
+      "enabled_toolsets": [],
+      "workdir": null,
+      "timezone": "Asia/Bangkok",
+      "last_dispatch": {
+        "scheduled_at": "2026-12-22T08:00:00+07:00",
+        "dispatched_at": "2026-12-22T01:00:31.651760+00:00",
+        "lateness_seconds": 31.7,
+        "kind": "on_time"
+      },
+      "fire_claim": null
+    },
+    {
+      "id": "ef91f55569bf",
+      "name": "agentka-aging-alert",
+      "prompt": "",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": "agentka_aging.py",
+      "no_agent": true,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "interval",
+        "minutes": 360,
+        "display": "every 360m"
+      },
+      "schedule_display": "every 360m",
+      "repeat": {
+        "times": null,
+        "completed": 3
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-12-21T04:52:21.945640+00:00",
+      "next_run_at": "2026-12-22T04:54:34.328980+00:00",
+      "last_run_at": "2026-12-21T22:54:34.328980+00:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "origin",
+      "origin": {
+        "platform": "discord",
+        "chat_id": "1584428073884061708",
+        "chat_name": "Ka Agent / #reserach-agent / researching how may people use agent to agent and what most of them go do",
+        "thread_id": "1584428073884061708",
+        "user_id": "426304300441010176",
+        "scope_id": "1470423367868747837"
+      },
+      "enabled_toolsets": [],
+      "workdir": null,
+      "last_dispatch": {
+        "scheduled_at": "2026-12-21T22:53:34.759387+00:00",
+        "dispatched_at": "2026-12-21T22:54:31.643564+00:00",
+        "lateness_seconds": 56.9,
+        "kind": "on_time"
+      },
+      "fire_claim": null
     }
   ],
-  "updated_at": "2026-12-15T11:00:33.996783+00:00"
+  "updated_at": "2026-12-22T01:01:38.697740+00:00"
 }

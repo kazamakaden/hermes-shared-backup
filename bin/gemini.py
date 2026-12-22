@@ -36,7 +36,7 @@ def call(model, body, timeout=120):
     except json.JSONDecodeError:
         raise SystemExit("bad json: " + proc.stdout[:300])
 
-def text(prompt, model="gemini-4-hydrogen"):
+def text(prompt, model="gemini-helium"):
     data = None
     for attempt in (1, 2, 3):
         data = call(model, {"contents": [{"parts": [{"text": prompt}]}]})
@@ -74,7 +74,7 @@ if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "text"
     prompt = sys.argv[2] if len(sys.argv) > 2 else ""
     if mode == "text":
-        print(text(prompt, sys.argv[3] if len(sys.argv) > 3 else "gemini-4-hydrogen"))
+        print(text(prompt, sys.argv[3] if len(sys.argv) > 3 else "gemini-helium"))
     elif mode == "image":
         print(image(prompt,
                      sys.argv[3] if len(sys.argv) > 3 else "gemini-3.1-flash-image",

@@ -71,6 +71,7 @@ hermes proxy                   # OpenAI-compatible local proxy backed by your OA
 ~/.hermes/config.yaml       Main configuration (settings — never secrets)
 ~/.hermes/.env              API keys and secrets ONLY (under $HERMES_HOME if set)
 $HERMES_HOME/skills/        Installed skills
+~/.hermes/plugins/          Installed plugins (one dir per plugin; skills under <plugin>/skills/)
 ~/.hermes/skins/            Custom themes (see references/themes.md)
 ~/.hermes/desktop-plugins/  Desktop app UI plugins (see references/desktop-plugins.md)
 ~/.hermes/tui-widgets/      TUI widget apps (see references/tui-widgets.md)
@@ -119,6 +120,7 @@ Profiles use `~/.hermes/profiles/<name>/` with the same layout. When a profile i
 | Posting into another Discord channel from a gateway session (which tool sends, `CONNECTION_REQUIRED`, channel ids, writing a command manual into a channel) | `references/discord-channel-posting.md` |
 | Running several profiles as **separate Discord bots** in one server (multiplexer's `0 adapter(s)`, `gateway.standalone`, per-profile systemd units, one front agent + silent specialists, unregistered providers via `model.provider: custom`) | `references/multi-profile-discord-bots.md` |
 | Wiring Hermes to another agent harness (DeepSeek Harness `dsh`, Claude Code, Codex, a custom loop) — who calls whom, CLI vs MCP vs ACP vs A2A; also a sandboxed Hermes delegating to a host-installed CLI over SSH | `references/harness-interop.md` + `scripts/probe_peer_ports.py` |
+| Finding/installing external skills or plugins from GitHub (candidate repos, "do we already have these", security-scan BLOCKED → read findings → `--force`, verify, rollback) | `references/plugin-and-skill-install.md` |
 
 The reference list above is not the feature list — it is the set of topics that
 need more than their docs page. For everything else Hermes ships, fetch

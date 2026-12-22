@@ -16,3 +16,4 @@
 ## บันทึก
 - เอกสารเครื่องมือ: `/shared/engines/HARNESS_PI_NESS.md`
 - ORDER ตัวอย่าง: `/shared/orders/harness_plan_01.md`
+- **คิวเวลา (21 ธ.ค. 2026): `/shared/REPORT_CARD.md`** — `bin/queue.py` (WIP=1) + `bin/daily_standup.py` + Hermes cron 08:00 ICT + aging alert ทุก 6 ชม. · ทุก ORDER ต้อง `queue.py add --est N` และปิดด้วย `done --min`

@@ -90,6 +90,25 @@ nlm ask "…question whose answer is in the digest…" --timeout 150
   source failed instead of claiming the notebook has N sources; retrying blind risks duplicates.
 - `notebooklm source add` on a path that does not exist is ingested as inline text with only a stderr
   warning — check the `source list` row, not the exit code.
+- **`-n <id>` works on each subcommand** (`source add -n …`, `source list -n …`, `ask -n …`), so `use` is
+  optional when you carry the id; without `--json`, `create` still prints the id in its closing tip line.
+- **A negative question is a cheap grounding check with a citable outcome.** Ask whether the sources publish a
+  figure the report says does not exist; a reply that cites the press release while stating "no deployment count
+  or traffic figure is published" proves the sources were read and confirms the report's caveat in one call.
+- **YouTube as a source:** `nlm source add -n <id> --type youtube "https://www.youtube.com/watch?v=<ID>" --timeout 120`
+  ingests a public talk and is usually `ready` on the first `source list` (no separate wait loop needed). That makes
+  a video's own numeric claims checkable in one call: ask for the figures and read where the citations point —
+  `ask -n <id> --new --json` returns the reply text in `answer`, the citations in `references[]`
+  (`citation_number`, `cited_text`, `score`), and suggested follow-ups in `next_steps[]`.
+- **Studio artifacts:** `nlm generate quiz -n <id> --quantity fewer --difficulty easy --wait --json "<focus>"`
+  answers `{"task_id": …, "status": "completed"}`; the artifact then appears in `artifact list -n <id> --json`
+  (`type: Quiz`, `status_id: 3`). `artifact get -n <id> <artifact_id> --json` returns metadata only (`found: true`)
+  — do not look for the question text there; that is what the export/download subcommand is for.
+- **Credential scope:** the imported `storage_state` authenticates the `notebooklm` CLI only. Replaying those
+  cookies into another browser (e.g. the browser-harness browser) does not sign it in to `gemini.google.com`: the
+  account chooser shows the account as `Signed out` and clicking it loops. The Gemini web app's own features
+  (Skills, Canvas, Google Flow) need a signed-in Chrome profile the owner logs into — ask for that login instead
+  of injecting the notebook cookies.
 
 ## Verify grounding, do not assume it
 

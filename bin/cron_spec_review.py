@@ -16,16 +16,22 @@ OUT = SH / "tests" / "spec_review_latest.md"
 BRIEF_TXT = """งาน: ตรวจความสอดคล้องของสเปกโปรเจกต์ (spec/HOUSE_RULES.md + spec/*_STACK.md)
 โฟกัส 2 เรื่องเท่านั้น: (ก) กฎที่ขัดกันระหว่างไฟล์ พร้อมอ้างชื่อไฟล์ (ข) กฎที่ขาดแต่จำเป็น
 ทุกข้อความต้องอ้างชื่อไฟล์หรือหัวข้อจาก digest · ห้ามเสนอสิ่งที่ไม่ปรากฏใน digest
+ถ้าเห็นเครื่องหมาย [[ตัดเนื้อหา N ตัวอักษร]] ให้รายงานว่า "digest ถูกตัด" เท่านั้น
+ห้ามสรุปว่าไฟล์ต้นฉบับขาดหายหรือถูกตัดจบ
 """
 
 
-def build_digest(limit=14000):
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from textcut import cut_lines as _cut_lines   # ตัดที่ขอบบรรทัด + marker (ใช้ร่วมทุกสคริปต์)
+
+
+def build_digest(limit=18000, per_file=12000):
     parts, used = [], 0
     for p in [SH / "spec" / "HOUSE_RULES.md"] + sorted((SH / "spec").glob("*_STACK.md"))[:4]:
         if not p.is_file():
             continue
         t = p.read_text(encoding="utf-8", errors="replace")
-        chunk = f"\n\n=== {p.name} ===\n{t[:6000]}"
+        chunk = f"\n\n=== {p.name} ===\n{_cut_lines(t, per_file)}"
         if used + len(chunk) > limit:
             break
         parts.append(chunk)
@@ -60,16 +66,18 @@ def main():
     dur = round(time.time() - t0, 1)
     out_txt = d.get("out") or ""
     eng = out_txt.split("engine=")[1].split(",")[0] if "engine=" in out_txt else "?"
-    if not d.get("ok") or not OUT.is_file():
+    stale = (not OUT.is_file()) or OUT.stat().st_mtime < t0 - 1
+    if not d.get("ok") or stale:
         last = ((d.get("err") or "") + out_txt).strip().splitlines()
-        print(f"spec review ล้มเหลว ({dur}s) — {last[-1][:180] if last else 'ไม่มีข้อความ'}")
+        why = "ไฟล์ผลไม่ถูกเขียนใหม่ (ค้างจากรอบก่อน)" if d.get("ok") and stale else (last[-1][:180] if last else "ไม่มีข้อความ")
+        print(f"spec review ล้มเหลว ({dur}s) — {why}")
         return 0
     body = OUT.read_text(encoding="utf-8").splitlines()
     print(f"spec review · {time.strftime('%Y-%m-%d %H:%M')} · engine={eng} · {dur}s · {len(body)} บรรทัด")
     keep, on = [], False
     for ln in body:
         head = ln.strip().lstrip("#*").strip()
-        if not on and ("ขัดแย้ง" in head or "ยังไม่ยืนยัน" in head) and len(head) < 80:
+        if not on and any(k in head for k in ("ขัดแย้ง", "ยังไม่ยืนยัน", "ข้อค้นพบ")) and len(head) < 80:
             on = True
         elif on and "แหล่งอ้างอิง" in head:
             break

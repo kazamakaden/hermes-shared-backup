@@ -8,6 +8,7 @@ import argparse, json, pathlib, subprocess, sys, time, datetime
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from manual import load_manual
 from gate_text import degenerate
+from textcut import cut_lines
 
 HOST = "root@172.17.0.1"
 SHARED = pathlib.Path("/shared")          # เห็นจากในคอนเทนเนอร์
@@ -65,13 +66,13 @@ def main():
     msgs, tin, tout = [], 0, 0
     for role in roles:
         digest = SHARED / "tmp" / f"mr_{role}.digest.md"
-        digest.write_text(f"=== งาน ===\n{a.q}\n\n=== แหล่งข้อมูล ===\n{ext[:20000]}\n\n=== บทก่อนหน้า ===\n{prev_text[: a.cap]}\n", encoding="utf-8")
+        digest.write_text(f"=== งาน ===\n{a.q}\n\n=== แหล่งข้อมูล ===\n{cut_lines(ext, 20000)}\n\n=== บทก่อนหน้า ===\n{prev_text[: a.cap]}\n", encoding="utf-8")
         tin += int(len(digest.read_text(encoding='utf-8')) / 3.5)
         body, meta = gen(ROLES.get(role, ROLES["WRITER"]), digest, None, role)
         # กันของเพี้ยน: ถ้า engine ตกลงไปตัวอื่นแล้วปล่อย junk อย่าส่งต่อ
         problems = degenerate(body) if body else [f"ไม่ตอบ ({meta[:120]})"]
         if problems:
-            digest.write_text(f"=== งาน ===\n{a.q}\n\n=== แหล่งข้อมูล (ตัดสั้น) ===\n{ext[:6000]}\n\n=== บทก่อนหน้า ===\n{prev_text[: a.cap]}\n", encoding="utf-8")
+            digest.write_text(f"=== งาน ===\n{a.q}\n\n=== แหล่งข้อมูล (ตัดสั้น) ===\n{cut_lines(ext, 6000)}\n\n=== บทก่อนหน้า ===\n{prev_text[: a.cap]}\n", encoding="utf-8")
             body2, meta2 = gen(ROLES.get(role, ROLES["WRITER"]), digest, None, role + "_r2")
             if body2 and not degenerate(body2):
                 body, meta = body2, meta2

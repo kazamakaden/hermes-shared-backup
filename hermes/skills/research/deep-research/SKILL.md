@@ -112,6 +112,11 @@ follow `references/notebooklm.md`: it covers the unofficial CLI, the httpOnly `S
 Chrome extension export unusable, the working create/use/source/ask sequence, and the grounding check
 that proves the sources are actually read.
 
+On Kamin's VPS the whole research request is scripted end to end — brief + digest files, `bin/research.py`
+run on the host over SSH, a 3-URL NotebookLM grounding check, then the `check_output.py` number gate and a
+short Thai chat summary with the report attached. Follow `references/team-research-pipeline.md` for the exact
+commands and paths.
+
 **When one API call should do the sweep** — a hosted deep-research endpoint instead of your own search loop —
 the verified free providers, request shapes, spend units and measured latencies live in the `coding-team`
 skill's **deep-research-seat** reference. The short version: Exa `type=deep` is the fast default (~5–16 s,
@@ -124,6 +129,15 @@ For technology-comparison questions ("which language / stack / framework for
 X"), start from `references/web-stack-sources.md`: it maps each claim type to the
 canonical primary source and explains the site-share vs developer-survey trap
 that makes two correct numbers look like a contradiction.
+
+For audience/taste/marketing questions ("do people still pay for X", "what's trending", "how do we
+reach generation Y") use `references/audience-and-market-evidence.md`: which instrument answers demand,
+payer share and purchase drivers, the bases that change the number, and the durable backlash patterns.
+
+For personal health / habit questions from the user about himself (sugar, sweet drinks, caffeine, sleep,
+ADHD) use `references/evidence-based-habit-advice.md`: the association-vs-cause framing, the taper plan
+shape, the ADHD pushback ("I can't because I have it"), and the deliverable format (Thai answer + plan
+file + CSV log, both gated).
 
 ### 3b. Cap the sweep, and start drafting before you feel ready
 
@@ -213,9 +227,14 @@ when the evidence is thin.
 
 - Post it where the user asked, not in the thread you happen to be replying in —
   if they name a channel/target, use that target explicitly.
-- Write in the language the user writes in. For Thai-speaking readers a long
-  English report is not read; keep the key English terms in parentheses so the
-  vocabulary is still learnable ("คุณสมบัติ type safety (ความปลอดภัยของชนิดข้อมูล)").
+- Write in the language the user writes in. For Kamin (Thai) the chat reply is **Thai-only prose**:
+  translate the mechanism into Thai ("สมองหลั่งโดพามีน" not "dopamine reward system", "ความอยาก" not
+  "craving", "ยับยั้งตัวเอง" not "impulse control", "อาการถอน" not "withdrawal") and keep English only
+  for proper nouns, product/source names, and quoted titles. He pushes back ("can you write thai?") when
+  bare English jargon carries the argument — an English term in parentheses is a fallback for a word with
+  no Thai equivalent, not the default, and never let the key sentence be the English one.
+- A Thai-only rewrite after that pushback is not an apology plus the same text: drop the jargon, shorten
+  to the load-bearing points, and keep the numbers with their base.
 - If the report exceeds the chat message limit, send one short summary message
   plus the full markdown as a file attachment. Do not shred the report across a
   dozen fragment messages.
@@ -275,7 +294,34 @@ advice differs completely depending on which you cite.
   no-rasterizer viewer route.
 - Guessing a URL slug for a blog post or report instead of reading the link out
   of the index page — a 404 on a guessed URL is not evidence the source is gone.
-- **A product name you cannot find is usually a mishearing, not a non-existent product.** A literal
+- **A "% of the world" question has no direct survey; build the funnel and label the arithmetic.** Measures
+  exist for layers (AI app users, tried an agent, uses one regularly, pays, runs agents weekly) but the
+  product of two layers is your inference, not a finding. Compute each layer in code against a stated
+  population, name the source and date of every layer, and say where the smallest layer comes from a single
+  vendor's own report. Never convert a developer-survey percentage into a population share — the base is
+  different and the result reads as measured when it is not.
+- **Supporter/member counts are not usage.** "N+ organizations support the standard" is self-reported,
+  counts no deployments or traffic, and is often the only number available; pair it with an independent
+  census (providers probed, hosts answering, cards that parse) and with how practitioners actually
+  delegate (proprietary protocol and direct API calls routinely outrank the standard in surveys). Say
+  plainly that no deployment count exists rather than presenting the supporter count as adoption.
+- **A hit count is not a hit rate — always put the base beside the views.** "This format reaches millions"
+  answers nothing until you find the flood it swims in: the daily output of the category and how few of
+  those titles clear the threshold (e.g. 470 new AI short dramas per day against ~0.5% of 221,900 passing
+  100M views). Ask for the success-rate denominator whenever the user asks "what's trending / what works",
+  and note when it comes from a platform-side count rather than a survey. Same shape for willingness to
+  pay: give market size, payer share among *users of that app*, and the price they actually pay, because a
+  revenue headline with no payer base reads as "everyone pays".
+- **Practitioner belief about audience taste is not a measurement of it.** When an industry survey reports
+  what a generation feels, check whether the same instrument asked that generation: ad executives\'
+  expectation and the measured audience answer diverge by tens of points, and the executive number is the
+  one quoted in trade press. Prefer the directly-surveyed group, state who was polled (adults vs the
+  generation vs users of the platform), and when both exist report the gap as the finding.
+- **"No I mean like …" is a re-scope, not a repeat.** When the user restates the question after your
+  answer, they are narrowing to a subset ("animation, but the kind people actually pay for") — lead with
+  that subset and its payer evidence, and do not re-summarize the broader answer you already sent. Check
+  which of the earlier numbers actually answer the narrower class before reusing them.
+- A product name you cannot find is usually a mishearing, not a non-existent product.
   exact-phrase search on the string the user typed (plus a conclusion of "no such thing") is one
   search too few: go to the vendor's own release/announcement index and a model-comparison aggregator
   and look for recently shipped names in that family. "Gemini Hydragon/Hydragen" was Gemini 4

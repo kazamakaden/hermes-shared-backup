@@ -155,6 +155,17 @@ ssh -T git@github.com
 git config --global url."git@github.com:".insteadOf "https://github.com/"
 ```
 
+**PITFALL — a deploy key belongs to exactly one repo.** `ssh -T git@github.com -i <key>` answering
+`Hi OWNER/REPO!` means the key is a *deploy key* scoped to that repo, not an account key. It cannot be
+added to a second repo (GitHub rejects it as "Key is already in use") and a push to any other repo of the
+same owner fails with `ERROR: Permission to OWNER/OTHER.git denied to deploy key`. Do not ask the owner
+to re-add the same key — generate a fresh one for the target repo and hand over the pubkey
+(`ssh-keygen -q -t ed25519 -N "" -C "<purpose>" -f ~/.ssh/id_ed25519_<name>`); they add it at
+`https://github.com/settings/keys` (account key → works for every repo they own) or as a write-enabled
+deploy key on that repo's `/settings/keys`. Push with that key explicitly:
+`GIT_SSH_COMMAND="ssh -i ~/.ssh/id_ed25519_<name> -o BatchMode=yes" git push git@github.com:OWNER/REPO.git HEAD:main`.
+Commit locally first (`git commit` needs no auth) so the push is one step once the key is added.
+
 **Step 5: Configure git identity**
 
 ```bash
@@ -356,7 +367,7 @@ fi
 | Problem | Solution |
 |---------|----------|
 | `git push` asks for password | GitHub disabled password auth. Use a personal access token as the password, or switch to SSH |
-| `remote: Permission to X denied` | Token may lack `repo` scope — regenerate with correct scopes |
+| `remote: Permission to X denied` | Token may lack `repo` scope — regenerate with correct scopes; if the message says `denied to deploy key`, the SSH key is scoped to a different repo — see the deploy-key pitfall under Option B |
 | `fatal: Authentication failed` | Cached credentials may be stale — run `git credential reject` then re-authenticate |
 | `ssh: connect to host github.com port 22: Connection refused` | Try SSH over HTTPS port: add `Host github.com` with `Port 443` and `Hostname ssh.github.com` to `~/.ssh/config` |
 | Credentials not persisting | Check `git config --global credential.helper` — must be `store` or `cache` |

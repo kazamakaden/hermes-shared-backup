@@ -1,0 +1,50 @@
+Cronjob Response: World Impact Daily Brief (TH)
+(job_id: 7a5f65da513c)
+-------------
+
+@everyone 🌍 WORLD IMPACT BRIEF — วันจันทร์ที่ 21 ธันวาคม 2026
+
+**1) สภาสูงสหรัฐผ่านกฎหมายคุมส่งออกชิปฉบับแรงสุดในรอบหลายปี – สภาล่างโหวตวันนี้**
+• ผ่านแบบเอกฉันท์เช้ามืดวันอาทิตย์ (Export Controls Modernization Act) รวม 3 ร่าง: AI Overwatch (มุ่งห้ามขายชิป Blackwell-class ให้จีน), Chip Security (บังคับติดตามตำแหน่งชิปที่ส่งออก), MATCH (บังคับพันธมิตร เช่น ASML DUV, Tokyo Electron คุมเครื่องจักรผลิตชิป + ต้องขออนุญาตสหรัฐก่อนซ่อมบำรุง)
+• ทำไม: ชน Nvidia เต็ม ๆ หลังเรื่องลักลอบชิปไปจีน · สภาล่างใช้วิธี fast-track วันนี้ (ต้อง 2/3) → ขึ้นโต๊ะทรัมป์ภายในไม่กี่วัน · earnings บริษัทเทคเอเชียเสี่ยง
+• ตลาด: S&P futures +0.1% · Nasdaq 100 futures +0.2% · Nikkei +1.5% เช้านี้ · ASX +0.8% · MSCI Asia-Pacific +0.6% (ยังไม่สะท้อนความเสี่ยงกฎหมาย)
+
+**2) (อัปเดต) ฮูตีตีจริง: โดรนถล่มบริษัทแก๊ส Khazeen ที่เจดดะห์ – อ้างยิงท่าเรือเจดดะห์และ Jazan**
+• ฮูตีอ้าง 3 ปฏิบัติการ (GASCO/ท่าเรือเจดดะห์/ท่าเรือ Jazan) หลังซาอุฯ ถล่มท่าเรือ Ras Isa · ซาอุฯ สาบานตอบโต้แรง · ยังไม่มีรายงานไฟไหม้หรือคนตายระดับประเทศ
+• ทำไม: จาก "ขู่" เมื่อวันเสาร์ เป็น "ยิงจริง" ใน 24 ชม. – ท่าเรือทะเลแดงซาอุฯ คือทางเลี่ยง Hormuz
+• ตลาด: Brent ~$90.3–90.7 เช้านี้ (+0.3–0.6% จากปิดศุกร์ $90.02, สัปดาห์ +6.2% แรงสุดใน 3 เดือน) · หุ้น Gulf ปิดบวกวันอาทิตย์ (ซาอุฯ เด้งต่อ) – ตลาดยังไม่ตื่นตระหนก
+
+**3) โดรนถล่มแทงก์เกอร์นอกบัสราครั้งที่ 3 ในสัปดาห์ – อิรักหยุดปั๊มน้ำมันชั่วคราว**
+• SHT2 (ธง Marshall) ถูกโดรนที่เขตถ่ายน้ำมัน ship-to-ship นอกบัสราวันอาทิตย์ เศษชน OPHELIA1 · Basra Oil Co. หยุดปั๊มชั่วคราว · UKMTO: เรือ bulk carrier ถูกยิงกลาง Hormuz เช้านี้ เกิดไฟไหม้
+• ทำไม: บัสราคือท่า export หลักของอิรัก (ผู้ผลิตอันดับ 2 ของ OPEC) – การโจมตีขยายจาก Hormuz เข้าสู่ท่า export ของเพื่อนบ้านแล้ว
+• ตลาด: ยังไม่มีราคาปิดวันจันทร์ – risk premium น้ำมันยังสูง
+
+**4) (อัปเดต) ยูเครนถล่มสะพานไครเมียรอบ 2 ใน 3 วัน – ขนส่งไปไครเมีย "หยุดทั้งหมด"**
+• โดรน/ขีปนาวุธ 200+ ลูก ยิงถูกส่วนราง 20+ จุด (ซุ้ม เสา ราง) · กระทรวงคมนาคมรัสเซียระงับรถไฟ · เกิดก่อน truce 3 ช่วง 24 ธ.ค.–8 ม.ค.
+• ทำไม: ยูเครนเร่งสร้าง筹码 ก่อนหยุดยิง + ตัด logistics รัสเซียทางทะเลดำ · รัสเซียกล่าวหายูเครนใช้ corridor ธัญพืชขนอาวุธ
+• ตลาด: ยังไม่มีปฏิกิริยาชัด (risk ค่าประกันเรือทะเลดำ)
+
+**5) (อัปเดต) BOJ ขึ้นดอกเบี้ย 1.5% สูงสุดในรอบ 31 ปี แต่เยนยังอ่อน 161.8 – Fed/ECB/BOJ ขึ้นพร้อมกัน**
+• BOJ ขึ้น 25bp (7-2) วันศุกร์ Ueda บอกพร้อมขึ้นทุกประชุม · Fed ขึ้น ม.ค. ถูกเดิมพันสูง · PCE พุธนี้ (คาด core +3.3% y/y) · China LPR วันนี้ 09:00 น.ไทย คาดคง 3.00%/3.50% เดือนที่ 19
+• ทำไม: ญี่ปุ่นขึ้นเพราะเยนอ่อนดันเงินเฟ้อนำเข้า แต่ส่วนต่างดอกเบี้ยสหรัฐ-ญี่ปุ่นยังกว้าง → เยนไม่แข็ง เสี่ยงแทรกแซง
+• ตลาด: US10Y 4.98% · DXY 106.44 (สัปดาห์ที่ 8 ติด) · USD/JPY 161.8 · ทอง $3,657 (สัปดาห์ -1.65%) · EUR/USD 1.0665
+
+**6) เครดิต AI ตึงตัว: เจ้าหนี้บังคับ OpenAI กู้สั้นลงเหลือ 3 ปี**
+• FT: ผู้ให้กู้Wantสัญญา 3 ปี (ปกติ 5) บางรายให้จ่ายก่อน lease หมดอายุ · Broadcom backstop Jalapeño ส่วนใหญ่ · Nvidia/Microsoft/Amazon คุยลงทุน $60B
+• ทำไม: OpenAI ขาดทุน ~$45B ปีนี้ ไม่มี credit rating → แรงกดลามไป Nvidia/Broadcom/neocloud
+• ตลาด: Anthropic เข้า Nasdaq 100 วันนี้ (มูลค่า >$2T หลังเด้ง 13% ศุกร์)
+
+**มุมมองวันนี้**
+• วันนี้: โหวตกฎหมายชิปที่สภาล่าง + LPR จีน + เปิดตลาดน้ำมัน – กฎชิปผ่านอาจกดหุ้นเอเชีย/ชิป; น้ำมันได้แรงหนุนถ้ามีโดรนยิงท่าเรือเพิ่ม
+• พุธ 23 ธ.ค. 20:30 น.ไทย: PCE + GDP Q3 – ตัวชี้ขาดว่า Fed ขึ้น ม.ค. จริงไหม · พฤหัส Ueda ปราศรัย · ศุกร์ Tokyo CPI
+• ทิศทาง: risk-on เปราะ – หุ้นเด้ง 3 วันแต่ดอลลาร์กับบอนด์ขึ้นพร้อมกัน ถ้า PCE ร้อนหรือ Brent ทะลุ $92 → risk-off เร็ว · สภาพคล่องบางช่วงคริสต์มาสขยายแรงเหวี่ยง
+
+🔗 แหล่งข่าว
+1. https://www.reuters.com/legal/government/us-senate-passes-export-control-legislation-amid-nvidia-concerns-2026-12-20 | https://www.bloomberg.com/news/articles/2026-12-20/chips-export-controls-pass-us-senate-head-to-house-for-votes
+2. https://www.reuters.com/world/middle-east/saudi-led-coalition-says-houthi-drone-struck-gas-company-jeddah-2026-12-20/ | https://www.aljazeera.com/news/2026/12/20/saudi-led-coalition-says-houthi-drone-hits-jeddah-gas-facility
+3. https://www.reuters.com/world/middle-east/two-oil-tankers-struck-by-drone-iraqs-basra-ports-say-sources-2026-12-20/ | https://www.reuters.com/world/middle-east/bulk-carrier-struck-by-projectile-strait-hormuz-ukmto-says-2026-12-20/
+4. https://www.reuters.com/world/europe/new-ukrainian-strikes-fully-halt-transport-across-crimean-bridge-kyiv-says-2026-12-20
+5. https://www.dailysabah.com/business/economy/global-central-banks-cloud-outlook-for-synchronized-tightening/amp | https://www.morningstar.com/news/dow-jones/20261220293/week-ahead-for-fx-bonds-low-liquidity-over-festive-period-could-bring-increased-volatility
+6. https://www.techmeme.com/261220/p13
+
+To stop or manage this job, send me a new message (e.g. "stop reminder World Impact Daily Brief (TH)").

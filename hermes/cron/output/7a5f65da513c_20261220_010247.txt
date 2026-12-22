@@ -1,0 +1,50 @@
+Cronjob Response: World Impact Daily Brief (TH)
+(job_id: 7a5f65da513c)
+-------------
+
+@everyone 🌍 WORLD IMPACT BRIEF — วันอาทิตย์ที่ 20 ธันวาคม 2026
+
+**1) ฮูตีเปิดแนวรบที่ 2: อ้างถล่มโรงไฟฟ้าซาอุฯ Jazan – สั่งอพยพทุกท่าเรือทะเลแดง (รวมเจดดะห์)**
+• ฮูตีอ้างยิงโรงไฟฟ้า 3 แห่งใน Jazan และขู่โจมตีท่าเรือฝั่งทะเลแดงทั้งหมด ให้เรือออกจากท่า หลังกองทัพซาอุฯ โจมตีท่าเรือ Ras Isa ของฮูตี
+• ทำไม: Yanbu-ทะเลแดงคือท่อเลี่ยง Hormuz ของซาอุฯ — ตอนนี้ถูกทดสอบพร้อมกันสองทาง
+• ตลาด: ปิดเสาร์-อาทิตย์ · Brent ปิดศุกร์ $90.02 (+0.4%) สัปดาห์ +~6% · WTI $81.25 · เสี่ยงเปิด gap ขึ้นวันจันทร์
+
+**2) (อัปเดต) อิหร่านยิงเลย Hormuz – น้ำมันผ่านช่องแคบเหลือ ~60% ของก่อนสงคราม**
+• Vortexa: สัปดาห์แรก ธ.ค. ~8.6 ล้านบาร์เรล/วัน (ต.ค. ~85%) หลังขยายเป้าไปโอมาน-นอก Fujairah · 2-17 ธ.ค. ยิงเรืออย่างน้อย 21 ครั้ง · เรือ shuttle 20% ของ 174 ลำถูกยิง
+• ทำไม: ไม่ต้องปิดช่องแคบก็สกัดซัพพลายผ่านค่าประกัน/ขนส่งที่พุ่ง · ตลาดยังไม่ตื่นตระหนก (OPEC: ซาอุฯ/อิรัก/UAE ผลิต พ.ย. สูงกว่าก่อนสงคราม)
+
+**3) NATO: โรมาเนียชี้รัสเซียยิงโดรนถล่มเรือพาณิชย์ 3 ลำใน/ใกล้น่านน้ำตัวเอง**
+• ปธน. Nicusor Dan: โดรนมาจากไครเมีย "ไม่ต้องสงสัย" · 2 ลำในน่านน้ำโรมาเนีย ใกล้อ่าว Sulina (ทางออกธัญพืชยูเครน) กัปตัน 1 หาย 1 บาดเจ็บ
+• ทำไม: ตีเรือในน่านน้ำ NATO ชัด + โรมาเนียโยง sabotage ฐานสหรัฐ Mihail Kogalniceanu = สงครามลูกผสมทั่วยุโรป · ตลาด: ยังไม่มีปฏิกิริยาชัด
+
+**4) ยูเครนยิงสะพานไครเมียคืนที่ 2 ก่อน truce คริสต์มาส**
+• รถไฟหยุดหลายชั่วโมงแล้วกลับมาเดิน · รัสเซียบอกไม่เสียหายร้ายแรง แต่กล่าวหายูเครนใช้ corridor ธัญพืชขนอาวุธ
+• ทำไม: truce 3 ช่วง (24-25 ธ.ค. / 31 ธ.ค.-2 ม.ค. / 6-8 ม.ค.) ยังเปราะ · ตลาด: ยังไม่มีปฏิกิริยาชัด
+
+**5) (อัปเดต) ECB เปิดทางขึ้นดอกเบี้ยอีก · Fed ขึ้น ม.ค. ถูกเดิมพัน ~85% · ดอลลาร์สูงสุดนับแต่ มี.ค. 2025**
+• ECB ขึ้นเป็น 2.75% แล้ว Kocher/Kazimir วันศุกร์บอก "อาจต้องขึ้นอีก" ตลาดคาด 60% ว่าขึ้น มี.ค. · FedWatch ~85% ขึ้น ม.ค. · futures คาด Fed ขึ้น 2 ครั้งปี 2027
+• ตลาด: DXY 106.4 สัปดาห์ที่ 8 ติด (ยาวสุดตั้งแต่ ก.ค. 2023) · US10Y ~4.98% · ทอง ~$3,657 (-1.0% ศุกร์, สัปดาห์ -1.9%)
+
+**6) บิตคอยน์ดีด ~7% สุดสัปดาห์เป็น ~$47k**
+• BTC ~$47,150 วันเสาร์ หลังแตะจุดต่ำรอบ 2 ปีแถว $44k · Ether ~$1,560 · ยัง -47% ปีนี้
+• ทำไม: บารอมิเตอร์ risk appetite ระหว่างตลาดอื่นปิด — ยังไม่ยืนยัน risk-on
+
+**7) (อัปเดต) จีนยืนยันต่อ truce แต่ไม่บอกเงื่อนไข · คองเกรสดัน 3 ร่างกฎหมายชิป**
+• กระทรวงพาณิชย์จีน (17 ธ.ค.) จะต่อข้อตกลงก่อนหมด 10 ม.ค. ไม่ระบุเงื่อนไข · 3 ร่าง (AI Overwatch Act, MATCH Act) คุมชิป-เครื่องจักรทำชิป ลามถึงญี่ปุ่น/เนเธอร์แลนด์
+• ทำไม: ชิปเพิ่งเด้งแรงจากความหวังผ่อนปรน — ถ้ากฎผ่านจะกลับทิศ
+
+**มุมมองวันนี้**
+• จันทร์ตลาดเปิดหลัง weekend ที่มีทั้งภัยคุกคามท่าเรือซาอุฯ และอิหร่านขยายเป้า: ถ้าโจมตีจริงจน Brent ทะลุ $92-93 จะกดหุ้น/บอนด์; ถ้าเงียบ risk premium คลาย
+• PCE สหรัฐ พุธ 23 ธ.ค. (คาด core +3.3% y/y) ชี้ขาดว่า Fed ขึ้น ม.ค. จริงไหม · USD/JPY 161.7 (เกิน 164 เสี่ยงญี่ปุ่นแทรกแซง)
+• ทิศทาง: risk-on เปราะ — ดอลลาร์กับบอนด์ขึ้นพร้อมกัน ถ้าน้ำมันหรือ PCE แรง พลิก risk-off เร็ว
+
+🔗 แหล่งข่าว
+1. https://www.reuters.com/world/middle-east/yemens-houthis-threaten-saudi-ports-after-ras-isa-operation-2026-12-19 | https://www.aljazeera.com/news/2026/12/19/houthis-claim-strikes-on-saudi-power-stations-urge-port-evacuations
+2. https://us.cnn.com/2026/12/19/business/iran-widens-attacks-threatening-oil-supplies-prices
+3. https://www.reuters.com/world/romanian-president-blames-russia-drone-strikes-ships-black-sea-2026-12-19 | https://apnews.com/article/1f1bd3bebc6cd421f1bbafe7d17d3b2b
+4. https://www.bbc.co.uk/news/articles/cvglrr7804rro | https://www.reuters.com/world/russia-accuses-ukraine-black-sea-escalation-2026-12-19
+5. https://www.reuters.com/business/finance/ecb-policymakers-put-further-rate-hike-table-2026-12-18/ | https://tradingeconomics.com/united-states/currency/news/611088 | https://www.reuters.com/business/finance/global-markets-central-banks-graphic-2026-12-18/
+6. https://www.marketwatch.com/investing/cryptocurrency/btcusd/charts
+7. https://www.reuters.com/world/china/china-us-will-work-extend-trade-truce-chinese-ministry-says-2026-12-17 | https://www.sacbee.com/news/nation-world/world/article318618671.html
+
+To stop or manage this job, send me a new message (e.g. "stop reminder World Impact Daily Brief (TH)").

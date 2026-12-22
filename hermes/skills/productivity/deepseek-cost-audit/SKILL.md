@@ -232,3 +232,4 @@ A figure in a report does not stop a run; an in-band warning does. Hermes expose
 
 - `references/competitor-pricing.md` — Claude / Gemini / OpenAI / xAI list prices, free-tier terms, and the source URL for each; verify before quoting, it is a fallback snapshot.
 - `references/capability-vs-cost.md` — how to read the Artificial Analysis leaderboard and last-known intelligence / cost-per-task scores.
+- `references/version-ab-testing.md` — new-checkpoint questions: alias auto-switch check, A/B old vs new via pinned ids on one provider, reusing the team scorers, output-token bloat and reasoning-effort levels.

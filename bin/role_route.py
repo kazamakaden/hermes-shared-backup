@@ -14,10 +14,10 @@ Q = SH / "growth/quota"
 
 # engine chain ที่ research.py รู้จัก: gemini, groq, deepseek
 PREF = {
-    "writer":   {"skip": [], "model": "deepseek-flash", "why": "เขียน: gemini → groq → deepseek (gemini ตายเมื่อไหร่ groq รับงานทันที)"},
-    "coder":    {"skip": ["gemini"], "model": "deepseek-flash", "why": "โค้ด: groq ก่อน → flash (Gemini กฎซ้อนพลาดบ่อย)"},
-    "research": {"skip": [], "model": "deepseek-flash", "why": "วิจัย: gemini → flash → groq"},
-    "reason":   {"skip": ["groq"], "model": "deepseek-flash", "why": "งานคิด: deepseek 70% / ฟรี 30%"},
+    "writer":   {"skip": ["deepseek"], "model": "gemini-helium", "why": "เขียน: gemini(Helium) → groq (deepseek ออกจากทีม 20 ธ.ค.)"},
+    "coder":    {"skip": ["deepseek"], "model": "gemini-helium", "why": "โค้ด: gemini-helium ก่อน → groq (deepseek ออก 20 ธ.ค.)"},
+    "research": {"skip": ["deepseek"], "model": "gemini-helium", "why": "วิจัย: gemini-helium → groq"},
+    "reason":   {"skip": ["groq", "deepseek"], "model": "gemini-helium", "why": "งานคิด: gemini-helium (ฟรี)"},
 }
 
 

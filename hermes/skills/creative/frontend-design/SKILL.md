@@ -27,6 +27,8 @@ When the question is *which AI tool or model* should build the site (builders, d
 price-vs-quality, free path vs paid upgrade), read `references/ai-frontend-tooling.md` before answering — it carries the
 selection table, measured prices and the verify-before-claiming rule.
 
+When the brief is a Thai SME one-page site mockup built from a Facebook page (fact harvesting, LINE-CTA section order, placeholder photos, headless-chromium preview screenshots), load `sme-landing-mockup` instead — it fixes the content and delivery, this skill still governs the visual choices.
+
 When the target stack is shadcn/ui and the brief asks for hover animation or animated icons, read
 `references/shadcn-motion-and-icons.md` — verified registry install forms, the Tailwind v4 / Motion requirements, and
 the rule that every install command must be traced to a registry page rather than invented.
@@ -56,7 +58,7 @@ Visual structure is information. Outlines, borders, numbering, eyebrows, divider
 
 Use non-user-triggered motion sparingly: one orchestrated moment (a page-load sequence or a single reveal) beats scattered effects. Fade-and-slide-up on every section and hover transitions on every card are the generic default. Motion answering a user's action is welcome when it shows what changed.
 
-Interaction motion has fixed budgets — pick from these, do not invent durations: press/toggle 100–150 ms, hover 150–200 ms, dropdown/sheet/modal 200–300 ms, entrance/reveal 200–400 ms, exit 60–75% of its entrance (300 ms in → ~200 ms out). Focus rings and keyboard states animate at 0 ms: delaying focus makes keyboard use feel broken. Every interactive element gets hover, active and `:focus-visible`; an icon that carries an action moves on hover rather than sitting still. Under `prefers-reduced-motion: reduce` collapse spatial motion to an opacity fade around 150 ms — never `transition: none`, which suppresses `transitionend` and strands any state machine waiting on it.
+Interaction motion has fixed budgets — pick from these, do not invent durations: press/toggle 100–150 ms, hover 150–200 ms, dropdown/sheet/modal 200–300 ms, entrance/reveal 200–400 ms, exit 60–75% of its entrance (300 ms in → ~200 ms out). Focus rings and keyboard states animate at 0 ms: delaying focus makes keyboard use feel broken. Every interactive element gets hover, active and `:focus-visible`; an icon that carries an action moves on hover rather than sitting still. Under `prefers-reduced-motion: reduce` collapse spatial motion to an opacity fade around 150 ms — never `transition: none`, which suppresses `transitionend` and strands any state machine waiting on it. Scroll-reveal elements need the same guarantee from the other side: under reduced motion (or if the IntersectionObserver never fires) they must start visible, never sit at `opacity: 0`. Verify by scrolling to the bottom and asserting zero elements with computed opacity below ~0.95, not by eyeballing the first screen.
 
 Take copy seriously. A brief often has no real content, so you write it — and templated copy makes a design feel templated. See "Writing in design" below.
 

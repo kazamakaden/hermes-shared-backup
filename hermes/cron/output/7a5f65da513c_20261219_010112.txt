@@ -1,0 +1,50 @@
+Cronjob Response: World Impact Daily Brief (TH)
+(job_id: 7a5f65da513c)
+-------------
+
+@everyone 🌍 WORLD IMPACT BRIEF — วันเสาร์ที่ 19 ธันวาคม 2026
+
+**1) BoJ ขึ้นดอกเบี้ย 1.5% สูงสุด 31 ปี — ส่งสัญญาณขึ้นต่อปี 2027**
+• ขึ้น 25bp (7-2) มีผล 21 ธ.ค. · ครั้งที่ 3 ของปี (ไม่เคยขึ้น 3 ครั้ง/ปี นับแต่ 1989) · Ueda ชี้เยนอ่อนเร่งเงินเฟ้อ (พ.ย. 2.6% จาก 2.2%)
+• ทำไม: ต้นทุนการกู้ทั่วโลกขยับขึ้นพร้อมกันทั้ง Fed/ECB/BoJ
+• ตลาด: USD/JPY ~161.3 แทบไม่ขยับ · Nikkei +1.2%
+
+**2) (อัปเดต) หุ้นสหรัฐวันที่ 3 ติด — สัปดาห์ S&P +3.3% · Nasdaq +5.5%**
+• S&P +1.5% 7,301.33 · Dow +1.23% 49,574.63 · Nasdaq +1.9% 24,888.18 · 3 วัน S&P +5.9% ดีสุดนับแต่ เม.ย. 2025 · VIX 17.39 ต่ำสุดนับแต่ 4 พ.ย.
+• Micron -6.2% เตือนดีมานด์ NAND ชะลอและกดหุ้นชิป; Nvidia +2.5%
+• ทำไม: ผลประกอบการยังหนุน แต่ Micron ย้ำว่าเทรด AI เปราะ
+
+**3) (อัปเดต) Brent ปิด $90.01 · WTI $81.25 — ตลาดเชื่อน้ำมันยังไหลคล่อง**
+• สัปดาห์ Brent +6% · JPMorgan: ส่งออกน้ำมันภูมิภาค 110% ของก่อนสงคราม (อิหร่าน ~0) · Capital Economics: ยังไม่เห็น >$100 ถ้าโครงสร้างบกไม่พัง
+• เบอร์ลิน: 8 รมว.ตปท. หาทางจบสงคราม/เปิด Hormuz · Miliband เตือนสหรัฐอย่าขยายสงคราม · Araghchi: ยังไม่มีเจรจาจริงจัง · IRGC ประกาศ "เฟสใหม่" ควบคุม Hormuz
+• ทำไม: Hormuz = ตัวคุมเงินเฟ้อและดอกเบี้ยทั้งโลก
+
+**4) สหรัฐขึ้นแบล็กลิสต์ 47 บริษัท + เร่งกฎ "kill switch" ชิป · สภาผ่านแบนรถจีน**
+• Commerce ใส่ Megaspeed Indonesia และ 3 บริษัทจีน ฐานลักลอบชิป · Lutnick: กฎบังคับซอฟต์แวร์พิกัด/ปิดชิปเมื่อถึงจีน ภายในไม่กี่สัปดาห์
+• Connected Vehicle Security Act ผ่าน ส.ส. 405-7 (ส.ว. เอกฉันท์) = แบนรถจีนถึงปี 2042 รอ Trump ลงนาม · สหรัฐโต้จีนบิดคำพูดเรื่องไต้หวัน
+• ทำไม: กดดันก่อน truce หมดอายุ 10 ม.ค. ที่จีนรับปากจะต่อแต่ยังไม่เซ็น · ตลาดยังไม่มีปฏิกิริยาชัด
+
+**5) "King Dollar" 106.3 · ทองร่วง 1.3% · Bitcoin $44.6k**
+• DXY 106.28 ขึ้นสัปดาห์ติดกันยาวสุดในรอบ 3 ปี ปีนี้ +~8% ดีสุดนับแต่ 2015 · US10Y 4.985% ใกล้ 5%
+• ทอง $3,648 ขาดทุนสัปดาห์ที่ 2 · BTC -46% ปีนี้ แย่สุดนับแต่ 2022, StanChart หั่นเป้าปลายปีเหลือ $60k
+• ทำไม: Fed ดอกเบี้ย 4.00-4.25% และคาดขึ้นอีก 2 ครั้งปี 2027 กดสินทรัพย์เสี่ยงทั้งหมด
+
+**6) ยูเครน: truce คริสต์มาส-ปีใหม่ 3 ช่วงครอบคลุมทะเลดำ**
+• Zelensky: 24-25 ธ.ค., 31 ธ.ค.-2 ม.ค., 6-8 ม.ค. และอยากต่อเกิน 8 ม.ค. · เจรจารอบใหม่ Abu Dhabi หลังปีใหม่ถ้าสหรัฐไฟเขียว · รัสเซียยังโจมตีเมือง (Slovyansk 8 ศพ)
+• EU แซงก์ชันชุด 22 มีผลแล้ว ยาวถึงสิ้นปี 2029 (+163 รายชื่อ)
+• ตลาด: ยังไม่มีปฏิกิริยาชัด
+
+**มุมมองวันนี้**
+• PCE สหรัฐวันพุธ (23 ธ.ค.) = ตัวชี้ว่า Fed ขึ้นต่อ ม.ค. หรือไม่; ปริมาณเทรดบางก่อนคริสต์มาส
+• Risk-on แต่เปราะ: หุ้นวิ่งแรงสวนทางดอลลาร์/บอนด์ 5% — ถ้า Brent ทะลุ $95 หรือ USD/JPY เกิน 164 (เสี่ยงแทรกแซงญี่ปุ่น) ระวังพลิก
+• จับตา: ลงนามแบนรถจีน · truce 10 ม.ค. · BoJ summary 28 ธ.ค.
+
+🔗 แหล่งข่าว
+1. https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf | https://www.afp.com/en/bank-japan-raises-rates-31-year-high-counter-inflation
+2. https://apnews.com/article/d4b680a5fa081093dd08a4b022ae55ac | https://www.yahoo.com/finance/markets/stocks/articles/equities-climb-broad-rally-micron-200040019.html
+3. https://live.euronext.com/en/financial-news/oil-prices-pull-back-after-gains-middle-east-tanker-attacks | https://www.theguardian.com/world/2026/dec/18/miliband-warns-us-against-renewing-hostilities-against-iran
+4. https://www.fidelity.com/news/article/technology/202612181301RTRSNEWSCOMBINED_KCN3XN2AC-OUSBS_1 | https://fortune.com/2026/12/18/howard-lutnick-commerce-department-nvidia-chipmakers-kill-switch-ai-tech-geopolitics-china | https://www.arirang.com/news/view?id=304442
+5. https://energynews.oedigital.com/mineral-resources/2026/12/18/gold-slips-1-as-stronger-dollar-yields-keep-fed-outlook-in-focus | https://www.reuters.com/business/bitcoin-likely-remain-subdued-next-year-after-painful-2026-2026-12-18/
+6. https://www.newsobserver.com/news/nation-world/world/article318622866.html | https://www.eeas.europa.eu/delegations/ukraine/22nd-package-sanctions-eu-extends-sanctions-three-more-years-and-cuts-russias-financial-networks_en
+
+To stop or manage this job, send me a new message (e.g. "stop reminder World Impact Daily Brief (TH)").

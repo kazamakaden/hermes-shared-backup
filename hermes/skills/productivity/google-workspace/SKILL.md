@@ -28,6 +28,9 @@ Gmail, Calendar, Drive, Contacts, Sheets, and Docs — through Hermes-managed OA
   `TimeoutError: timed out` killer), single-use pending sessions, the short-URL + manual code exchange for
   `400 malformed request`, multi-account token files, and the console steps users get wrong.
 - `references/daily-brief.md` — daily/morning brief procedure: schedule + conflicts + meeting prep + urgent mail from Gmail and Calendar. Load it when the user asks for a morning brief, meeting preparation, or "what's on my calendar and what email needs attention."
+- `references/reading-google-docs.md` — reading a `docs.google.com/document/d/<ID>` link the user pasted with no
+  working OAuth: anonymous `export?format=txt`, the host Chrome profile `--dump-dom` path, access-denied handling,
+  and the dead-refresh-token check.
 - `references/notebooklm.md` — NotebookLM / Gemini Notebook as a research agent: which API exists (no consumer API; the only official one is Enterprise via Discovery Engine), installing the unofficial CLI in its own venv, and the httpOnly `SID`
   trap that makes every Chrome cookie export fail `auth import-cookies`.
 
@@ -368,6 +371,14 @@ $GAPI sheets update SHEET_ID "Sheet1!A1:B2" --values '[["Name","Score"],["Alice"
 $GAPI sheets append SHEET_ID "Sheet1!A:C" --values '[["new","row","data"]]'
 ```
 
+### Docs — reading a Doc link the user pasted (no OAuth needed)
+
+Kamin often sends only a `docs.google.com/document/d/<ID>/edit?…` URL with no instruction. Do not open with
+an auth/setup conversation: try `curl -sL "https://docs.google.com/document/d/<ID>/export?format=txt"` first
+(200 = full text, 401 = not link-shared), then dump the page through the host's logged-in Chrome profile
+(`--user-data-dir=/root/nlm-chrome --dump-dom …/preview`). Full recipe, the access-denied handling and the
+"do not request access unasked" rule: **`references/reading-google-docs.md`**.
+
 ### Docs
 
 ```bash
@@ -420,6 +431,7 @@ All commands return JSON. Parse with `jq` or read directly. Key fields:
 | Problem | Fix |
 |---------|-----|
 | `NOT_AUTHENTICATED` | Run setup Steps 2-5 above |
+| `HTTP Error 400: Bad Request` from `oauth2.googleapis.com/token` | Refresh token revoked/expired (`invalid_grant`) — redo Steps 3-5; to read a pasted Doc link meanwhile use "Reading a Doc link the user pasted" |
 | `REFRESH_FAILED` | Token revoked or expired — redo Steps 3-5 |
 | `HttpError 403: Insufficient Permission` | Missing API scope — `$GSETUP --revoke` then redo Steps 3-5 |
 | `AUTHENTICATED (partial)` or "Token missing scopes" | New write capabilities (Drive write/delete, Docs create/edit) require re-authorization. `$GSETUP --revoke` then redo Steps 3-5 to grant the upgraded scopes. |

@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "id": "20261221-1151-01",
+      "title": "QUEUE + estimate/actual + standup",
+      "owner": "agentka",
+      "status": "done",
+      "created": "2026-12-21T04:51:37+00:00",
+      "started": "2026-12-21T04:51:37+00:00",
+      "finished": "2026-12-21T04:52:34.476981+00:00",
+      "due": null,
+      "est_min": 30,
+      "actual_min": 5,
+      "order_file": null,
+      "note": ""
+    },
+    {
+      "id": "20261221-1152-02",
+      "title": "Weekly review 30 นาที (ตาม weekly-review-planning)",
+      "owner": "kamin",
+      "status": "backlog",
+      "created": "2026-12-21T04:52:34+00:00",
+      "started": null,
+      "finished": null,
+      "due": null,
+      "est_min": 30,
+      "actual_min": null,
+      "order_file": null,
+      "note": ""
+    }
+  ]
+}

@@ -131,6 +131,14 @@ evidence of how much content exists even when no item is visible. Post bodies
 beyond the pinned post are usually gated: report what is public and say the
 feed is gated, rather than implying you read it.
 
+**The desktop profile URL renders its Intro pre-login for public pages.**
+`www.facebook.com/profile.php?id=...` opened with the browser tool
+(`new_tab` → `wait_for_load` → `document.body.innerText`) returns name, follower
+count and the full Intro block even though `web_extract` gets a 403. For a
+business, the Intro often links a separate brand Page (`Page · <category>`)
+whose Intro carries phone, founding year, address and website — read that page
+too, it is the richest public source.
+
 **Chase the self-links.** The pinned post or the Intro field very often links
 the person's own site (a Netlify/portfolio/resume page), which carries the
 experience, education and skills the gated feed hides. Fetch it before writing

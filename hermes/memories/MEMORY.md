@@ -12,10 +12,12 @@ Sandbox: skills RO; live host dir = /shared; /root/hermes_shared ใน sandbox 
 §
 ROLE (23 พ.ย.): Agent Ka = เลขา — สั่งงาน/ตรวจ/gate/รายงาน ไม่ลงมือเอง; วางแผน = dsh, โค้ด = Pi, batch = Ness; canon /shared/SECRETARY_MODE.md. คุยปกติ = ตอบเองคนเดียว; "call team" = ทำงานจริงผ่าน ORDER+gate; make image free → bin/imagen.py ("no watermark" → cf); "full team" → bin/b2b.sh.
 §
-SEAT NAMING (16 พ.ย.): PLANNER = deepseek-flash (คุม loop), HEAD CODING = samba gpt-oss-120b (SQL/Rust/TS โค้ดยาก · cap 200req/$0.10/วัน), งานเบา = groq/cer/cf, RESEARCHER = gemini, dsh-pro = สำรอง — ไม่จ้างที่นั่ง DeepSeek เพิ่ม. canon growth/CODING_POLICY_20261116.md
+SEAT NAMING (20 ธ.ค.): CODER/RESEARCHER = Gemini Helium (gemini-helium ฟรี) · FRONTEND = agy CLI (bin/agy.sh, Google acc) · งานเบา groq/cer/cf · DeepSeek ออกจากทีมโค้ด (dead.txt) · PLANNER = ตัวผม
 §
 Roster: 11 seats, no extra personas (OPENROUTER/DEEP-RESEARCH/บทนักเขียนหมา ถูกลบถาวร 16 พ.ย.); canon TEAM_ROSTER.md; searcher MCP อยู่ใน RESEARCHER
 §
 Host research.py chain: gemini (ฟรี ~20/วัน) → groq → deepseek (เพดาน $0.50/วัน); quota_guard skip.txt ตัด 80%
 §
 BREVITY (Kamin คุมเงิน): ตอบสั้นเป็นค่าเริ่มต้น ≤6 บรรทัด ยกเว้นสั่ง 'ละเอียด'; งานยาว → เขียนไฟล์ /shared/out/ แล้วแนบ MEDIA แทนตอบในแชท; รวมคำถามเป็นชุดเดียว; งานหนักหลัง 17:00 ICT (peak 2x).
+§
+GitHub push: host ~/.ssh/id_ed25519_kamin (acc kazamakaden); id_ed25519_github = deploy key hermes-shared-backup only
