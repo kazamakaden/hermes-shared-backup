@@ -30,3 +30,13 @@ google_client_secret.json
 nlm_cookies.json
 request_dump_*
 secrets.json
+.notify_token
+.backup_pass
+
+# runtime SQLite/state (สำรองผ่าน backup_nightly -> Drive แทนการ commit)
+growth/*.db
+growth/*.db-wal
+growth/*.db-shm
+growth/*_state.json
+growth/brief_items.json
+growth/slips_seen.json

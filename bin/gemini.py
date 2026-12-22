@@ -36,8 +36,28 @@ def call(model, body, timeout=120):
     except json.JSONDecodeError:
         raise SystemExit("bad json: " + proc.stdout[:300])
 
+def _cost(script, provider, model, u, secs, status="ok"):
+    try:
+        subprocess.run(["python3", os.path.join(os.path.dirname(os.path.abspath(__file__)), "cost_log.py"), "log",
+                        "--script", script, "--provider", provider, "--model", model,
+                        "--in", str((u or {}).get("promptTokenCount", 0)),
+                        "--out", str((u or {}).get("candidatesTokenCount", 0)),
+                        "--ms", str(int(secs * 1000)), "--status", status], capture_output=True, timeout=10)
+    except Exception:
+        pass
+
+def _cb(*args):
+    try:
+        return subprocess.run(["python3", os.path.join(os.path.dirname(os.path.abspath(__file__)), "cb.py")] + list(args),
+                              capture_output=True, timeout=15).returncode
+    except Exception:
+        return 0
+
 def text(prompt, model="gemini-helium"):
     data = None
+    t0 = time.time()
+    if _cb("check", "gemini") == 2:
+        raise SystemExit("gemini in cooldown (cb) — ใช้ engine อื่นต่อ")
     for attempt in (1, 2, 3):
         data = call(model, {"contents": [{"parts": [{"text": prompt}]}]})
         err = data.get("error", {})
@@ -48,8 +68,12 @@ def text(prompt, model="gemini-helium"):
         break
     if "candidates" not in data:
         err = data.get("error", {})
+        _cost("gemini.py", "gemini", model, data.get("usageMetadata", {}), time.time() - t0, "err")
+        _cb("fail", "gemini", str(err.get("code", "err")))
         raise SystemExit(f"gemini error {err.get('code','?')} {err.get('status','?')}: "
                          f"{err.get('message', json.dumps(data)[:200])}")
+    _cb("ok", "gemini")
+    _cost("gemini.py", "gemini", model, data.get("usageMetadata", {}), time.time() - t0)
     if os.environ.get("GEMINI_USAGE") == "1":
         u = data.get("usageMetadata", {})
         sys.stderr.write(f"USAGE in={u.get('promptTokenCount',0)} out={u.get('candidatesTokenCount',0)}\n")

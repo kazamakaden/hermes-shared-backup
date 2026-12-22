@@ -1,35 +1,49 @@
 **บทสรุปผู้บริหาร**  
-ไฟล์ HOUSE_RULES.md กำหนดกฎการเขียนโค้ดสำหรับสแต็ก Rust + React/TS อย่างชัดเจนและให้ลำดับความสำคัญเหนือสเปกภาษาที่อาจขัดแย้ง [HOUSE_RULES.md] ส่วนไฟล์ CPP_STACK.md และ CSHARP_STACK.md เป็นแนวทางสำหรับ C++ และ C# ตามลำดับ [CPP_STACK.md][CSHARP_STACK.md] ไม่พบความขัดแย้งระหว่างกฎเหล่านี้ และไม่มีข้อบกพร่องที่จำเป็นต้องเพิ่มในเอกสารเหล่านี้.  
+- HOUSE_RULES.md กำหนดสแตคหลักเป็น React + TypeScript (frontend) และ Rust + axum + sqlx (backend) พร้อมกฎการเขียนโค้ดที่เข้มงวด [HOUSE_RULES.md]  
+- CPP_STACK.md และ CSHARP_STACK.md ระบุสแตค C++ 20 และ C# 12/.NET 8 ตามลำดับ [CPP_STACK.md][CSHARP_STACK.md] ซึ่งขัดกับข้อกำหนด “สแตคที่อนุญาต” ของ HOUSE_RULES.md  
+- ทั้งสองสแตคมีข้อกำหนดคุณภาพโค้ด (coverage ≥ 80 % , test ขั้นต่ำ) แต่ไม่ได้อ้างอิงกฎ API หรือรูปแบบฟิลด์ของ HOUSE_RULES.md  
 
 ---
 
 ### ข้อค้นพบสำคัญ  
-- **ไม่มีการขัดแย้งระหว่างไฟล์** – กฎของ HOUSE_RULES.md (Rust + React/TS) ไม่ทับซ้อนหรือขัดกับกฎของ CPP_STACK.md (C++20) หรือ CSHARP_STACK.md (C# 12/.NET 8) [HOUSE_RULES.md][CPP_STACK.md][CSHARP_STACK.md]  
-- **กฎห้ามใช้ dependency ใหม่** ของ HOUSE_RULES.md อาจขัดกับการระบุ **เครื่องมือทดสอบ** ใน CPP_STACK.md และ CSHARP_STACK.md ที่แนะนำให้ใช้ GoogleTest, Catch2, Moq ฯลฯ [HOUSE_RULES.md][CPP_STACK.md][CSHARP_STACK.md] (แต่กฎ “ห้ามเพิ่ม dependency ใหม่เอง” มีเงื่อนไขว่าต้องบอกเหตุผล → จึงไม่ถือเป็นความขัดแย้ง)  
-- **ข้อบังคับด้าน lint/format** มีในทุกไฟล์ แต่รูปแบบต่างกัน (Rust → cargo clippy, C++ → clang‑tidy/clang‑format, C# → dotnet format + Roslyn analyzers) [HOUSE_RULES.md][CPP_STACK.md][CSHARP_STACK.md]  
-- **ไม่มีตัวเลขหรือราคา** ที่ปรากฏในเอกสารใด ๆ → ส่วน “ตัวเลข/ราคา ถ้ามี” ให้ตอบ “ไม่พบข้อมูล”.  
+
+- **ข้อขัดแย้งสแตค** – HOUSE_RULES.md ระบุว่า Backend ต้องใช้ **Rust (axum) + sqlx** เท่านั้น [HOUSE_RULES.md] แต่ CPP_STACK.md และ CSHARP_STACK.md กำหนดให้ใช้ **C++ 20** หรือ **C# 12/.NET 8** [CPP_STACK.md][CSHARP_STACK.md] ทำให้เกิดความไม่สอดคล้องระหว่างไฟล์.  
+- **กฎ “ของต้องห้าม” ไม่ครอบคลุม** – HOUSE_RULES.md ระบุห้าม `unsafe` ใน Rust [HOUSE_RULES.md] แต่ไม่มีข้อกำหนดเทียบเท่าใน CPP_STACK.md หรือ CSHARP_STACK.md (เช่น ห้าม `unsafe` ใน C#) → ขาดกฎที่สอดคล้องกันระหว่างสแตค.  
+- **รูปแบบ API ไม่ได้ระบุใน C++/C#** – HOUSE_RULES.md กำหนดให้ใช้ `camelCase` สำหรับ TS และ `snake_case` สำหรับ DB/Rust [HOUSE_RULES.md] แต่สเปคของ C++ และ C# ไม่ได้ระบุรูปแบบฟิลด์เดียวกัน → ขาดกฎที่จำเป็นสำหรับ API ของสแตคเหล่านี้.  
+- **ตัวเลขสำคัญ**  
+  - Rust tests ≥ 3 cases [HOUSE_RULES.md]  
+  - C++ coverage ≥ 80 % และ test per class ≥ 5 cases [CPP_STACK.md]  
+  - C# coverage ≥ 80 % และ unit‑test coverage ≥ 80 % [CSHARP_STACK.md]  
+  - เวอร์ชันคอมไพเลอร์/เครื่องมือ: GCC ≥ 11.1, Clang ≥ 13.0, MSVC ≥ 19.30; .NET 8 SDK, C# 12 [CPP_STACK.md][CSHARP_STACK.md]  
 
 ---
 
 ### ตัวเลข/ราคา  
-- ไม่พบข้อมูลตัวเลขหรือราคาใน digest ทั้งหมด → **ไม่พบข้อมูล**  
+
+- ไม่มีข้อมูลราคาใน digest ใด ๆ → **ไม่พบข้อมูล**  
 
 ---
 
 ### ข้อมูลที่ยังไม่ยืนยัน หรือข้อขัดแย้ง  
-- **ไม่มีข้อขัดแย้งที่ตรวจพบ** ระหว่าง HOUSE_RULES.md, CPP_STACK.md และ CSHARP_STACK.md [HOUSE_RULES.md][CPP_STACK.md][CSHARP_STACK.md]  
-- **ไม่มีข้อมูลที่ยังไม่ยืนยัน** เนื่องจากทุกข้อกำหนดถูกระบุอย่างชัดเจนในเอกสารต้นฉบับ.  
+
+| ประเด็น | รายละเอียด | แหล่งอ้างอิง |
+|---------|------------|--------------|
+| สแตค Backend | HOUSE_RULES.md กำหนดให้ใช้ Rust แต่ CPP_STACK.md / CSHARP_STACK.md เสนอ C++ / C# | [HOUSE_RULES.md] / [CPP_STACK.md] / [CSHARP_STACK.md] |
+| กฎ “ของต้องห้าม” ระหว่างสแตค | HOUSE_RULES.md ห้าม `unsafe` ใน Rust; CPP_STACK.md ห้าม raw pointer แต่ไม่ได้กล่าวถึง `unsafe`; CSHARP_STACK.md ห้าม `unsafe` เว้นแต่กรณีพิเศษ | [HOUSE_RULES.md] / [CPP_STACK.md] / [CSHARP_STACK.md] |
+| รูปแบบฟิลด์ API | HOUSE_RULES.md ระบุด้วย camelCase / snake_case; ไม่มีการกำหนดใน C++/C# | [HOUSE_RULES.md] (กำหนด) – ไม่มีใน [CPP_STACK.md] / [CSHARP_STACK.md] |
 
 ---
 
 ### คำแนะนำเชิงปฏิบัติ  
-1. **บันทึกเวอร์ชัน dependency** – แม้ HOUSE_RULES.md จะห้ามเพิ่ม dependency ใหม่โดยไม่มีเหตุผล, ควรเพิ่มส่วน “เวอร์ชันที่ล็อก” สำหรับ Rust crates (เช่น `axum = "0.7"`, `sqlx = "0.7"`) เพื่อสอดคล้องกับการระบุเวอร์ชันใน CPP_STACK.md และ CSHARP_STACK.md.  
-2. **สร้างเอกสารสรุปข้อกำหนดข้ามสแต็ก** – จัดทำไฟล์สรุป (เช่น `SPEC_OVERVIEW.md`) ที่สรุปกฎของทุกสแต็ก (Rust, C++, C#) เพื่อให้ทีมเห็นภาพรวมและตรวจสอบความสอดคล้องได้เร็วขึ้น.  
-3. **กำหนดกระบวนการตรวจสอบข้ามสแต็ก** – เพิ่มขั้นตอน CI ที่รัน **lint** ของทุกสแต็กต่อเนื่อง (cargo clippy, clang‑tidy, dotnet format) พร้อมตรวจสอบว่าไม่มีการเพิ่ม dependency ใหม่โดยไม่ได้บันทึกเหตุผล.  
+
+1. **กำหนดสแตค Backend ให้ชัดเจน** – เลือกใช้หนึ่งสแตค (เช่น Rust) หรืออัปเดต HOUSE_RULES.md ให้รวม C++ 20 / C# 12 เป็นตัวเลือกที่อนุญาต พร้อมอธิบายเงื่อนไขการเลือกใช้.  
+2. **สร้างกฎ “ของต้องห้าม” สากล** – เพิ่มข้อห้าม `unsafe` (หรือเทียบเท่า) และ `raw pointer` ใน C# (เช่น `unsafe` keyword) เพื่อให้สอดคล้องกับข้อ 2 ของ HOUSE_RULES.md และ CPP_STACK.md.  
+3. **เพิ่มมาตรฐาน API ให้กับทุกสแตค** – ระบุรูปแบบฟิลด์ (`camelCase` / `snake_case`) และวิธีแปลงในสเปคของ C++ และ C# เพื่อให้สอดคล้องกับ HOUSE_RULES.md และลดความสับสนในการพัฒนา API ระหว่างทีม.  
 
 ---
 
-### แหล่งอ้างอิง  
-- [HOUSE_RULES.md]  
-- [CPP_STACK.md]  
-- [CSHARP_STACK.md]
+### แหล่งอ้างอิงท้ายรายงาน  
+
+- HOUSE_RULES.md – กฎทีมหลักและสแตคที่อนุญาต [HOUSE_RULES.md]  
+- CPP_STACK.md – มาตรฐานการเขียน C++ 20 และคุณภาพโค้ด [CPP_STACK.md]  
+- CSHARP_STACK.md – มาตรฐานการเขียน C# 12/.NET 8 และคุณภาพโค้ด [CSHARP_STACK.md]

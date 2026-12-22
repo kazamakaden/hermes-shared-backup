@@ -1,0 +1,7 @@
+[
+ {
+  "name": "VPS web (sslip)",
+  "url": "https://162-35-23-55.sslip.io/hook/ping",
+  "ssl": true
+ }
+]

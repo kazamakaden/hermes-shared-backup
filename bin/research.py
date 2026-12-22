@@ -49,13 +49,26 @@ def curl(url, headers, body, timeout):
     return json.loads(p.stdout)
 
 
+def _cost(provider, model, usage, secs):
+    try:
+        subprocess.run(["python3", str(pathlib.Path(__file__).resolve().parent / "cost_log.py"), "log",
+                        "--script", "research.py", "--provider", provider, "--model", model,
+                        "--in", str((usage or {}).get("prompt_tokens", 0)),
+                        "--out", str((usage or {}).get("completion_tokens", 0)),
+                        "--ms", str(int(secs * 1000)), "--status", "ok"], capture_output=True, timeout=10)
+    except Exception:
+        pass
+
+
 def openai_style(url, key, model, prompt, timeout):
+    t0 = time.time()
     data = curl(url,
                 ["Authorization: Bearer " + key, "Content-Type: application/json"],
                 {"model": model, "messages": [{"role": "user", "content": prompt}]},
                 timeout)
     if "choices" not in data:
         raise RuntimeError(str(data.get("error", data))[:300])
+    _cost("groq" if "groq" in url else "openrouter", model, data.get("usage"), time.time() - t0)
     return data["choices"][0]["message"]["content"].strip()
 
 
@@ -173,6 +186,7 @@ def deepseek(prompt):
     out, _dt = curl_json("https://api.deepseek.com/chat/completions", key, body, 600)
     if "choices" not in out:
         raise RuntimeError(str(out.get("error", out))[:300])
+    _cost("deepseek", model, out.get("usage"), _dt)
     return out["choices"][0]["message"]["content"].strip()
 
 
@@ -195,6 +209,13 @@ def main():
                   + digest_p.read_text(encoding="utf-8")
                   + "\n\n" + INSTR)
 
+    try:  # ความจำระยะยาว (top ~5 แถว ≤300 tok)
+        mem = subprocess.run(["python3", str(pathlib.Path(__file__).resolve().parent / "memory.py"), "context"],
+                             capture_output=True, text=True, timeout=15).stdout.strip()
+        if mem: prompt = mem + "\n\n" + prompt
+    except Exception:
+        pass
+
     # เคารพไฟล์ตัดโควตา: engine ที่ถึงเพดานแล้วให้ข้าม (ไม่ยิง API)
     skip = set()
     skip_f = pathlib.Path("/root/hermes_shared/growth/quota/skip.txt")
@@ -202,18 +223,27 @@ def main():
         skip = {ln.strip() for ln in skip_f.read_text(encoding="utf-8").splitlines() if ln.strip()}
 
     errors = []
+    cb_path = str(pathlib.Path(__file__).resolve().parent / "cb.py")
     for name, fn in ENGINES:
         if name in skip:
             print(f"{name} skipped (โควตาตัด)", file=sys.stderr)
             errors.append(f"{name}: skipped (quota)")
             continue
+        if subprocess.run(["python3", cb_path, "check", name], capture_output=True).returncode == 2:
+            print(f"{name} skipped (circuit breaker cooldown)", file=sys.stderr)
+            errors.append(f"{name}: cooldown")
+            continue
         try:
             text = fn(prompt)
         except Exception as exc:                      # noqa: BLE001 - fail over, never abort
+            se = str(exc)
+            code = "429" if "429" in se else ("402" if "402" in se else ("401" if "401" in se else "err"))
+            subprocess.run(["python3", cb_path, "fail", name, code, se[:120]], capture_output=True)
             errors.append(f"{name}: {exc}")
             print(f"{name} failed: {str(exc)[:200]}", file=sys.stderr)
             print(f"{name} failed -> next", file=sys.stderr)
             continue
+        subprocess.run(["python3", cb_path, "ok", name], capture_output=True)
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(text, encoding="utf-8")
         # นับโควตาจริง: ไม่มีบรรทัดนี้ ตัวเลขใน quota_guard จะเป็น 0 ตลอดและเพดานรายวันไม่เคยทำงาน
