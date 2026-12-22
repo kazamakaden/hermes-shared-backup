@@ -36,7 +36,9 @@ def main():
         print("commit fail:", (r.stderr or r.stdout)[:300]); return 1
     print("committed:", msg, "|", len(names), "files")
     if do_push:
-        p = git("push", "origin", "HEAD", timeout=180)
+        import os as _os
+        env = dict(_os.environ, GIT_SSH_COMMAND="ssh -i /root/.ssh/id_ed25519_github -o IdentitiesOnly=yes -o StrictHostKeyChecking=no")
+        p = subprocess.run(["git", "push", "origin", "HEAD"], cwd=str(SH), capture_output=True, text=True, timeout=180, env=env)
         print("push:", p.returncode, (p.stderr or p.stdout).strip()[:200])
     return 0
 
