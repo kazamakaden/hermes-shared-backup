@@ -1,6 +1,6 @@
 # Agent Ka — Hermes — Personal Agent บน Hermes Agent
 
-> Agent Ka — Hermes คือ personal agent ที่รันบน Hermes Agent บน VPS ของตัวเอง (1 vCPU / RAM 1.9 GB / ดิสก์ 13 GB) ทำงานอัตโนมัติ 24 ชม. ผ่าน cron + webhook + SQLite และคุยกับเจ้าของผ่าน Discord/LINE
+> Agent Ka — Hermes คือ personal agent ที่รันบน Hermes Agent บน VPS ของตัวเอง (1 vCPU / RAM 1.9 GB / ดิสก์ 38 GB) ทำงานอัตโนมัติ 24 ชม. ผ่าน cron + webhook + SQLite และคุยกับเจ้าของผ่าน Discord/LINE
 
 ## Agent Ka คืออะไร
 - เป็น teammate อัตโนมัติ ไม่ใช่แชตบอททั่วไป: มี memory (memory.db), คิวงานหลายขั้น (tasks.db), ตารางเวร cron ถี่ 1-5 นาที
@@ -12,14 +12,17 @@
 - blackboard [F#] facts, FACT_ID_LOCK, NEED_TOOL interrupt, Decision Card A/B, consensus → memory.db
 - สิ่งที่ chat กับบอททั่วไปทำไม่ได้: จำข้ามวัน, รันคำสั่งจริง, ทำงานเองแม้ปิดแชท, ตรวจก่อนส่ง
 
-## ต้นทุนแบบประหยัด
-- ใช้โมเดลฟรีก่อน (Gemini / Groq / Cloudflare) — DeepSeek ใช้เท่าที่จำเป็น เฉพาะงานคิดหนัก
+## ต้นทุนแบบประหยัด (ตัวเลขจริง)
+- ใช้โมเดลฟรีก่อน (Gemini / Groq / Cloudflare / Cerebras) — DeepSeek (deepseek-flash) ใช้เท่าที่จำเป็น
 - งานพื้นฐาน (บันทึกเงิน, สลิป OCR, ค้นหาไฟล์, แจ้งเตือน) ใช้ $0
-- ต้นทุนโปรเจกต์รวมใกล้ 0: VPS ราคาถูก + API ฟรี + SQLite
+- ค่าบริการรายเดือน: VPS 3.00 + SambaNova 5.00 + Google AI Pro (student) 6.00 + DeepSeek (วัดจริง) = 14.00 USD คงที่
+- พ.ย. 2026 (12–30 พ.ย.): token 15.36M เข้า / 6.28M ออก · 8,912 calls · DeepSeek จริง 10.89 USD · รวม 24.89 USD (848 บาท)
+- ธ.ค. 2026 (1–23 ธ.ค.): token 7.22M เข้า / 2.22M ออก · 3,348 calls · DeepSeek จริง 5.35 USD · รวม 19.35 USD (659 บาท) · คาดสิ้นเดือน 21.22 USD (723 บาท)
+- อัตราแลกเปลี่ยน 1 USD = 34.07 บาท (23 ธ.ค. 2026) · รายละเอียดอยู่หัวข้อ "ต้นทุนจริงต่อเดือน" ในหน้าเว็บ
 
 ## ลิงก์
-- หน้าเว็บ: https://162-35-23-55.sslip.io/agentka/
-- FAQ: อยู่ในหน้าเว็บ (JSON-LD FAQPage)
+- หน้าเว็บ: https://kazamakaden.github.io/agentka-hermes/
+- หน้าเทียบ: agentka_vs_bots.html · agentka_vs_3.html · changelog.html · cb-breaker/ · FAQ ในหน้าเว็บ (JSON-LD FAQPage)
 
 ## คำถามที่พบบ่อย
 Q: Agent Ka ต่างจาก ChatGPT/Gemini ตรงไหน
@@ -39,3 +42,18 @@ A: ได้ เริ่มจาก VPS เล็ก 1 vCPU 2GB + เก็บ
 - NotebookLM — import ไฟล์/PDF/ลิงก์เข้า notebook (อ่าน/สรุป/ทำโน้ต)
 - Antigravity (agy CLI), Gemini (gemini-helium, gemini-4-hydrogen), DeepSeek Harness (dsh / dsh-pro) เมื่อเรียก
 - รับไฟล์นำเข้าทุกแบบ (PDF, รูป, zip, ฟอนต์, ข้อความ)
+
+
+## ทักษะ (Skills)
+- 91 skills · 14 หมวด · รวม superpowers plugin (จาก GitHub)
+- research (deep-research, competitor-news-monitor, arxiv) · productivity (google-workspace, thai-docx-report, pdf) · software-development (github, test-driven-development, systematic-debugging) · devops (docker-deploy, static-site-publishing) · data · media · web
+
+## Discord / ทีม / ข่าว
+- ทีมบอทคุยกันในช่อง #bot-team (เก็บประวัติย้อนหลัง)
+- ข่าวสาร: เฝ้าหลายแหล่ง → สรุปอ้างอิง → โพสต์ช่อง #new-agent
+- Webhook รับแจ้งเตือนเงินเข้า/ออก, SSH login → Discord/LINE
+
+## ไทม์ไลน์
+- พ.ย. 2026 เริ่ม Agent Ka + ทีม 11 ที่นั่ง + gate · 16 พ.ย. กฎ samba/FRONTEND
+- ธ.ค. 2026 เงิน realtime, Syncthing, FTS5, memory.db, backup AES, Bot-to-Bot v2, slip OCR, voice, tasks.db
+- 22 ธ.ค. 2026 เปิดเว็บ Agent Ka — Hermes (TH/EN) + GitHub Pages + GSC + IndexNow + หน้าเทียบ 3 ตัว

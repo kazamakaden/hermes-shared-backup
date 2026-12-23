@@ -1,0 +1,47 @@
+# this can be removed after the first boot
+@reboot if [ -x /admin/firstbootkvm ]; then /admin/firstbootkvm yes; fi
+@reboot netplan apply
+#end
+0 19 * * * bash /root/hermes_shared/bin/daily_battery.sh >> /root/hermes_shared/bench/daily.log 2>&1
+30 19 * * 0 python3 /root/hermes_shared/bin/weekly_summary.py >> /root/hermes_shared/bench/weekly.log 2>&1
+0 0 * * * python3 /root/hermes_shared/bin/growth_ticket.py >> /root/hermes_shared/growth/ticket.log 2>&1
+15 */6 * * * python3 /root/hermes_shared/bin/watchdog_alert.py >> /root/hermes_shared/logs/watchdog.log 2>&1
+5 17 * * * python3 /root/hermes_shared/bin/quota_guard.py skipfile >> /root/hermes_shared/logs/quota_skip.log 2>&1
+0 1 * * * python3 /root/hermes_shared/bin/daily_standup.py >> /root/hermes_shared/logs/standup.log 2>&1
+0 */6 * * * python3 /root/hermes_shared/bin/queue.py aging --hours 24 >> /root/hermes_shared/logs/aging.log 2>&1 || true
+0 3 * * * flock -n /tmp/ka_key_check.lock python3 /root/hermes_shared/bin/key_check.py >> /root/hermes_shared/logs/keycheck.log 2>&1
+0 1 * * * flock -n /tmp/ka_money_guard.lock python3 /root/hermes_shared/bin/money_guard.py due --days 3 >> /root/hermes_shared/logs/money.log 2>&1
+30 0 * * * flock -n /tmp/ka_file_brief.lock python3 /root/hermes_shared/bin/file_brief.py >> /root/hermes_shared/logs/brief.log 2>&1
+*/30 * * * * flock -n /tmp/ka_money_inbox.lock python3 /root/hermes_shared/bin/money_inbox.py >> /root/hermes_shared/logs/money.log 2>&1
+0 14 * * * flock -n /tmp/ka_money_inbox.lock python3 /root/hermes_shared/bin/money_inbox.py --daily >> /root/hermes_shared/logs/money.log 2>&1
+0 1 * * * flock -n /tmp/ka_net_report.lock python3 /root/hermes_shared/bin/net_report.py >> /root/hermes_shared/logs/net.log 2>&1
+30 17 * * * flock -n /tmp/ka_backup_nightly.lock python3 /root/hermes_shared/bin/backup_nightly.py >> /root/hermes_shared/logs/backup.log 2>&1
+0 */6 * * * flock -n /tmp/ka_disk_check.lock python3 /root/hermes_shared/bin/disk_check.py >> /root/hermes_shared/logs/disk.log 2>&1
+15 */2 * * * flock -n /tmp/ka_file_index.lock python3 /root/hermes_shared/bin/file_index.py index >> /root/hermes_shared/logs/index.log 2>&1
+0 4 * * 0 flock -n /tmp/ka_restore.lock python3 /root/hermes_shared/bin/backup_restore_test.py >> /root/hermes_shared/logs/restore.log 2>&1
+5 14 * * 0 flock -n /tmp/ka_money_weekly.lock python3 /root/hermes_shared/bin/money_weekly.py >> /root/hermes_shared/logs/money.log 2>&1
+30 5 * * * flock -n /tmp/ka_cisco.lock python3 /root/hermes_shared/bin/cisco_coach.py daily >> /root/hermes_shared/logs/cisco.log 2>&1
+*/15 * * * * flock -n /tmp/ka_brief_action.lock python3 /root/hermes_shared/bin/brief_action.py check >> /root/hermes_shared/logs/brief.log 2>&1
+*/15 * * * * flock -n /tmp/ka_ops_watch.lock python3 /root/hermes_shared/bin/ops_watch.py >> /root/hermes_shared/logs/ops.log 2>&1
+50 16 * * * flock -n /tmp/ka_autogit.lock python3 /root/hermes_shared/bin/autogit.py >> /root/hermes_shared/logs/autogit.log 2>&1
+* * * * * flock -n /tmp/ka_ssh_watch.lock python3 /root/hermes_shared/bin/ssh_watch.py >> /root/hermes_shared/logs/ssh.log 2>&1
+0 */6 * * * flock -n /tmp/ka_trip_mode.lock python3 /root/hermes_shared/bin/trip_mode.py >> /root/hermes_shared/logs/trip.log 2>&1
+*/5 * * * * flock -n /tmp/ka_tick5.lock python3 /root/hermes_shared/bin/tick_5m.py >> /root/hermes_shared/logs/tick5.log 2>&1
+# AK-UPGRADE-20261223
+30 0 * * * cd /root/hermes_shared && flock -n /tmp/nr_flush.lock python3 bin/notify_router.py flush >/dev/null 2>&1
+0 14 * * * cd /root/hermes_shared && flock -n /tmp/nr_flush.lock python3 bin/notify_router.py flush >/dev/null 2>&1
+*/15 * * * * flock -n /tmp/deadman.lock python3 /root/hermes_shared/bin/deadman.py >/dev/null 2>&1
+15 2 * * * cd /root/hermes_shared && flock -n /tmp/stel.lock python3 bin/skill_tel.py ingest >/dev/null 2>&1
+5 3 1 * * cd /root/hermes_shared && flock -n /tmp/proof.lock python3 bin/proof_card.py --post >/dev/null 2>&1
+# AK-WORKFLOWS-20261223
+0 14 * * 0 cd /root/hermes_shared && flock -n /tmp/devlog.lock python3 bin/devlog.py >/dev/null 2>&1
+0 1 * * * cd /root/hermes_shared && flock -n /tmp/lifevault.lock python3 bin/life_vault.py check >/dev/null 2>&1
+30 1 * * * cd /root/hermes_shared && flock -n /tmp/studycoach.lock python3 bin/study_coach.py daily >/dev/null 2>&1
+5 1 * * * cd /root/hermes_shared && flock -n /tmp/crm.lock python3 bin/crm_lite.py check >/dev/null 2>&1
+# AK-RADAR-20261223
+0 12 * * 0 cd /root/hermes_shared && flock -n /tmp/radar.lock python3 bin/radar.py run >/dev/null 2>&1
+# AK-DECISIONS-20261223
+10 1 * * * cd /root/hermes_shared && flock -n /tmp/decisions.lock python3 bin/decision_ledger.py due >/dev/null 2>&1
+# AK-HEALTH-20261223
+15 1 * * * cd /root/hermes_shared && flock -n /tmp/health.lock python3 bin/health_log.py check >/dev/null 2>&1
+30 12 * * 0 cd /root/hermes_shared && flock -n /tmp/billwatch.lock python3 bin/bill_watch.py check >/dev/null 2>&1

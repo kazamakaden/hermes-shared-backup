@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agent Ka — Hermes · Personal Agent บน Hermes Agent</title>
+<link rel="alternate" type="text/plain" href="llms.txt" title="LLM summary">
+<meta name="robots" content="index,follow">
 <meta name="description" content="Agent Ka — Hermes — Personal Agent บน Hermes Agent สร้างโดย Kamin Duangmala: ทีม 12 ที่นั่ง, หลายโมเดล, ทำงานอัตโนมัติบน VPS ตัวเอง">
 <style>
 @font-face{font-family:'Speedcraft';src:url('fonts/fc-speedcraft-italic.otf') format('opentype');font-display:swap;}
@@ -45,29 +47,56 @@ code{background:#0d1c33;color:var(--blue2);padding:1px 6px;border-radius:4px;}
 .lang button.on{background:linear-gradient(135deg,#4c8dff,#1b4fa8);color:#021024;font-weight:700;}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;}}
 .dcard{background:#0b1424;border:1px solid var(--line);border-left:3px solid var(--blue);padding:12px 14px;margin:14px 0;overflow:auto;font:13px/1.55 ui-monospace,Consolas,monospace;color:#cfe0ff;white-space:pre-wrap;}
+.jump{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:13.5px;margin:12px 0 2px;padding:8px 12px;background:#0b1424;border:1px solid var(--line);border-radius:999px;}
+.jump a{border-bottom:none;color:var(--blue2);}
+.jump a:hover{color:#fff;text-decoration:underline;}
+.jump span{color:#3d5a86;}
+details.fold{background:#0b1424;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:14px 0;}
+details.fold>summary{cursor:pointer;color:var(--blue2);font-size:18px;font-weight:700;list-style:none;}
+details.fold>summary::before{content:"▸ ";color:var(--blue);}
+details.fold[open]>summary::before{content:"▾ ";}
+details.fold[open]>summary{margin-bottom:8px;}
+details.fold table{margin-top:6px;}
+.thread{background:#313338;border:1px solid #1f2024;border-radius:8px;padding:10px 12px;margin:12px 0;color:#dbdee1;}
+.thread .msg{display:flex;gap:9px;margin:8px 0;}
+.thread .av{width:28px;height:28px;border-radius:50%;background:#4c8dff;color:#021024;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:12px;flex:0 0 28px;}
+.thread .mn{font-weight:700;margin-right:6px;}
+.thread .tx{font-size:13.5px;color:#dbdee1;}
+.thread .av.c1{background:#7cc4ff}.thread .av.c2{background:#f0b37e}.thread .av.c3{background:#c9a0ff}.thread .av.c4{background:#ff6b6b;color:#2a0505}
+.thread .c1{color:#7cc4ff}.thread .c2{color:#f0b37e}.thread .c3{color:#c9a0ff}.thread .c4{color:#ff9b9b}
+.takeaway{color:var(--blue2);font-size:14.5px;margin:-8px 0 12px;}
+@media (max-width:700px){table{display:block;overflow-x:auto;}}
 </style>
+<link rel="canonical" href="https://kazamakaden.github.io/agentka-hermes/">
+<meta property="og:title" content="Agent Ka — Hermes · Personal Agent on Hermes Agent">
+<meta property="og:description" content="Self-hosted personal agent: 12 seats, Bot-to-Bot v2, 91 skills, open-source cb-breaker (MIT). Thai/English.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kazamakaden.github.io/agentka-hermes/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%230b1424%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-size=%2736%27 text-anchor=%27middle%27 fill=%27%239cc3ff%27%3EA%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Agent Ka — Hermes ต่างจาก ChatGPT/Gemini อย่างไร","acceptedAnswer":{"@type":"Answer","text":"ทำงานบน VPS ของเราเอง เรียกเครื่องมือได้ จำข้ามวันด้วย memory.db และมีทีมตรวจสอบหลายโมเดล"}},{"@type":"Question","name":"Hermes Agent คืออะไร","acceptedAnswer":{"@type":"Answer","text":"agent framework ที่รันบนเซิร์ฟเวอร์ของเราเอง ต่อ Discord/LINE และตั้ง cron ได้"}},{"@type":"Question","name":"ใช้แบบประหยัดได้ไหม","acceptedAnswer":{"@type":"Answer","text":"ได้ VPS เล็ก 1 vCPU 2GB เก็บ state ใน SQLite ใช้โมเดลฟรีก่อน"}}]}</script>
 </head>
 <body>
 <header><div class="wrap">
   <div class="lang"><button id="bth" class="on" onclick="setLang('th')">ไทย</button><button id="ben" onclick="setLang('en')">English</button></div>
   <h1>Agent Ka — Hermes</h1>
-  <p>Personal Agent บน Hermes Agent — ทำงานจริง 24 ชม. ด้วยทีม 12 ที่นั่ง</p>
+  <p id="herosub">Personal Agent บน Hermes Agent — ทำงานจริง 24 ชม. ด้วยทีม 12 ที่นั่ง</p>
+  <p style="margin-top:6px;font-size:13.5px">Open source: <a href="cb-breaker/">cb-breaker</a> — tiny SQLite API circuit breaker (Python · MIT)</p>
   <div class="creator">Created by Kamin Duangmala · สร้างโดย คามิน ดวงมาลา</div>
 </div></header>
 <main>
 
 <div id="th">
+<nav class="jump" aria-label="สำรวจหน้า"><a href="#seats">12 ที่นั่ง</a><span>·</span><a href="#b2b">Bot-to-Bot v2</a><span>·</span><a href="#skills">ทักษะ (91)</a><span>·</span><a href="#timeline">ไทม์ไลน์</a><span>·</span><a href="#cost">ต้นทุน</a><span>·</span><a href="#limits">ข้อจำกัด</a><span>·</span><a href="agentka_vs_3.html">เปรียบเทียบ</a><span>·</span><a href="cb-breaker/">Open Source</a><span>·</span><a href="changelog.html">Changelog</a></nav>
 <h2>ประวัติย่อ</h2>
 <div class="box">
-<p>Agent Ka — Hermes เริ่มจาก Hermes Agent ตัวเดียวบน VPS เล็ก (1 vCPU · RAM 1.9 GB · ดิสก์ 13 GB) แล้วพัฒนาเป็น Personal OS:</p>
+<p>Agent Ka — Hermes คือ personal agent ที่โตจาก Hermes Agent ตัวเดียวบน VPS เล็ก (1 vCPU · RAM 1.9 GB · ดิสก์ 38 GB) ขึ้นเป็น Personal OS</p>
 <ul>
-  <li><b>พ.ย. 2026</b> — ตั้งทีม 11 ที่นั่ง + gate ตรวจตัวเลข/อักษรต่างภาษา</li>
-  <li><b>ธ.ค. 2026</b> — เงินเข้า-ออกอัตโนมัติ, Syncthing มือถือ ↔ VPS, FTS5, memory.db, backup เข้ารหัสขึ้น Drive, Bot-to-Bot v2</li>
-  <li><b>หลักการ</b> — ถูก (ใช้โมเดลฟรีก่อน) · ตรวจสอบได้ (ทุกตัวเลขมีที่มา) · ข้อมูลอยู่บนเครื่องตัวเอง</li>
+  <li><b>หลักการ 3 ข้อ</b> — ถูก (ใช้โมเดลฟรีก่อน) · ตรวจสอบได้ (ทุกตัวเลขมีที่มา) · ข้อมูลอยู่บนเครื่องตัวเอง</li>
 </ul>
 </div>
 
-<h2>ทีม 12 ที่นั่ง และโมเดลที่ใช้</h2>
+<details class="fold" id="seats"><summary>ทีม 12 ที่นั่ง และโมเดลที่ใช้</summary>
 <table>
 <tr><th style="width:20%">ที่นั่ง</th><th style="width:40%">หน้าที่</th><th>โมเดล / เครื่องมือ</th></tr>
 <tr><td>PLANNER</td><td>วางแผน สั่งงาน ตรวจ gate</td><td>deepseek-flash</td></tr>
@@ -83,9 +112,10 @@ code{background:#0d1c33;color:var(--blue2);padding:1px 6px;border-radius:4px;}
 <tr><td>WRITER</td><td>พาดหัว/ข้อความขาย</td><td>Groq → Gemini</td></tr>
 <tr><td>FRONTEND</td><td>หน้าเว็บ / UI (HTML, CSS, React, Tailwind)</td><td>Antigravity (agy CLI) · gemini-4-hydrogen (สำรอง deepseek-v4-pro)</td></tr>
 </table>
+</details>
 <p class="muted">โมเดลที่ใช้: deepseek-flash · samba gpt-oss-120b · groq gpt-oss-120b · gemini-helium · cloudflare · cerebras<br>กติกาเงิน: samba ใช้เฉพาะงานโค้ด (cap 200 req/วัน ≈ $0.10/วัน)<br>รวม 12 ที่นั่ง (11 ที่นั่งหลัก + FRONTEND) + Red-Teamer ของ Bot-to-Bot v2 (คนละตระกูลโมเดล: gemini-helium / deepseek-chat) · ทุกตัวมี circuit breaker (cb.db) และ cost ledger (cost.db)</p>
 
-<h2>Chat กับบอท vs Agent-to-Agent</h2>
+<h2 id="compare">Chat กับบอท vs Agent-to-Agent</h2>
 <table>
 <tr><th style="width:26%">หัวข้อ</th><th style="width:37%">Chat กับบอททั่วไป</th><th class="our" style="width:37%">Agent Ka (agent-to-agent)</th></tr>
 <tr><td>ความจำ</td><td>จำได้แค่ในบทสนทนา</td><td>memory.db — person / project / decision / rule ข้ามวัน</td></tr>
@@ -96,7 +126,7 @@ code{background:#0d1c33;color:var(--blue2);padding:1px 6px;border-radius:4px;}
 <tr><td>ข้อมูล</td><td>อยู่บนคลาวด์ผู้ให้บริการ</td><td>อยู่บน VPS ของเราเอง — backup เข้ารหัสขึ้น Drive</td></tr>
 </table>
 
-<h2>Agent-to-Agent ทำได้ แต่ chat-to-bot ทำไม่ได้</h2>
+<h2 id="b2b">Agent-to-Agent ทำได้ แต่ chat-to-bot ทำไม่ได้</h2>
 <ul>
   <li><b>แยกบทบาทแล้วหักล้างกัน</b> — บอทหนึ่งเสนอ อีกตัวต้องหาจุดพัง ≥2 ข้อ ก่อนสรุป</li>
   <li><b>Fact-ID lock</b> — ตัวเลขที่ไม่มี [F#] หรือป้าย "(ต้องเช็ค)" ถูกเตือน/ตัดก่อนรอบถัดไป</li>
@@ -138,7 +168,7 @@ code{background:#0d1c33;color:var(--blue2);padding:1px 6px;border-radius:4px;}
 </g></svg>
 <h2>Decision Card (ตัวอย่างจริง — ลบข้อมูลอ่อนไหวแล้ว)</h2>
 <pre class="dcard">DECISION CARD #D-12 · Bot-to-Bot v2
-Goal  : เก็บ log ของ cron กี่วันบนดิสก์ 13 GB
+Goal  : เก็บ log ของ cron กี่วันบนดิสก์ 38 GB
 Facts : [F1] log ≈ 2.1 MB/วัน · [F2] ดิสก์เหลือ 13.2 GB
 A) 7 วัน  — ใช้ดิสก์น้อย แต่ย้อนหลังไม่พอ
 B) 30 วัน — ย้อนหลังได้ ใช้เพิ่ม ≈ 0.06 GB
@@ -147,34 +177,102 @@ B) 30 วัน — ย้อนหลังได้ ใช้เพิ่ม �
 ตอบ   : A หรือ B</pre>
 
 
-<h2>Agent Ka ทำอะไรได้</h2>
+
+<h2>ตัวอย่างผลลัพธ์จริง (redacted)</h2>
 <div class="box">
-<span class="tag">เงินเข้า-ออก realtime</span><span class="tag">สลิป OCR</span><span class="tag">แจ้งเตือน SSH login</span>
-<span class="tag">ops watch HTTP/SSL</span><span class="tag">search ไฟล์ FTS5</span><span class="tag">tasks.db คิวงาน</span>
-<span class="tag">memory.db</span><span class="tag">backup เข้ารหัส</span><span class="tag">Syncthing</span>
-<span class="tag">Thai PDF</span><span class="tag">eval 18 checks</span><span class="tag">approval gate</span>
-<ul>
-  <li>รับแจ้งเตือนจากมือถือ → บันทึกเงินเข้า/ออก → โพสต์ Discord 3 ช่อง + สรุปวันละครั้ง</li>
-  <li>อ่านสลิป/ใบเสร็จ (OCR) → บันทึกอัตโนมัติ · รับข้อความ/เสียง → เงินเข้า-ออก / เตือนปฏิทิน / บันทึกโน้ต</li>
-  <li>ค้นหาไฟล์ในมือถือ/VPS (PDF, MD, TXT) ด้วย FTS5 ทั้งไทยและอังกฤษ</li>
-  <li>คิวงานหลายขั้น (tasks.db) รันทุก 5 นาที · สำรองข้อมูลคืนละครั้ง → Drive (AES-256) · ทดสอบ restore รายสัปดาห์</li>
-  <li>Bot-to-Bot v2: ทีมบอทคุยกันบน blackboard ผลตรวจสอบได้ + บันทึก decision</li>
-</ul>
+<pre>💰 money_guard — เงินเข้า
+100.00 บาท ← 0203xxxx1535
+(MacroDroid webhook · 2026-12-22 19:16)</pre>
+<pre>📋 brief 07:30 (ย่อ)
+1) Drive: 2 ไฟล์แก้ล่าสุด
+2) Calendar: 8 รายการวันนี้
+3) Gmail: 5 ฉบับยังไม่อ่าน
+→ ตอบ: 1 draft · 2 snooze 3h · 3 done</pre>
+<pre>replay_room — old vs new
+| metric | old | new |
+| rounds | 1 | 2 |
+| turns  | 4 | 8 |
+| cost   | $0.0008 | $0.0011 |</pre>
 </div>
+<p class="takeaway">↳ รีวิวลึกขึ้น 2 เท่า (rounds 1→2, turns 4→8) เพิ่มต้นทุนเพียง +$0.0003 — replay_room ใช้ tune เกต/โมเดลได้แบบวัดผลได้</p>
+<p class="muted">ตัวอย่างที่ลบข้อมูลอ่อนไหวแล้ว — เลขบัญชี/ข้อความจริงถูกตัด</p>
+
+<details class="fold"><summary>Quick start — minimal 3-seat version (ทำเองได้)</summary>
+<ol>
+  <li><b>VPS เล็ก</b> 1 vCPU / 2 GB / SSD 10 GB + Python 3 + SQLite (ไม่ต้องมี DB server)</li>
+  <li><b>3 ที่นั่งพอ</b>: PLANNER (deepseek-flash หรือโมเดลฟรี) · WORKER (groq gpt-oss-120b) · RESEARCHER (gemini → groq failover)</li>
+  <li><b>สมอง</b>: เก็บ state ใน SQLite (tasks, memory) + cron/flock แทน worker ที่เปิดค้าง</li>
+  <li><b>กันพลาด</b>: gate ตรวจตัวเลข/อักษร + <a href="cb-breaker/">cb-breaker</a> (circuit breaker ไฟล์เดียว MIT)</li>
+  <li><b>แจ้งเตือน</b>: Discord/LINE webhook + quiet hours (P0/P1/P2)</li>
+</ol>
+<p class="muted">ไฟล์ตั้งต้น: <a href="cb-breaker/">cb-breaker</a> · รุ่นเต็มคือหน้านี้</p>
+</details>
+
+
+<h2>ตัวอย่าง Bot-to-Bot thread (redacted)</h2>
+<div class="thread">
+  <div class="msg"><div class="av c1">L</div><div><span class="mn c1">Luna</span><span class="tx">DELTA: เก็บ backup แบบ hybrid — local disk + Google Drive · CHALLENGE: Drive มีค่าแบนด์วิดท์/โควตา, local disk เป็น single point · CONFIDENCE: HIGH</span></div></div>
+  <div class="msg"><div class="av c2">G</div><div><span class="mn c2">Geo</span><span class="tx">DELTA: เก็บสำเนา local เพื่อกู้เร็ว แล้วซิงก์ขึ้น Drive อัตโนมัติ · CHALLENGE: ต้องเช็คโควตา API และเวลา restore</span></div></div>
+  <div class="msg"><div class="av c3">A</div><div><span class="mn c3">Ami</span><span class="tx">DELTA: NONE · CHALLENGE: ถ้าพึ่งแหล่งเดียวเสียหายได้ · FACT_REFS: [F1][F2] · CONFIDENCE: HIGH · NEXT: ทำสคริปต์สำรอง + ทดสอบ restore</span></div></div>
+  <div class="msg"><div class="av c4">R</div><div><span class="mn c4">Red-Teamer</span><span class="tx">⚠ ยังไม่ควรสรุป — ยังไม่มีขนาดข้อมูลจริง / RPO-RTO (ยอมเสียข้อมูล-เวลากู้คืนเท่าไร) / โควตา Drive · ACTION: NEED_TOOL</span></div></div>
+</div>
+<p class="muted">thread จริงจากห้อง Bot-to-Bot (bot_room.db) — ตัดข้อความยาว/ข้อมูลภายในแล้ว · <b>Luna</b> = coder · <b>Geo</b> = writer · <b>Ami</b> = reviewer (บอทในห้อง) · <b>R</b> = Red-Teamer (คนละตระกูลโมเดล) · <b>RPO</b> = ยอมเสียข้อมูลย้อนหลังได้กี่นาที · <b>RTO</b> = เวลากู้คืน</p>
 
 <h2>Agent Ka ช่วยเรื่องอะไรในชีวิต</h2>
 <table>
 <tr><th style="width:20%">ด้าน</th><th>สิ่งที่ช่วยได้</th></tr>
 <tr><td>เงิน</td><td>เงินเข้า-ออก realtime จากแจ้งเตือนมือถือ/Gmail · OCR สลิป-ใบเสร็จ · สรุปรายสัปดาห์เทียบ 4 สัปดาห์ · เตือนบิลครบกำหนด</td></tr>
 <tr><td>งาน / เอกสาร</td><td>brief รายวัน (Drive/Calendar/Gmail) · ค้นไฟล์ทั้งมือถือ+VPS (FTS5 ไทย-อังกฤษ) · คิวงานหลายขั้น tasks.db · PDF ไทย · ร่างข้อความ (ไม่ส่งเอง)</td></tr>
-<tr><td>วิจัย / เรียน</td><td>ค้นเว็บหลายแหล่ง → อ่าน/สรุป → รายงานไทยพร้อมอ้างอิง · import ไฟล์/ลิงก์เข้า NotebookLM เพื่ออ่านและทำโน้ต</td></tr>
+<tr><td>วิจัย / เรียน</td><td>ค้นเว็บหลายแหล่ง → อ่าน/สรุป → รายงานไทยพร้อมอ้างอิง · import ไฟล์/ลิงก์เข้า NotebookLM เพื่ออ่านและทำโน้ต · มีจุดแข็ง/ข้อจำกัด/ฝ่ายเห็นต่าง ไม่เอียงข้าง</td></tr>
 <tr><td>โค้ด / เว็บ</td><td>CODER (samba) เขียนโค้ดยาก · FRONTEND (Antigravity) ทำหน้าเว็บ/UI · SANDBOX รันทดสอบ · GitHub + Pages</td></tr>
 <tr><td>ระบบ / VPS</td><td>แจ้งเตือน SSH login · ops watch HTTP/SSL · backup เข้ารหัส AES-256 ขึ้น Drive · disk/RAM check · circuit breaker</td></tr>
 <tr><td>รูปภาพ</td><td>สร้างรูปฟรี (pollinations / Cloudflare flux) · อ่านภาพ/สลิปด้วย vision</td></tr>
 <tr><td>ท่องเที่ยว / อย่างอื่น</td><td>เก็บโน้ต/แผนเที่ยวเป็นไฟล์สรุป · เตือนปฏิทิน · จดบันทึกจากข้อความ/เสียง</td></tr>
+<tr><td>ข่าวสาร / news</td><td>เฝ้าข่าว/คู่แข่งหลายแหล่ง → สรุปพร้อมอ้างอิง → โพสต์ช่อง new-agent บน Discord (webhook) · ดูประวัติทีมคุยในช่อง bot-team</td></tr>
 </table>
 
-<h2>สิทธิ์และเครื่องมือที่เรียกใช้ได้</h2>
+<p class="muted"><b>Webhook:</b> แจ้งเตือนเงิน/SSH/อุปกรณ์ → โพสต์ Discord/LINE อัตโนมัติ · ประวัติทีมบอทใน #bot-team · ข่าวเข้า #new-agent</p>
+
+<details class="fold" id="skills"><summary>ทักษะ (Skills)</summary>
+<div class="box">
+<p><b>91 skills · 14 หมวด</b> — รวม <b>superpowers</b> plugin (ติดตั้งจาก GitHub) + สกิลเฉพาะของ Agent Ka</p>
+<span class="tag">creative</span><span class="tag">research</span><span class="tag">productivity</span><span class="tag">software-development</span>
+<span class="tag">devops</span><span class="tag">data</span><span class="tag">media</span><span class="tag">web</span>
+<span class="tag">autonomous-ai-agents</span><span class="tag">email</span><span class="tag">meta</span><span class="tag">note-taking</span><span class="tag">social-media</span><span class="tag">plugin</span>
+<p class="muted">ตัวอย่าง: deep-research · competitor-news-monitor · arxiv · google-workspace · thai-docx-report · pdf · github · test-driven-development · systematic-debugging · webapp-testing · docker-deploy · secret-handling · static-site-publishing · sql-databases · data-analysis · ffmpeg-media · youtube-content · web-scraping</p>
+<p class="muted">Open source: <a href="cb-breaker/">cb-breaker</a> — API circuit breaker ไฟล์เดียว (Python + SQLite, MIT) ใช้ได้ทันที</p>
+</div>
+
+
+</details>
+<h2>งานอัตโนมัติเพิ่มเติม (ธ.ค. 2026)</h2>
+<div class="box"><ul>
+  <li><b>study_coach</b> — การ์ดทบทวนหลายหัวข้อ spaced repetition 1→3→7→14→30 วัน ส่ง 2 ข้อ/วัน</li>
+  <li><b>life_vault</b> — trial killer (เตือน 5 วัน/1 วันก่อนตัดเงิน), warranty/assets, renewal 30/7/1 วัน</li>
+  <li><b>crm_lite</b> — บันทึกคนรู้จัก + follow-up date เตือนตามวัน</li>
+  <li><b>devlog</b> — ร่าง devlog รายสัปดาห์ (ไทย/อังกฤษ) จาก git + tasks + cost (scrub ข้อมูลอ่อนไหวแล้ว)</li>
+  <li><b>radar</b> — สแกน hackathon / internship / freelance สัปดาห์ละครั้ง → ให้คะแนน 1–10 → top 3 เข้า digest</li>
+  <li><b>replay_room</b> — replay debate ของ Bot-to-Bot เทียบ old vs new (rounds, turns, cost)</li>
+  <li><b>notify_router</b> — P0 ยิงทันที · P1 เฉพาะ 07:00–22:00 · P2 รวมเป็น digest</li>
+  <li><b>decision_ledger</b> — บันทึกการตัดสินใจ + confidence → ตรวจย้อนหลัง → คะแนน calibration</li>
+  <li><b>health_log</b> — ค่าแล็บ/อาการ/ยา + trend + เตือน refill</li>
+  <li><b>bill_watch</b> — ตรวจ price-creep และ duplicate charge รายสัปดาห์</li>
+  <li><b>doc_vault</b> — เก็บเอกสาร (0600) + ดึงข้อความ + ค้นหา + ผูกวันหมดอายุเข้า life_vault</li>
+  <li><b>fineprint_guard</b> — ตรวจ URL (shortener/punycode/อายุโดเมน) + สแกนคำเสี่ยงในสัญญา</li>
+  <li><b>cost_monthly</b> — สรุปต้นทุนรายเดือน (token · USD · บาท · VPS) โพสต์วันที่ 1 และ 15</li>
+</ul></div>
+
+<h2 id="timeline">ไทม์ไลน์การพัฒนา (เริ่ม → วันนี้)</h2>
+<div class="box"><ul>
+  <li><b>พ.ย. 2026</b> — เริ่ม Agent Ka บน Hermes Agent · ตั้งทีม 11 ที่นั่ง · กฎ ORDER + gate ตรวจตัวเลข/อักษร · multi-engine routing (groq / cer / cf / samba)</li>
+  <li><b>16 พ.ย. 2026</b> — กฎทีม: HEAD CODING = samba (โค้ดยาก) · งานเบา = ฟรี (groq→cer→cf) · FRONTEND = gemini-4-hydrogen · ยุบงานค้นคว้าเข้ากับ RESEARCHER</li>
+  <li><b>ธ.ค. 2026</b> — Money Guard realtime (MacroDroid webhook → Discord + Gmail) · Syncthing มือถือ↔VPS · FTS5 file search 302 docs · memory.db · backup AES-256 → Drive + restore test · eval 18 checks · Bot-to-Bot v2 · slip OCR · voice actions · tasks.db · cisco coach · daily brief · disk_check · cb.db</li>
+  <li><b>22 ธ.ค. 2026</b> — เปิดเว็บสาธารณะ "Agent Ka — Hermes" สองภาษา (ไทย/อังกฤษ) · ธีมน้ำเงิน-ดำ · ไฟล์ให้ AI อ่าน (llms.txt, JSON-LD, sitemap) · ย้ายไปโฮสต์บน GitHub Pages · ยืนยันโดเมนกับ Google Search Console (property เดียว: GitHub Pages) + แจ้ง IndexNow · หน้าเทียบ 3 ตัว (Claude · ChatGPT) · เพิ่ม "จุดที่ยังไม่สมบูรณ์" + แถว Trade-offs · แผนภาพ SVG + Decision Card</li>
+  <li><b>23 ธ.ค. 2026</b> — เปิด source module cb-breaker (MIT) · notify_router (P0/P1/P2 + quiet hours) · dead-man switch · skill telemetry · หน้า Changelog (v0.1–v0.3) · study_coach · life_vault · crm_lite · devlog · radar · replay_room · เริ่ม burn-in 7 วัน · ตรวจต้นทุนระบบจริง + เปิดสรุปต้นทุนรายเดือน (token/USD/บาท) บนหน้าเว็บ</li>
+</ul></div>
+
+
+<details class="fold"><summary>สิทธิ์และเครื่องมือที่เรียกใช้ได้</summary>
 <div class="box">
 <span class="tag">Google: Gmail · Drive · Calendar · Docs · Sheets · Contacts</span><span class="tag">NotebookLM</span>
 <span class="tag">Antigravity (agy)</span><span class="tag">Gemini</span><span class="tag">DeepSeek Harness (dsh)</span>
@@ -190,9 +288,35 @@ B) 30 วัน — ย้อนหลังได้ ใช้เพิ่ม �
   <li><b>กติกาความปลอดภัย</b> — งานภายนอก/ลบไฟล์/ส่งอีเมล ต้องขออนุมัติก่อน · อีเมลทำเป็น draft เท่านั้น · ไม่แตะโฟลเดอร์มือถือโดยไม่สั่ง</li>
 </ul></div>
 
-<h2>จุดที่ยังไม่สมบูรณ์</h2>
+</details>
+<h2 id="cost">ต้นทุนจริงต่อเดือน (ตรวจสอบได้)</h2>
+<table>
+<thead><tr><th>รายการ</th><th>USD/เดือน</th><th>บาท/เดือน</th><th>หมายเหตุ</th></tr></thead>
+<tbody>
+<tr><td>VPS (1 vCPU · RAM 1.9 GB · ดิสก์ 38 GB)</td><td>3.00</td><td>102</td><td>เซิร์ฟเวอร์หลัก</td></tr>
+<tr><td>SambaNova API</td><td>5.00</td><td>170</td><td>คีย์ที่ใช้อยู่</td></tr>
+<tr><td>Google AI Pro (ราคานักศึกษา)</td><td>6.00</td><td>204</td><td>ราคานักศึกษา 4 ปี · ครบแล้วเป็นราคาปกติ</td></tr>
+<tr><td>DeepSeek API (งบ)</td><td>4.00</td><td>136</td><td>งบที่ตั้งไว้</td></tr>
+<tr><td><b>รวมตามงบ</b></td><td><b>18.00</b></td><td><b>613</b></td><td>—</td></tr>
+</tbody></table>
+<table>
+<thead><tr><th>เดือน</th><th>Token เข้า</th><th>Token ออก</th><th>Calls</th><th>DeepSeek จริง (USD)</th><th>ค่าบริการคงที่ (USD)</th><th>รวม USD</th><th>รวมบาท</th></tr></thead>
+<tbody>
+<tr><td>พ.ย. 2026 (12–30 พ.ย.)</td><td>15.36M</td><td>6.28M</td><td>8,912</td><td>10.89</td><td>14.00</td><td>24.89</td><td>848</td></tr>
+<tr><td>ธ.ค. 2026 (1–23 ธ.ค.)</td><td>7.22M</td><td>2.22M</td><td>3,348</td><td>5.35</td><td>14.00</td><td>19.35</td><td>659</td></tr>
+</tbody></table>
 <div class="box"><ul>
-  <li><b>VPS เล็ก</b> (1 vCPU / RAM 1.9 GB / ดิสก์ 13 GB) — รันโมเดลใหญ่ในเครื่องไม่ได้ และทำงานหนักพร้อมกันหลายงานไม่ไหว</li>
+  <li>อัตราแลกเปลี่ยนที่ใช้: 1 USD = 34.07 บาท (23 ธ.ค. 2026) · ตัวเลขการใช้ API มาจากบันทึกการใช้งานจริงของระบบ</li>
+  <li>ค่าบริการคงที่ 14.00 USD = VPS 3.00 + SambaNova 5.00 + Google AI Pro (student) 6.00</li>
+  <li>DeepSeek: ใช้จริง ธ.ค. 5.35 USD (เกินงบ 4.00) · พ.ย. 10.89 USD → คาดสิ้นเดือน ธ.ค. รวม 21.22 USD (723 บาท)</li>
+  <li>หน้าเว็บนี้อยู่บน GitHub Pages (ฟรี) · engine ฟรีในทีม: groq · gemini · cloudflare · cerebras</li>
+  <li>งาน background: cron บน host 33 รายการ (เกือบทั้งหมดไม่มี LLM) + cron ของ Hermes 7 งาน ≈ 0.69 USD/เดือน</li>
+  <li>background review อัตโนมัติกิน 0.78 USD ใน 7 วัน (27.8% ของยอด API) — ปิดได้ ประหยัดราว 3.35 USD/เดือน</li>
+  <li>สคริปต์สรุปต้นทุนรายเดือนอ่านค่าบริการจากไฟล์รายการค่าบริการ และโพสต์เข้า Discord วันที่ 1 กับ 15</li>
+</ul></div>
+<h2 id="limits">จุดที่ยังไม่สมบูรณ์</h2>
+<div class="box"><ul>
+  <li><b>VPS เล็ก</b> (1 vCPU / RAM 1.9 GB / ดิสก์ 38 GB) — รันโมเดลใหญ่ในเครื่องไม่ได้ และทำงานหนักพร้อมกันหลายงานไม่ไหว</li>
   <li><b>พึ่งพา API/โควตา</b> — ผู้ให้บริการฟรี/ถูกอาจโดน 401/429 ได้ (มี cb.db สลับตัวช่วย แต่ไม่ได้กันได้ทุกกรณี)</li>
   <li><b>ไม่มี video/animation generation ในตัว</b> และดูวิดีโอยาวไม่ได้ — งานแนวนี้ยังต้องใช้ frontier model</li>
   <li><b>ต้องดูแลเอง</b> — ต้องติดตั้ง, เฝ้าระวัง, และแก้บั๊กเป็นครั้งคราว ไม่ใช่ plug-and-play 1 คลิก</li>
@@ -201,17 +325,16 @@ B) 30 วัน — ย้อนหลังได้ ใช้เพิ่ม �
 </div>
 
 <div id="en" style="display:none">
+<nav class="jump" aria-label="Page sections"><a href="#seats-en">12 Seats</a><span>·</span><a href="#b2b-en">Bot-to-Bot v2</a><span>·</span><a href="#skills-en">Skills (91)</a><span>·</span><a href="#timeline-en">Timeline</a><span>·</span><a href="#cost-en">Cost</a><span>·</span><a href="#limits-en">Limitations</a><span>·</span><a href="agentka_vs_3.html">Compare</a><span>·</span><a href="cb-breaker/">Open Source</a><span>·</span><a href="changelog.html">Changelog</a></nav>
 <h2>Brief History</h2>
 <div class="box">
-<p>Agent Ka started as a single Hermes Agent on a small VPS (1 vCPU · 1.9 GB RAM · 13 GB disk) and grew into a Personal OS:</p>
+<p>Agent Ka — Hermes is one personal agent that grew from a single Hermes Agent on a small VPS (1 vCPU · 1.9 GB RAM · 38 GB disk) into a Personal OS</p>
 <ul>
-  <li><b>Nov 2026</b> — 11-seat team + gates for numbers / foreign characters</li>
-  <li><b>Dec 2026</b> — real-time money in/out, Syncthing phone ↔ VPS, FTS5 search, memory.db, encrypted backup to Drive, Bot-to-Bot v2</li>
-  <li><b>Principles</b> — cheap (free models first) · verifiable (every number has a source) · private (data stays on our own machine)</li>
+  <li><b>Three principles</b> — cheap (free models first) · verifiable (every number has a source) · private (data stays on our own machine)</li>
 </ul>
 </div>
 
-<h2>12 Seats and the Models They Use</h2>
+<details class="fold"><summary id="seats-en">12 Seats and the Models They Use</summary>
 <table>
 <tr><th style="width:20%">Seat</th><th style="width:40%">Role</th><th>Model / Tool</th></tr>
 <tr><td>PLANNER</td><td>Plan, dispatch, gate checks</td><td>deepseek-flash</td></tr>
@@ -227,9 +350,10 @@ B) 30 วัน — ย้อนหลังได้ ใช้เพิ่ม �
 <tr><td>WRITER</td><td>Headlines / sales copy</td><td>Groq → Gemini</td></tr>
 <tr><td>FRONTEND</td><td>Web pages / UI (HTML, CSS, React, Tailwind)</td><td>Antigravity (agy CLI) · gemini-4-hydrogen (fallback deepseek-v4-pro)</td></tr>
 </table>
+</details>
 <p class="muted">Models used: deepseek-flash · samba gpt-oss-120b · groq gpt-oss-120b · gemini-helium · cloudflare · cerebras<br>Money rule: samba is code-only (cap 200 req/day ≈ $0.10/day)<br>12 seats total (11 core + FRONTEND) + the Bot-to-Bot v2 Red-Teamer (different model family: gemini-helium / deepseek-chat) · every engine has a circuit breaker (cb.db) and a cost ledger (cost.db)</p>
 
-<h2>Chat with a Bot vs Agent-to-Agent</h2>
+<h2 id="compare-en">Chat with a Bot vs Agent-to-Agent</h2>
 <table>
 <tr><th style="width:26%">Aspect</th><th style="width:37%">Typical chat bot</th><th class="our" style="width:37%">Agent Ka (agent-to-agent)</th></tr>
 <tr><td>Memory</td><td>Only within the chat session</td><td>memory.db — person / project / decision / rule across days</td></tr>
@@ -240,7 +364,7 @@ B) 30 วัน — ย้อนหลังได้ ใช้เพิ่ม �
 <tr><td>Data</td><td>Provider cloud</td><td>Our own VPS — encrypted backup to Drive</td></tr>
 </table>
 
-<h2>What Agent-to-Agent Can Do That Chat-to-Bot Cannot</h2>
+<h2 id="b2b-en">What Agent-to-Agent Can Do That Chat-to-Bot Cannot</h2>
 <ul>
   <li><b>Role split &amp; cross-challenge</b> — one bot proposes, another must find ≥2 failure modes before any conclusion</li>
   <li><b>Fact-ID lock</b> — numbers without [F#] or a "(check)" tag are flagged or dropped before the next turn</li>
@@ -271,7 +395,7 @@ B) 30 วัน — ย้อนหลังได้ ใช้เพิ่ม �
   <line x1="558" y1="75" x2="582" y2="75" stroke="#4c8dff" stroke-width="2" marker-end="url(#ar2)"/>
   <rect x="584" y="36" width="140" height="78" rx="8" fill="#0e2342" stroke="#24406b"/>
   <text x="654" y="58" text-anchor="middle" font-weight="700" fill="#9cc3ff">4 · NEED_TOOL</text>
-  <text x="654" y="76" text-anchor="middle" font-size="10.5">รัน lookup → [F-T]</text>
+  <text x="654" y="76" text-anchor="middle" font-size="10.5">run lookup → [F-T]</text>
   <text x="654" y="92" text-anchor="middle" font-size="10.5">resume debate</text>
   <line x1="726" y1="75" x2="750" y2="75" stroke="#4c8dff" stroke-width="2" marker-end="url(#ar2)"/>
   <rect x="752" y="36" width="140" height="78" rx="8" fill="#0e2342" stroke="#24406b"/>
@@ -282,7 +406,7 @@ B) 30 วัน — ย้อนหลังได้ ใช้เพิ่ม �
 </g></svg>
 <h2>Decision Card (real example, redacted)</h2>
 <pre class="dcard">DECISION CARD #D-12 · Bot-to-Bot v2
-Goal  : keep cron logs for 7 or 30 days on a 13 GB disk
+Goal  : keep cron logs for 7 or 30 days on a 38 GB disk
 Facts : [F1] log ≈ 2.1 MB/day · [F2] disk free 13.2 GB
 A) 7 days  — saves disk, short history
 B) 30 days — full history, ~0.06 GB more
@@ -291,34 +415,102 @@ State : deadlock → owner decides
 Reply : A or B</pre>
 
 
-<h2>What Agent Ka Can Do</h2>
+
+<h2>Real output samples (redacted)</h2>
 <div class="box">
-<span class="tag">real-time money in/out</span><span class="tag">slip OCR</span><span class="tag">SSH login alerts</span>
-<span class="tag">ops watch HTTP/SSL</span><span class="tag">FTS5 file search</span><span class="tag">tasks.db queue</span>
-<span class="tag">memory.db</span><span class="tag">encrypted backup</span><span class="tag">Syncthing</span>
-<span class="tag">Thai PDF</span><span class="tag">18 eval checks</span><span class="tag">approval gate</span>
-<ul>
-  <li>Phone notifications → record money in/out → post to 3 Discord channels + daily summary</li>
-  <li>Slip/receipt OCR → auto-record · text/voice → money in-out / calendar reminder / note</li>
-  <li>Full-text search across phone/VPS files (PDF, MD, TXT) in Thai and English (FTS5)</li>
-  <li>Multi-step job queue (tasks.db) every 5 minutes · nightly AES-256 backup to Drive · weekly restore test</li>
-  <li>Bot-to-Bot v2: team debates on a blackboard with verifiable outcomes + saved decisions</li>
-</ul>
+<pre>💰 money_guard — money in
+100.00 THB ← 0203xxxx1535
+(MacroDroid webhook · 2026-12-22 19:16)</pre>
+<pre>📋 brief 07:30 (short)
+1) Drive: 2 recent files
+2) Calendar: 8 events today
+3) Gmail: 5 unread
+→ reply: 1 draft · 2 snooze 3h · 3 done</pre>
+<pre>replay_room — old vs new
+| metric | old | new |
+| rounds | 1 | 2 |
+| turns  | 4 | 8 |
+| cost   | $0.0008 | $0.0011 |</pre>
 </div>
+<p class="takeaway">↳ 2× deeper review for just +$0.0003 — replay_room lets us tune gates/models with measurable deltas</p>
+<p class="muted">Samples are scrubbed — account numbers and real messages are trimmed</p>
+
+<details class="fold"><summary>Quick start — minimal 3-seat version (build it yourself)</summary>
+<ol>
+  <li><b>Small VPS</b> 1 vCPU / 2 GB / 10 GB SSD + Python 3 + SQLite (no DB server needed)</li>
+  <li><b>3 seats are enough</b>: PLANNER (deepseek-flash or a free model) · WORKER (groq gpt-oss-120b) · RESEARCHER (gemini → groq failover)</li>
+  <li><b>Brain</b>: keep state in SQLite (tasks, memory) + cron/flock instead of an always-on worker</li>
+  <li><b>Guards</b>: number/language gate + <a href="cb-breaker/">cb-breaker</a> (single-file MIT circuit breaker)</li>
+  <li><b>Alerts</b>: Discord/LINE webhook + quiet hours (P0/P1/P2)</li>
+</ol>
+<p class="muted">Starter file: <a href="cb-breaker/">cb-breaker</a> · the full build is this page</p>
+</details>
+
+
+<h2>Bot-to-Bot thread sample (redacted)</h2>
+<div class="thread">
+  <div class="msg"><div class="av c1">L</div><div><span class="mn c1">Luna</span><span class="tx">DELTA: hybrid backup — local disk + Google Drive · CHALLENGE: Drive bandwidth/quota, local disk is a single point · CONFIDENCE: HIGH</span></div></div>
+  <div class="msg"><div class="av c2">G</div><div><span class="mn c2">Geo</span><span class="tx">DELTA: keep a local copy for fast restore, auto-sync to Drive · CHALLENGE: check API quota and restore time</span></div></div>
+  <div class="msg"><div class="av c3">A</div><div><span class="mn c3">Ami</span><span class="tx">DELTA: NONE · CHALLENGE: a single source can fail · FACT_REFS: [F1][F2] · CONFIDENCE: HIGH · NEXT: write backup script + restore test</span></div></div>
+  <div class="msg"><div class="av c4">R</div><div><span class="mn c4">Red-Teamer</span><span class="tx">⚠ do not conclude yet — actual data size / RPO-RTO (acceptable data loss / restore time) / Drive quota missing · ACTION: NEED_TOOL</span></div></div>
+</div>
+<p class="muted">Real thread from the Bot-to-Bot room (bot_room.db) — long text/internal details trimmed · <b>Luna</b> = coder · <b>Geo</b> = writer · <b>Ami</b> = reviewer (room bots) · <b>R</b> = Red-Teamer (cross-family challenger) · <b>RPO</b> = acceptable data loss window · <b>RTO</b> = restore time</p>
 
 <h2>What Agent Ka Helps With in Life</h2>
 <table>
 <tr><th style="width:20%">Area</th><th>What it does</th></tr>
 <tr><td>Money</td><td>Real-time money in/out from phone notifications/Gmail · slip-receipt OCR · weekly summary vs 4-week average · bill due reminders</td></tr>
 <tr><td>Work / documents</td><td>Daily brief (Drive/Calendar/Gmail) · full-text search across phone+VPS (FTS5 Thai-English) · tasks.db multi-step queue · Thai PDF · message drafts (never auto-send)</td></tr>
-<tr><td>Research / study</td><td>Multi-source web search → read/summarise → Thai report with citations · import files/links into NotebookLM</td></tr>
+<tr><td>Research / study</td><td>Multi-source web search → read/summarise → Thai report with citations · import files/links into NotebookLM · balanced: strengths, limitations and counterpoints, never one-sided</td></tr>
 <tr><td>Code / web</td><td>CODER (samba) for hard code · FRONTEND (Antigravity) for pages/UI · SANDBOX testing · GitHub + Pages</td></tr>
 <tr><td>System / VPS</td><td>SSH login alerts · ops watch HTTP/SSL · AES-256 encrypted backup to Drive · disk/RAM checks · circuit breaker</td></tr>
 <tr><td>Images</td><td>Free image generation (pollinations / Cloudflare flux) · vision reading of photos and slips</td></tr>
 <tr><td>Travel / other</td><td>Trip notes/summary files · calendar reminders · notes from text or voice</td></tr>
+<tr><td>News</td><td>Watch news/competitors from several sources → cited digest → post to Discord channel new-agent (webhook) · read bot-team chat history</td></tr>
 </table>
 
-<h2>Permissions and Tools It Can Call</h2>
+<p class="muted"><b>Webhook:</b> money/SSH/device alerts → posted to Discord/LINE automatically · bot-team history in #bot-team · news in #new-agent</p>
+
+<details class="fold"><summary id="skills-en">Skills</summary>
+<div class="box">
+<p><b>91 skills · 14 categories</b> — including the <b>superpowers</b> plugin (installed from GitHub) plus Agent Ka's own skills</p>
+<span class="tag">creative</span><span class="tag">research</span><span class="tag">productivity</span><span class="tag">software-development</span>
+<span class="tag">devops</span><span class="tag">data</span><span class="tag">media</span><span class="tag">web</span>
+<span class="tag">autonomous-ai-agents</span><span class="tag">email</span><span class="tag">meta</span><span class="tag">note-taking</span><span class="tag">social-media</span><span class="tag">plugin</span>
+<p class="muted">Examples: deep-research · competitor-news-monitor · arxiv · google-workspace · thai-docx-report · pdf · github · test-driven-development · systematic-debugging · webapp-testing · docker-deploy · secret-handling · static-site-publishing · sql-databases · data-analysis · ffmpeg-media · youtube-content · web-scraping</p>
+<p class="muted">Open source: <a href="cb-breaker/">cb-breaker</a> — single-file API circuit breaker (Python + SQLite, MIT)</p>
+</div>
+
+
+</details>
+<h2>Extra automations (Dec 2026)</h2>
+<div class="box"><ul>
+  <li><b>study_coach</b> — multi-topic spaced-repetition cards 1→3→7→14→30 days, 2 questions a day</li>
+  <li><b>life_vault</b> — trial killer (5/1-day alerts), warranty/assets, renewals at 30/7/1 days</li>
+  <li><b>crm_lite</b> — people + follow-up dates, reminds on the day</li>
+  <li><b>devlog</b> — weekly build-in-public draft (TH/EN) from git + tasks + cost, scrubbed</li>
+  <li><b>radar</b> — weekly scan of hackathons / internships / freelance → scored 1–10 → top 3 to digest</li>
+  <li><b>replay_room</b> — replay a Bot-to-Bot debate to compare old vs new (rounds, turns, cost)</li>
+  <li><b>notify_router</b> — P0 immediate · P1 daytime only · P2 batched digest</li>
+  <li><b>decision_ledger</b> — decisions + confidence → review later → calibration score</li>
+  <li><b>health_log</b> — lab values/symptoms/meds + trends + refill reminders</li>
+  <li><b>bill_watch</b> — weekly price-creep and duplicate-charge audit</li>
+  <li><b>doc_vault</b> — store docs (0600) + extract text + search + expiry → life_vault</li>
+  <li><b>fineprint_guard</b> — URL risk check (shortener/punycode/domain age) + contract fine-print keywords</li>
+  <li><b>cost_monthly</b> — monthly running-cost summary (tokens · USD · THB · VPS), posted on the 1st and 15th</li>
+</ul></div>
+
+<h2 id="timeline-en">Build Timeline (start → today)</h2>
+<div class="box"><ul>
+  <li><b>Nov 2026</b> — Agent Ka started on Hermes Agent · 11-seat team · ORDER rules + number/language gates · multi-engine routing (groq / cer / cf / samba)</li>
+  <li><b>16 Nov 2026</b> — Team rules: HEAD CODING = samba (hard code) · light jobs = free (groq→cer→cf) · FRONTEND = gemini-4-hydrogen · research work consolidated into RESEARCHER</li>
+  <li><b>Dec 2026</b> — Real-time Money Guard (MacroDroid webhook → Discord + Gmail) · Syncthing phone↔VPS · FTS5 file search 302 docs · memory.db · AES-256 backup → Drive + restore test · 18 eval checks · Bot-to-Bot v2 · slip OCR · voice actions · tasks.db · cisco coach · daily brief · disk_check · cb.db</li>
+  <li><b>22 Dec 2026</b> — Launched the public site "Agent Ka — Hermes" in Thai/English · dark-blue theme · AI-readable files (llms.txt, JSON-LD, sitemap) · hosted on GitHub Pages · domain verified in Google Search Console (single GitHub Pages property) + IndexNow notice · 3-way comparison page (Claude · ChatGPT) · "Not Flawless Yet" + Trade-offs rows · SVG diagram + Decision Card example</li>
+  <li><b>23 Dec 2026</b> — Open-sourced cb-breaker (MIT) · notify_router (P0/P1/P2 + quiet hours) · dead-man switch · skill telemetry · public Changelog (v0.1–v0.3) · study_coach · life_vault · crm_lite · devlog · radar · replay_room · started the 7-day burn-in · audited the real running cost and added the monthly cost summary (tokens/USD/THB) to this page</li>
+</ul></div>
+
+
+<details class="fold"><summary>Permissions and Tools It Can Call</summary>
 <div class="box">
 <span class="tag">Google: Gmail · Drive · Calendar · Docs · Sheets · Contacts</span><span class="tag">NotebookLM</span>
 <span class="tag">Antigravity (agy)</span><span class="tag">Gemini</span><span class="tag">DeepSeek Harness (dsh)</span>
@@ -334,9 +526,35 @@ Reply : A or B</pre>
   <li><b>Safety rules</b> — external actions/file deletes/sending email need approval · email is draft-only · phone folders untouched unless told</li>
 </ul></div>
 
-<h2>Not Flawless Yet</h2>
+</details>
+<h2 id="cost-en">Real Running Cost per Month (auditable)</h2>
+<table>
+<thead><tr><th>Item</th><th>USD/month</th><th>THB/month</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>VPS (1 vCPU · 1.9 GB RAM · 38 GB disk)</td><td>3.00</td><td>102</td><td>main server</td></tr>
+<tr><td>SambaNova API</td><td>5.00</td><td>170</td><td>key in use</td></tr>
+<tr><td>Google AI Pro (student price)</td><td>6.00</td><td>204</td><td>student rate for 4 years, normal price after</td></tr>
+<tr><td>DeepSeek API (budget)</td><td>4.00</td><td>136</td><td>budgeted amount</td></tr>
+<tr><td><b>Total at budget</b></td><td><b>18.00</b></td><td><b>613</b></td><td>—</td></tr>
+</tbody></table>
+<table>
+<thead><tr><th>Month</th><th>Tokens in</th><th>Tokens out</th><th>Calls</th><th>DeepSeek actual (USD)</th><th>Fixed services (USD)</th><th>Total USD</th><th>Total THB</th></tr></thead>
+<tbody>
+<tr><td>Nov 2026 (12–30 Nov)</td><td>15.36M</td><td>6.28M</td><td>8,912</td><td>10.89</td><td>14.00</td><td>24.89</td><td>848</td></tr>
+<tr><td>Dec 2026 (1–23 Dec)</td><td>7.22M</td><td>2.22M</td><td>3,348</td><td>5.35</td><td>14.00</td><td>19.35</td><td>659</td></tr>
+</tbody></table>
 <div class="box"><ul>
-  <li><b>Small VPS</b> (1 vCPU / 1.9 GB RAM / 13 GB disk) — cannot run large local models or several heavy tasks in parallel</li>
+  <li>FX used: 1 USD = 34.07 THB (23 Dec 2026) · API figures come from the system's own usage logs</li>
+  <li>Fixed services 14.00 USD = VPS 3.00 + SambaNova 5.00 + Google AI Pro (student) 6.00</li>
+  <li>DeepSeek: Dec actual 5.35 USD (over the 4.00 budget) · Nov 10.89 USD → Dec month-end projection 21.22 USD (723 THB)</li>
+  <li>This page is hosted on GitHub Pages (free) · free engines in the team: groq · gemini · cloudflare · cerebras</li>
+  <li>Background jobs: 33 host cron entries (almost all LLM-free) + 7 Hermes cron jobs ≈ 0.69 USD/month</li>
+  <li>Automatic background review spent 0.78 USD in 7 days (27.8% of API spend) — disabling it saves roughly 3.35 USD/month</li>
+  <li>The monthly cost script reads the service list from a subscriptions file and posts to Discord on the 1st and 15th</li>
+</ul></div>
+<h2 id="limits-en">Not Flawless Yet</h2>
+<div class="box"><ul>
+  <li><b>Small VPS</b> (1 vCPU / 1.9 GB RAM / 38 GB disk) — cannot run large local models or several heavy tasks in parallel</li>
   <li><b>API/quota reliance</b> — free/cheap providers can hit 401/429 limits (mitigated by cb.db failover, not immune)</li>
   <li><b>No native video/animation generation</b> or long-video viewing — still needs frontier models for that</li>
   <li><b>Self-hosted maintenance</b> — requires setup, monitoring and occasional debugging; not 1-click plug-and-play</li>
@@ -347,7 +565,8 @@ Reply : A or B</pre>
 <footer>
   Agent Ka — Hermes · personal agent on Hermes Agent · Created by Kamin Duangmala (คามิน ดวงมาลา)<br>
   Fonts: FC Speedcraft (non-commercial, Fontcraft) · Teoran v1.06 (CC BY-SA 3.0, FontStruct) ·
-  หน้านี้เป็น static ไม่มีข้อมูลส่วนตัวหรือรหัสใด ๆ
+  static page · ไม่มีข้อมูลส่วนตัวหรือรหัส · no personal data or credentials<br>
+  Source: <a href="https://github.com/kazamakaden/agentka-hermes">github.com/kazamakaden/agentka-hermes</a>
 </footer>
 </main>
 <script>
@@ -357,9 +576,26 @@ function setLang(l){
   document.getElementById('bth').classList.toggle('on', l==='th');
   document.getElementById('ben').classList.toggle('on', l==='en');
   document.documentElement.lang = l;
+  var hs = document.getElementById('herosub');
+  if (hs) hs.textContent = (l==='en')
+    ? 'Personal Agent on Hermes Agent — working 24/7 with a 12-seat team'
+    : 'Personal Agent บน Hermes Agent — ทำงานจริง 24 ชม. ด้วยทีม 12 ที่นั่ง';
   try{ localStorage.setItem('agentka_lang', l); }catch(e){}
 }
-try{ const s = localStorage.getItem('agentka_lang'); if(s==='en') setLang('en'); }catch(e){}
+function openHashTarget(){
+  var id = (location.hash || '').slice(1);
+  if (!id) return;
+  var el = document.getElementById(id);
+  if (el && el.tagName === 'DETAILS') el.open = true;
+  if (el && el.closest) { var d = el.closest('details'); if (d) d.open = true; }
+}
+document.addEventListener('click', function(ev){
+  var a = ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
+  if (a) setTimeout(openHashTarget, 30);
+});
+window.addEventListener('hashchange', openHashTarget);
+try{ var q = new URLSearchParams(location.search).get('lang'); var s = q || localStorage.getItem('agentka_lang'); if (s==='en') setLang('en'); }catch(e){}
+setTimeout(openHashTarget, 100);
 </script>
 </body>
 </html>

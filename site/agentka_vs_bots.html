@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agent Ka — Hermes vs Chat Bot</title>
+<link rel="canonical" href="https://kazamakaden.github.io/agentka-hermes/agentka_vs_bots.html">
+<meta property="og:title" content="Agent Ka — Hermes · agentka_vs_bots.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kazamakaden.github.io/agentka-hermes/agentka_vs_bots.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%230b1424%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-size=%2736%27 text-anchor=%27middle%27 fill=%27%239cc3ff%27%3EA%3C/text%3E%3C/svg%3E">
+
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary">
+<meta name="robots" content="index,follow">
 <meta name="description" content="Agent Ka (Personal Agent on Hermes Agent) vs Claude, ChatGPT, Grok, Muse — choose who to compare">
 <style>
 @font-face{font-family:'Imagine';src:url('/agentka/fonts/imagine.otf') format('opentype');font-display:swap;}
@@ -38,6 +46,7 @@ footer{border-top:1px solid var(--line);margin-top:38px;padding-top:14px;font-si
 .lang button{cursor:pointer;background:#0b1424;color:var(--blue2);border:1px solid var(--blue);padding:5px 12px;border-radius:999px;font-size:13px;}
 .lang button.on{background:linear-gradient(135deg,#4c8dff,#1b4fa8);color:#021024;font-weight:700;}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;}}
+@media (max-width:700px){table{display:block;overflow-x:auto;}}
 </style>
 </head>
 <body>
@@ -68,7 +77,8 @@ footer{border-top:1px solid var(--line);margin-top:38px;padding-top:14px;font-si
 <h2 id="h2a"></h2>
 <div class="box"><ul id="points"></ul></div>
 <p class="muted" id="footlink"></p>
-<footer id="foot"></footer>
+<footer id="foot"> · <a href="https://github.com/kazamakaden/agentka-hermes">GitHub</a>
+</footer>
 </main>
 <script>
 const T = {
@@ -80,7 +90,7 @@ const T = {
     tradeLabel: "ข้อจำกัด", tradeKA: "ต้องตั้งค่าและดูแลเอง, VPS เล็ก, งานคิดลึก/โค้ดทั้งโปรเจกต์ยาวและงานวิดีโอยังสู้ frontier model ไม่ได้", tradeBot: "ใช้ได้ทันทีและเก่งงานคิดลึก/หลายไฟล์/มัลติมีเดีย แต่จ่ายแพงกว่า ข้อมูลอยู่คลาวด์ และไม่มี cron/shell อัตโนมัติบนเครื่องเรา",
     labels: {form:"คืออะไร", cost:"ค่าใช้จ่าย", auto:"ทำงานอัตโนมัติ", tools:"เครื่องมือ", mem:"ความจำข้ามวัน", multi:"หลายโมเดลช่วยกัน", priv:"ข้อมูล/ความเป็นส่วนตัว", thai:"ภาษาไทย", verify:"ตรวจก่อนส่ง", best:"เหมาะกับ"},
     h2a: "จุดที่ Agent Ka — Hermes ต่างจาก Chat Bot ทั่วไป",
-    points: ["<b>อยู่บนเครื่องเราเอง</b> — VPS 1 vCPU / RAM 1.9 GB / ดิสก์ 13 GB · ข้อมูลไม่ต้องออกคลาวด์",
+    points: ["<b>อยู่บนเครื่องเราเอง</b> — VPS 1 vCPU / RAM 1.9 GB / ดิสก์ 38 GB · ข้อมูลไม่ต้องออกคลาวด์",
       "<b>ทำงานได้</b> — รันคำสั่ง อ่าน-เขียนไฟล์ ตั้ง cron เรียก API ทำงานเองแม้ปิดแชท",
       "<b>จำข้ามวัน</b> — memory.db (person / project / decision / rule)",
       "<b>หลายโมเดลช่วยกัน</b> — blind round + Red-Teamer คนละตระกูลโมเดล + blackboard [F#] (Bot-to-Bot v2)",
@@ -97,7 +107,7 @@ const T = {
     tradeLabel: "Trade-offs", tradeKA: "Needs setup and self-maintenance, small VPS; deep reasoning, whole-project long code and video work still lose to frontier models", tradeBot: "Ready instantly and strong at deep reasoning / multi-file / multimedia, but costs more, data lives in the cloud, and no automated cron/shell on your machine",
     labels: {form:"What it is", cost:"Cost", auto:"Automation", tools:"Tools", mem:"Cross-day memory", multi:"Multi-model teamwork", priv:"Data & privacy", thai:"Thai language", verify:"Pre-send checks", best:"Best for"},
     h2a: "Where Agent Ka — Hermes differs from a typical chat bot",
-    points: ["<b>Runs on our own machine</b> — VPS 1 vCPU / 1.9 GB RAM / 13 GB disk · data stays off the cloud",
+    points: ["<b>Runs on our own machine</b> — VPS 1 vCPU / 1.9 GB RAM / 38 GB disk · data stays off the cloud",
       "<b>It acts</b> — runs commands, reads/writes files, schedules cron, calls APIs even with chat closed",
       "<b>Cross-day memory</b> — memory.db (person / project / decision / rule)",
       "<b>Multiple models together</b> — blind round + cross-family Red-Teamer + blackboard [F#] (Bot-to-Bot v2)",

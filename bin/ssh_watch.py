@@ -22,10 +22,8 @@ def env(k, d=""):
 
 def post(msg):
     try:
-        import requests
-        requests.post(f"https://discord.com/api/v10/channels/{CH}/messages",
-                      headers={"Authorization": "Bot " + env("DISCORD_BOT_TOKEN")},
-                      json={"content": msg[:1900], "allowed_mentions": {"parse": []}}, timeout=15)
+        import notify_router
+        notify_router.send("P0", "ssh_watch", msg)
     except Exception:
         pass
 

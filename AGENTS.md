@@ -70,3 +70,8 @@
 - repo: `kazamakaden/hermes-shared-backup` (private) · master = /shared ทั้งหมด + `hermes/` (skills/sessions/config/cron/memories/dsh) · branch `state-db` = state.db.gz
 - เครื่องใหม่: clone repo → อ่าน `/shared/RESTORE.md` ทำตามข้อ 1-5
 - `.env` และ `dsh/bot/secrets.json` ไม่อยู่ใน git (Kamin เก็บสำเนาเอง)
+
+## BALANCE RULE (Kamin 23 ธ.ค. 2026) — งานวิจัย/ตรวจสอบ/รีวิว
+- ต้องตอบแบบสมดุลเสมอ: **จุดแข็ง/ข้อดี** · **จุดอ่อน/ข้อจำกัด/ข้อเสีย** · **ฝ่ายเห็นต่าง ≥1 ข้อ** · ระดับความมั่นใจ (สูง/กลาง/ต่ำ)
+- ห้ามให้คำตอบเอียงฝ่ายเดียว; ถ้าข้อมูลมีแค่ด้านเดียวให้เขียนว่า "หลักฐานยังไม่พอ/อาจเอียง"
+- บังคับใน `bin/research.py` INSTR (ข้อ 5-7) และ skill `deep-research`

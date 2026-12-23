@@ -46,11 +46,11 @@ def main():
     msg = "🪫 **disk_check**\n" + "\n".join("• " + p for p in probs)
     print(msg.replace("**", ""))
     if "--dry" in sys.argv: return 0
-    import requests
-    r = requests.post(f"https://discord.com/api/v10/channels/{CH}/messages",
-                      headers={"Authorization": "Bot " + env("DISCORD_BOT_TOKEN")},
-                      json={"content": msg[:1900], "allowed_mentions": {"parse": []}}, timeout=20)
-    print("posted", r.status_code)
+    try:
+        import notify_router
+        notify_router.send("P0", "disk_check", msg)
+    except Exception as e:
+        print("router err", e)
     return 0
 
 

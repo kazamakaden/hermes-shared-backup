@@ -120,6 +120,14 @@ def main():
                             "--end", end.isoformat(), "--description", "จาก voice_action.py"], capture_output=True, text=True, timeout=60)
         print("reminder:", start.strftime("%d/%m %H:%M"), r.returncode)
         return 0
+    mtr = re.search(r"(?:ทดลองใช้|trial)\s+(.+?)\s+(\d+)\s*(?:วัน|days?)", text, re.I)
+    if mtr:
+        r = subprocess.run(["python3", str(SH / "bin" / "life_vault.py"), "trial", mtr.group(1).strip(), mtr.group(2)], capture_output=True, text=True)
+        print("trial:", r.stdout.strip()); return 0
+    mcr = re.search(r"(?:ติดตาม|follow[\s-]?up)\s+(.+?)\s+(\d{4}-\d{2}-\d{2})", text, re.I)
+    if mcr:
+        r = subprocess.run(["python3", str(SH / "bin" / "crm_lite.py"), "add", mcr.group(1).strip(), "--note", text[:120], "--followup", mcr.group(2)], capture_output=True, text=True)
+        print("crm:", r.stdout.strip()); return 0
     NOTES.parent.mkdir(parents=True, exist_ok=True)
     with open(NOTES, "a", encoding="utf-8") as f:
         f.write(f"- [{now.strftime('%d/%m %H:%M')}] {text}\n")

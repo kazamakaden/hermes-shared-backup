@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog — Agent Ka — Hermes</title>
+<link rel="canonical" href="https://kazamakaden.github.io/agentka-hermes/changelog.html">
+<meta property="og:title" content="Agent Ka — Hermes · changelog.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kazamakaden.github.io/agentka-hermes/changelog.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%230b1424%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-size=%2736%27 text-anchor=%27middle%27 fill=%27%239cc3ff%27%3EA%3C/text%3E%3C/svg%3E">
+
+<meta name="description" content="Changelog ของ Agent Ka — Hermes: อัปเดตสาธารณะรายเดือน พร้อมตัวเลขจริงจากระบบ (cost, eval)">
+<meta name="robots" content="index,follow">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary">
+<style>
+@font-face{font-family:'Imagine';src:url('/agentka/fonts/imagine.otf') format('opentype');font-display:swap;}
+:root{--bg:#04070f;--panel:#0b1424;--line:#24406b;--blue:#4c8dff;--blue2:#9cc3ff;--ink:#e6eefc;--muted:#8ea3c2;}
+*{box-sizing:border-box;}
+body{margin:0;background:radial-gradient(1100px 560px at 50% -10%,#102649 0%,#04070f 60%);color:var(--ink);font-family:'Sarabun','Noto Sans Thai',system-ui,sans-serif;line-height:1.65;}
+header{background:linear-gradient(135deg,#071022 0%,#12325f 50%,#071022 100%);border-bottom:1px solid var(--blue);padding:50px 18px 38px;}
+.wrap{max-width:920px;margin:0 auto;padding:0 18px;}
+header h1{margin:0 0 8px;font-size:30px;font-weight:700;font-family:'Imagine','Sarabun',sans-serif;color:#9cc3ff;}
+header p{margin:0;color:#c7d6ef;font-size:15px;}
+main{max-width:920px;margin:0 auto;padding:24px 18px 60px;}
+h2{color:var(--blue2);font-size:21px;margin:30px 0 10px;padding-left:12px;border-left:3px solid var(--blue);}
+.box{background:var(--panel);border:1px solid var(--line);padding:16px 18px;margin:14px 0;}
+pre{background:#0b1424;border:1px solid var(--line);border-left:3px solid var(--blue);padding:12px 14px;overflow:auto;font:13px/1.55 ui-monospace,Consolas,monospace;color:#cfe0ff;}
+.muted{color:var(--muted);font-size:13.5px;}
+a{color:var(--blue2);text-decoration:none;border-bottom:1px solid var(--blue);}
+footer{border-top:1px solid var(--line);margin-top:38px;padding-top:14px;font-size:13px;color:var(--muted);}
+.lang{display:flex;gap:6px;margin-bottom:14px;}
+.lang button{cursor:pointer;background:#0b1424;color:var(--blue2);border:1px solid var(--blue);padding:5px 12px;border-radius:999px;font-size:13px;}
+.lang button.on{background:linear-gradient(135deg,#4c8dff,#1b4fa8);color:#021024;font-weight:700;}
+@media (max-width:700px){table{display:block;overflow-x:auto;}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="lang"><button id="bth" class="on" onclick="setLang('th')">ไทย</button><button id="ben" onclick="setLang('en')">English</button></div>
+  <h1>Changelog</h1>
+  <p id="sub">อัปเดตสาธารณะของ Agent Ka — Hermes · ตัวเลขจริงจากระบบ</p>
+</div></header>
+<main>
+<p class="muted"><a href="./">← Agent Ka — Hermes</a></p>
+
+<div id="th">
+<h2>v0.6 — 23 ธ.ค. 2026</h2>
+<div class="box"><ul>
+  <li>ต้นทุนต่อเดือนรวม <b>ค่าบริการทั้งหมด</b>: VPS 3.00 + SambaNova 5.00 + Google AI Pro (student) 6.00 + DeepSeek ตามใช้จริง</li>
+  <li>ตัวเลขใหม่: ธ.ค. ถึงวันที่ 23 = 19.35 USD (659 บาท) · พ.ย. 24.89 USD (848 บาท) · คาดสิ้นเดือน ธ.ค. 21.22 USD (723 บาท)</li>
+  <li>ค่าบริการเก็บในไฟล์รายการเดียว (subscriptions.json) สคริปต์สรุปอ่านจากไฟล์นั้น</li>
+</ul></div>
+<h2>v0.5 — 23 ธ.ค. 2026</h2>
+<div class="box"><ul>
+  <li>เพิ่มหัวข้อ <b>"ต้นทุนจริงต่อเดือน"</b> บนหน้าแรก: token เข้า/ออก · calls · API USD · VPS · รวม USD + บาท · คาดสิ้นเดือน</li>
+  <li>ตัวเลขจริง: พ.ย. 13.89 USD (473 บาท) · ธ.ค. ถึงวันที่ 23 = 8.31 USD (283 บาท) · คาดสิ้นเดือน 10.16 USD (346 บาท)</li>
+  <li>เพิ่มงานอัตโนมัติ <b>cost_monthly</b> — สรุปต้นทุนรายเดือนโพสต์วันที่ 1 และ 15</li>
+  <li>แก้ข้อมูลดิสก์ VPS จาก 13 GB เป็น 38 GB ให้ตรงกับที่วัดจริง</li>
+</ul></div>
+<h2>v0.4 — 23 ธ.ค. 2026</h2>
+<div class="box"><ul>
+  <li>เพิ่ม <b>decision_ledger</b> (decision journal + calibration) · <b>health_log</b> · <b>bill_watch</b> · <b>doc_vault</b> · <b>fineprint_guard</b></li>
+  <li>voice_action รับ intent ใหม่: "ทดลองใช้ … N วัน" → life_vault · "ติดตาม … YYYY-MM-DD" → crm_lite</li>
+  <li>ไอเดียจาก Antigravity (5 รอบ) ถูกนำมาสร้างจริงชุดนี้</li>
+</ul></div>
+<h2>v0.3 — 23 ธ.ค. 2026</h2>
+<div class="box"><ul>
+  <li>พับเก็บด้วย accordion: ตาราง 12 ที่นั่ง · Skills · สิทธิ์/เครื่องมือ</li>
+  <li>เพิ่มตัวอย่างผลลัพธ์จริง (redacted): money_guard alert · daily brief 07:30 · replay_room old vs new</li>
+  <li>เพิ่ม <b>Quick start — minimal 3-seat version</b> สำหรับคนที่อยากทำตาม</li>
+</ul></div>
+<h2>v0.2 — 23 ธ.ค. 2026</h2>
+<div class="box"><ul>
+  <li>เพิ่มงานอัตโนมัติ 6 ตัว: <b>study_coach</b> · <b>life_vault</b> · <b>crm_lite</b> · <b>devlog</b> · <b>radar</b> · <b>replay_room</b></li>
+  <li>กฎวิจัยสมดุล: ต้องมีจุดแข็ง / ข้อจำกัด / ฝ่ายเห็นต่าง + ระดับความมั่นใจ ทุกฉบับ</li>
+  <li>เริ่ม 7-day burn-in (23–30 ธ.ค. 2026)</li>
+</ul></div>
+<h2>v0.1 — 23 ธ.ค. 2026</h2>
+<div class="box"><ul>
+  <li><b>เปิดเว็บสาธารณะ</b> Agent Ka — Hermes (ไทย/อังกฤษ) บน GitHub Pages</li>
+  <li>หน้าเทียบ: <a href="agentka_vs_bots.html">vs Claude · ChatGPT · Grok · Muse</a> และ <a href="agentka_vs_3.html">หน้าเทียบ 3 ตัว</a></li>
+  <li>เพิ่ม "จุดที่ยังไม่สมบูรณ์", แถว Trade-offs, แถบนำทาง, แผนภาพ Bot-to-Bot v2 + Decision Card ตัวอย่าง</li>
+  <li>เพิ่มเนื้อหา: 12 ที่นั่ง (+ FRONTEND), ทักษะ 91 skills/14 หมวด, ไทม์ไลน์, สิทธิ์/เครื่องมือ</li>
+  <li>เปิด source: <a href="cb-breaker/">cb-breaker</a> — API circuit breaker (MIT)</li>
+  <li>ระบบหลังบ้าน: notify_router P0/P1/P2 · deadman switch · skill telemetry · proof card</li>
+  <li><b>เริ่ม 7-day burn-in:</b> 23–30 ธ.ค. 2026 (บันทึก friction ระหว่างใช้งานจริง)</li>
+</ul></div>
+<h2>สรุป 30 วัน (จาก proof card)</h2>
+<pre>LLM/API calls : 11 · success 82%
+API spend     : $0.0014
+Money txns    : 12
+Bot-to-Bot    : 16 transcripts / 5 boards
+Eval suite    : 18/18 passed</pre>
+<p class="muted">ทุกตัวเลขดึงจาก cost.db, money.db, bot_room.db, eval_ka.py โดยตรง</p>
+</div>
+
+<div id="en" style="display:none">
+<h2>v0.6 — 23 Dec 2026</h2>
+<div class="box"><ul>
+  <li>Monthly cost now includes <b>all paid services</b>: VPS 3.00 + SambaNova 5.00 + Google AI Pro (student) 6.00 + DeepSeek actual</li>
+  <li>New figures: Dec through the 23rd = 19.35 USD (659 THB) · Nov 24.89 USD (848 THB) · Dec projection 21.22 USD (723 THB)</li>
+  <li>Services live in one subscriptions file that the monthly cost script reads</li>
+</ul></div>
+<h2>v0.5 — 23 Dec 2026</h2>
+<div class="box"><ul>
+  <li>Added the <b>"Real running cost per month"</b> section on the home page: tokens in/out · calls · API USD · VPS · total USD + THB · month-end projection</li>
+  <li>Real numbers: Nov 13.89 USD (473 THB) · Dec through the 23rd = 8.31 USD (283 THB) · projected month end 10.16 USD (346 THB)</li>
+  <li>Added the <b>cost_monthly</b> automation — monthly cost summary posted on the 1st and the 15th</li>
+  <li>Corrected the VPS disk figure from 13 GB to the measured 38 GB</li>
+</ul></div>
+<h2>v0.4 — 23 Dec 2026</h2>
+<div class="box"><ul>
+  <li>Added <b>decision_ledger</b> (decision journal + calibration) · <b>health_log</b> · <b>bill_watch</b> · <b>doc_vault</b> · <b>fineprint_guard</b></li>
+  <li>voice_action new intents: "trial … N days" → life_vault · "follow up … YYYY-MM-DD" → crm_lite</li>
+  <li>These came from the 5-round Antigravity idea session</li>
+</ul></div>
+<h2>v0.3 — 23 Dec 2026</h2>
+<div class="box"><ul>
+  <li>Collapsible accordions: 12-seat table · Skills · Permissions/tools</li>
+  <li>Added scrubbed real output samples: money_guard alert · 07:30 daily brief · replay_room old vs new</li>
+  <li>Added <b>Quick start — minimal 3-seat version</b> for other builders</li>
+</ul></div>
+<h2>v0.2 — 23 Dec 2026</h2>
+<div class="box"><ul>
+  <li>Added 6 automations: <b>study_coach</b> · <b>life_vault</b> · <b>crm_lite</b> · <b>devlog</b> · <b>radar</b> · <b>replay_room</b></li>
+  <li>Research balance rule: every report carries strengths / limitations / counterpoints + confidence level</li>
+  <li>Started the 7-day burn-in (23–30 Dec 2026)</li>
+</ul></div>
+<h2>v0.1 — 23 Dec 2026</h2>
+<div class="box"><ul>
+  <li><b>Public site launch</b> — Agent Ka — Hermes (Thai/English) on GitHub Pages</li>
+  <li>Comparison pages: <a href="agentka_vs_bots.html">vs Claude · ChatGPT · Grok · Muse</a> and the <a href="agentka_vs_3.html">3-way table</a></li>
+  <li>Added "Not Flawless Yet", Trade-offs rows, jump nav, Bot-to-Bot v2 SVG diagram + Decision Card example</li>
+  <li>Added content: 12 seats (+ FRONTEND), 91 skills / 14 categories, timeline, permissions &amp; tools</li>
+  <li>Open source: <a href="cb-breaker/">cb-breaker</a> — API circuit breaker (MIT)</li>
+  <li>Backend: notify_router P0/P1/P2 · dead-man switch · skill telemetry · proof card</li>
+  <li><b>7-day burn-in started:</b> 23–30 Dec 2026 (logging real-life friction)</li>
+</ul></div>
+<h2>30-day summary (from proof card)</h2>
+<pre>LLM/API calls : 11 · success 82%
+API spend     : $0.0014
+Money txns    : 12
+Bot-to-Bot    : 16 transcripts / 5 boards
+Eval suite    : 18/18 passed</pre>
+<p class="muted">All numbers pulled directly from cost.db, money.db, bot_room.db and eval_ka.py</p>
+</div>
+
+<footer>Agent Ka — Hermes · Created by Kamin Duangmala (คามิน ดวงมาลา) · changelog updated on milestones / monthly · <a href="https://github.com/kazamakaden/agentka-hermes">GitHub</a>
+</footer>
+</main>
+<script>
+function setLang(l){
+  document.getElementById('th').style.display = (l==='th') ? '' : 'none';
+  document.getElementById('en').style.display = (l==='en') ? '' : 'none';
+  document.getElementById('bth').classList.toggle('on', l==='th');
+  document.getElementById('ben').classList.toggle('on', l==='en');
+  document.documentElement.lang = l;
+  try{ localStorage.setItem('agentka_lang', l); }catch(e){}
+}
+try{ var q = new URLSearchParams(location.search).get('lang'); var s = q || localStorage.getItem('agentka_lang'); if (s==='en') setLang('en'); }catch(e){}
+</script>
+</body>
+</html>

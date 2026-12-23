@@ -45,10 +45,11 @@ def main():
         print(f"due {len(hit)}:"); [print(" ", l) for l in lines]
         if "--dry" in a: return 0
         msg = "💰 **money_guard — บิลใกล้ครบกำหนด**\n" + "\n".join(lines)
-        r = requests.post(f"https://discord.com/api/v10/channels/{CH}/messages",
-                          headers={"Authorization": "Bot " + env("DISCORD_BOT_TOKEN")},
-                          json={"content": msg[:1900], "allowed_mentions": {"parse": []}}, timeout=15)
-        print("posted", r.status_code)
+        try:
+            import notify_router
+            notify_router.send("P1", "money_guard", msg)
+        except Exception as e:
+            print("router err", e)
     else: print("usage: money_guard.py add NAME AMOUNT DUE_DAY [NOTE] | list | due [--days N] [--dry]")
     return 0
 if __name__ == "__main__":

@@ -1,0 +1,30 @@
+{
+ "currency": "USD",
+ "items": [
+  {
+   "name": "VPS (vps3823894)",
+   "usd": 3.0,
+   "note": "1 vCPU / RAM 1.9 GB / ดิสก์ 38 GB",
+   "kind": "fixed"
+  },
+  {
+   "name": "SambaNova API",
+   "usd": 5.0,
+   "note": "ตามที่ Kamin แจ้ง",
+   "kind": "fixed"
+  },
+  {
+   "name": "Google AI Pro (student)",
+   "usd": 6.0,
+   "note": "ราคานักศึกษา 4 ปี · หลังครบ 4 ปีเป็นราคาปกติ",
+   "kind": "fixed"
+  },
+  {
+   "name": "DeepSeek API",
+   "usd": 4.0,
+   "note": "งบที่ Kamin แจ้ง · วัดจริงจาก state.db แสดงแยก",
+   "kind": "budget"
+  }
+ ],
+ "updated": "2026-12-23"
+}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cb-breaker — tiny SQLite API circuit breaker</title>
+<style>
+:root{--bg:#04070f;--panel:#0b1424;--line:#24406b;--blue:#4c8dff;--blue2:#9cc3ff;--ink:#e6eefc;--muted:#8ea3c2;}
+*{box-sizing:border-box;}
+body{margin:0;background:radial-gradient(1100px 560px at 50% -10%,#102649 0%,#04070f 60%);color:var(--ink);font-family:'Sarabun','Noto Sans Thai',system-ui,sans-serif;line-height:1.65;}
+.wrap{max-width:860px;margin:0 auto;padding:32px 18px 60px;}
+h1{font-size:30px;margin:0 0 6px;color:var(--blue2);}
+h2{font-size:19px;color:var(--blue2);margin:28px 0 8px;border-left:3px solid var(--blue);padding-left:10px;}
+p,li{font-size:15.5px;}
+table{width:100%;border-collapse:collapse;background:var(--panel);margin:10px 0 18px;}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;font-size:14.5px;}
+th{background:#0e2342;color:var(--blue2);}
+pre{background:#0b1424;border:1px solid var(--line);border-left:3px solid var(--blue);padding:12px 14px;overflow:auto;font:13px/1.55 ui-monospace,Consolas,monospace;color:#cfe0ff;}
+a{color:var(--blue2);}
+.muted{color:var(--muted);font-size:13px;}
+</style>
+</head>
+<body><div class="wrap">
+<h1>cb-breaker</h1>
+<p class="muted">tiny SQLite API circuit breaker · one Python file, stdlib only · MIT</p>
+
+<p><a href="breaker.py">breaker.py</a> · <a href="README.md">README.md</a> · <a href="LICENSE">LICENSE</a> · <a href="../">← Agent Ka — Hermes</a></p>
+
+<h2>Why</h2>
+<p>Free-tier LLM APIs fail in bursts: 401 on a rotated key, 402 on empty credit, 429 on quota. Without a shared breaker every cron job retries into the failure and burns time. With it, one caller records the failure and the rest fail over immediately — state lives in a single SQLite file so cron jobs, scripts and agents share one view of provider health.</p>
+
+<h2>Cooldown rules</h2>
+<table>
+<tr><th>Status</th><th>Cooldown</th></tr>
+<tr><td>401 / 402 / 403</td><td>6 hours</td></tr>
+<tr><td>429</td><td>15 minutes</td></tr>
+<tr><td>other errors</td><td>2 minutes</td></tr>
+</table>
+
+<h2>CLI</h2>
+<pre>python3 breaker.py check groq      # exit 0 = allowed, exit 2 = cooling down
+python3 breaker.py fail groq 429   # start a 15-minute cooldown
+python3 breaker.py ok groq         # clear cooldown
+python3 breaker.py status
+python3 breaker.py reset groq</pre>
+
+<h2>Library</h2>
+<pre>from breaker import Breaker
+
+b = Breaker("/var/lib/myapp/breaker.db")
+if b.allow("groq"):
+    try:
+        resp = call_groq()
+        b.success("groq")
+    except APIError as e:
+        b.failure("groq", e.status)   # 401/402/403/429 -&gt; auto cooldown</pre>
+
+<p class="muted">Set <code>BREAKER_DB=/path/breaker.db</code> or pass the path; default is <code>~/.breaker.db</code>.</p>
+<p class="muted">MIT licensed · single file · no dependencies · Created by Kamin Duangmala</p>
+</div></body>
+</html>

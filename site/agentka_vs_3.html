@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agent Ka — Hermes vs Claude vs ChatGPT</title>
+<link rel="canonical" href="https://kazamakaden.github.io/agentka-hermes/agentka_vs_3.html">
+<meta property="og:title" content="Agent Ka — Hermes · agentka_vs_3.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kazamakaden.github.io/agentka-hermes/agentka_vs_3.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%230b1424%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-size=%2736%27 text-anchor=%27middle%27 fill=%27%239cc3ff%27%3EA%3C/text%3E%3C/svg%3E">
+
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary">
+<meta name="robots" content="index,follow">
 <meta name="description" content="เปรียบเทียบ 3 ตัว: Agent Ka — Hermes (Personal Agent บน Hermes Agent) vs Claude (Anthropic) vs ChatGPT (GPT-6.3 Astra)">
 <style>
 @font-face{font-family:'Imagine';src:url('/agentka/fonts/imagine.otf') format('opentype');font-display:swap;}
@@ -30,6 +38,7 @@ footer{border-top:1px solid var(--line);margin-top:38px;padding-top:14px;font-si
 .lang button{cursor:pointer;background:#0b1424;color:var(--blue2);border:1px solid var(--blue);padding:5px 12px;border-radius:999px;font-size:13px;}
 .lang button.on{background:linear-gradient(135deg,#4c8dff,#1b4fa8);color:#021024;font-weight:700;}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;}}
+@media (max-width:700px){table{display:block;overflow-x:auto;}}
 </style>
 </head>
 <body>
@@ -60,7 +69,7 @@ footer{border-top:1px solid var(--line);margin-top:38px;padding-top:14px;font-si
 <tr><td><b>ภาษาไทย</b></td><td>ดีมาก — เขียน/ตรวจไทยมี gate เฉพาะ</td><td>ดี</td><td>ดี</td></tr>
 <tr><td><b>ตรวจก่อนส่ง</b></td><td>มี — gate ตรวจตัวเลข/อักษร/lang + eval 18 checks</td><td>ไม่มี gate ของเรา</td><td>ไม่มี gate ของเรา</td></tr>
 <tr><td><b>เหมาะกับ</b></td><td>งานประจำอัตโนมัติ, เงินเข้า-ออก, ไฟล์/เอกสาร, คุมเครื่องจริง</td><td>งานเขียน/โค้ด/วิเคราะห์, เอกสารยาว</td><td>งานทั่วไป/สร้างภาพ/เสียง/วิเคราะห์</td></tr>
-<tr><td><b>ข้อจำกัด</b></td><td>ต้องตั้งค่าและดูแลเอง, VPS เล็ก, งานคิดลึก/โค้ดทั้งโปรเจกต์ยาวและงานวิดีโอยังสู้ frontier model ไม่ได้</td><td>ใช้ได้ทันทีและเก่งงานคิดลึก/หลายไฟล์/มัลติมีเดีย แต่จ่ายแพงกว่า ข้อมูลอยู่คลาวด์ และไม่มี cron/shell อัตโนมัติบนเครื่องเรา</td><td>ใช้ได้ทันทีและเก่งงานคิดลึก/หลายไฟล์/มัลติมีเดีย แต่จ่ายแพงกว่า ข้อมูลอยู่คลาวด์ และไม่มี cron/shell อัตโนมัติบนเครื่องเรา</td></tr>
+<tr><td><b>ข้อจำกัด</b></td><td>ต้องตั้งค่าและดูแลเอง, VPS เล็ก, งานคิดลึก/โค้ดทั้งโปรเจกต์ยาวและงานวิดีโอยังสู้ frontier model ไม่ได้</td><td>ใช้ได้ทันทีและเก่งงานเขียนยาว/เอกสารยาว/โค้ดเชิงลึก แต่จ่ายแพงกว่า ข้อมูลอยู่คลาวด์ และไม่มี cron/shell อัตโนมัติบนเครื่องเรา</td><td>ใช้ได้ทันทีและเก่งงานมัลติมีเดีย (ภาพ/เสียง/วิดีโอ) + Codex แต่จ่ายแพงกว่า ข้อมูลอยู่คลาวด์ และไม่มี cron/shell อัตโนมัติบนเครื่องเรา</td></tr>
 </tbody>
 </table>
 <p class="muted"><a href="./">← หน้า Agent Ka — Hermes</a> · <a href="agentka_vs_bots.html">Agent Ka vs Chat Bot (Claude · ChatGPT · Grok · Muse)</a></p>
@@ -86,7 +95,7 @@ footer{border-top:1px solid var(--line);margin-top:38px;padding-top:14px;font-si
 <tr><td><b>Thai language</b></td><td>Very good — Thai writing with dedicated gate</td><td>Good</td><td>Good</td></tr>
 <tr><td><b>Pre-send checks</b></td><td>Yes — number/language/overlap gate + 18 eval checks</td><td>No gate of ours</td><td>No gate of ours</td></tr>
 <tr><td><b>Best for</b></td><td>Daily automation, money in/out, files/docs, real machine ops</td><td>Writing/code/analysis, long documents</td><td>General work / images / audio / analysis</td></tr>
-<tr><td><b>Trade-offs</b></td><td>Needs setup and self-maintenance, small VPS; deep reasoning, whole-project long code and video work still lose to frontier models</td><td>Ready instantly and strong at deep reasoning / multi-file / multimedia, but costs more, data lives in the cloud, and no automated cron/shell on your machine</td><td>Ready instantly and strong at deep reasoning / multi-file / multimedia, but costs more, data lives in the cloud, and no automated cron/shell on your machine</td></tr>
+<tr><td><b>Trade-offs</b></td><td>Needs setup and self-maintenance, small VPS; deep reasoning, whole-project long code and video work still lose to frontier models</td><td>Ready instantly and strong at long-form writing, long documents and deep coding, but costs more, data lives in the cloud, and no automated cron/shell on your machine</td><td>Ready instantly and strong at multimodal work (images / audio / video) plus Codex, but costs more, data lives in the cloud, and no automated cron/shell on your machine</td></tr>
 </tbody>
 </table>
 <p class="muted"><a href="./">← Agent Ka — Hermes main page</a> · <a href="agentka_vs_bots.html">Agent Ka vs Chat Bot (Claude · ChatGPT · Grok · Muse)</a></p>
@@ -94,6 +103,7 @@ footer{border-top:1px solid var(--line);margin-top:38px;padding-top:14px;font-si
 
 <footer>
   Agent Ka — Hermes · personal agent on Hermes Agent · Created by Kamin Duangmala (คามิน ดวงมาลา) · comparison data is a general overview, not official vendor figures
+ · <a href="https://github.com/kazamakaden/agentka-hermes">GitHub</a>
 </footer>
 </main>
 <script>
@@ -105,7 +115,7 @@ function setLang(l){
   document.documentElement.lang = l;
   try{ localStorage.setItem('agentka_lang', l); }catch(e){}
 }
-try{ const s = localStorage.getItem('agentka_lang'); if(s==='en') setLang('en'); }catch(e){}
+try{ var q = new URLSearchParams(location.search).get('lang'); var s = q || localStorage.getItem('agentka_lang'); if (s==='en') setLang('en'); }catch(e){}
 </script>
 </body>
 </html>
