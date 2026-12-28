@@ -124,6 +124,19 @@ def gateway_health():
     return "gateway ผิดปกติ: " + "; ".join(bad[:5])
 
 
+def disk_health():
+    """ดิสก์เหลือ < 12% → เตือน (รวมถึง /root/.hermes ที่ disk_guard ครอบแล้ว)"""
+    try:
+        s = os.statvfs("/root/.hermes" if pathlib.Path("/root/.hermes").is_dir() else "/")
+        tot = s.f_blocks * s.f_frsize / 2**30
+        free = s.f_bavail * s.f_frsize / 2**30
+    except OSError:
+        return ""
+    if tot and free / tot < 0.12:
+        return f"ดิสก์ใกล้เต็ม: เหลือ {free:.1f}G/{tot:.0f}G ({free / tot * 100:.0f}%)"
+    return ""
+
+
 def memory_health():
     """MEMORY.md (>=96% ของ 2200) / USER.md (>=96% ของ 1375) ใกล้เพดาน → เตือน"""
     import glob as _glob
@@ -348,6 +361,9 @@ def main():
     mh = memory_health()
     if mh:
         out = (out + "\n" if out else "") + mh
+    dh = disk_health()
+    if dh:
+        out = (out + "\n" if out else "") + dh
     if TEST and not out:
         out = "TEST: watchdog ปกติ (ทดสอบช่องทางแจ้งเตือน)"
     sig = hashlib.sha256(out.encode()).hexdigest()[:12]

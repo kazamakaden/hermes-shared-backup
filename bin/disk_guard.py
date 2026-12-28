@@ -61,6 +61,32 @@ def main():
         p = BASE / d
         if p.exists():
             print(f"  {d:9} {size_mb(p):8.1f} MB")
+    # /root/.hermes (sandboxes / cache / state.db)
+    hm = pathlib.Path("/root/.hermes")
+    if hm.is_dir():
+        for sub in ("sandboxes", "cache", "cache/web"):
+            p = hm / sub
+            if p.exists():
+                print(f"  hermes/{sub:12} {size_mb(p):8.1f} MB")
+        for f in ("state.db", "state.db-wal"):
+            p = hm / f
+            if p.exists():
+                print(f"  hermes/{f:12} {p.stat().st_size / 2**20:8.1f} MB")
+        cw = hm / "cache" / "web"
+        if cw.exists():
+            cutoff = time.time() - 14 * 86400
+            n, freed = 0, 0.0
+            for f in cw.rglob("*"):
+                if f.is_file() and f.stat().st_mtime < cutoff:
+                    sz = f.stat().st_size / 2**20
+                    if a.apply:
+                        try:
+                            f.unlink()
+                        except OSError:
+                            continue
+                    n += 1
+                    freed += sz
+            print(f"hermes cache/web เก่า >14 วัน: {'ลบแล้ว' if a.apply else 'จะลบ'} {n} ไฟล์ ({freed:.1f} MB)")
 
     for d, cap in (("logs", a.logs_mb), ("tmp", a.tmp_mb), ("research", a.research_mb)):
         n, freed = prune(BASE / d, cap, a.apply)
