@@ -57,3 +57,4 @@ A: ได้ เริ่มจาก VPS เล็ก 1 vCPU 2GB + เก็บ
 - พ.ย. 2026 เริ่ม Agent Ka + ทีม 11 ที่นั่ง + gate · 16 พ.ย. กฎ samba/FRONTEND
 - ธ.ค. 2026 เงิน realtime, Syncthing, FTS5, memory.db, backup AES, Bot-to-Bot v2, slip OCR, voice, tasks.db
 - 22 ธ.ค. 2026 เปิดเว็บ Agent Ka — Hermes (TH/EN) + GitHub Pages + GSC + IndexNow + หน้าเทียบ 3 ตัว
+- 27–28 ธ.ค. 2026 ปลั๊กอิน lang-guard · watchdog ครบขึ้น (env/gateway/memory/disk/autogit/backup) · backup 18 DB 1,394 ไฟล์ · yolo-guard ให้ LINE (mom) · fallback_providers · autogit กลับมา · roster_kit/roster_pdf, slide_study, allowance_pacer, discord_bridge, deadline_watch, money_tag, udon_env_watch, voice_brief, self_retro, check_lang, file_index xlsx/docx, cron_noagent 7 งาน 0 token

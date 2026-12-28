@@ -45,6 +45,17 @@ footer{border-top:1px solid var(--line);margin-top:38px;padding-top:14px;font-si
 <p class="muted"><a href="./">← Agent Ka — Hermes</a></p>
 
 <div id="th">
+<h2>v0.7 — 28 ธ.ค. 2026</h2>
+<div class="box"><ul>
+  <li>เพิ่มปลั๊กอิน <b>lang-guard</b>: ตรวจข้อความตอบทุกครั้งก่อนส่ง ถ้ามีอักษรจีน/ญี่ปุ่น/เกาหลี/รัสเซีย/อาหรับหลุดปน จะแก้เป็นไทยล้วนอัตโนมัติผ่าน Groq model <code>openai/gpt-oss-120b</code> + สำรองด้วยการตัดอักษร (ข้าม code block, คง newline)</li>
+  <li><b>watchdog ครอบคลุมขึ้น</b>: เช็ค env ของ Hermes (import deps), สถานะ gateway/adapter (<code>needs_attention</code>/pid), memory ใกล้เต็ม (MEMORY/USER ≥96%), ดิสก์ต่ำ 12%, autogit ค้าง/ถูกบล็อก, backup ไม่มี kept เกิน 26 ชม., cron ขาดกำหนด</li>
+  <li><b>backup ครบขึ้น</b>: เพิ่ม plugins · agent-hooks · skills · SOUL.md · AGENTS.md · auth.json · gaccounts · profiles (mom·coder·reviewer·writer) · <code>crontab -l</code> · แก้ absolute symlink · restore test ตรวจไฟล์สำคัญผ่าน <b>18 DB / 1,394 ไฟล์</b></li>
+  <li><b>ความปลอดภัย</b>: กฎ yolo-guard ใหม่ <code>hermes-venv-mutate</code> กัน pip/uv ทับ env · เปิด yolo-guard + lang-guard ให้โปรไฟล์ LINE (mom) และ symlink ปลั๊กอินให้ทุกโปรไฟล์ · ตัด <code>command_allowlist</code> อันตราย 2 รายการ · เปลี่ยน <code>/shared</code> เป็น read-only ในโปรไฟล์ที่ไม่ได้ใช้เขียน</li>
+  <li><b>fallback</b>: เพิ่ม <code>fallback_providers</code> (Groq · DeepSeek) ให้ main/mom/coder/reviewer/writer · แก้ provider ที่ใช้คีย์สลับกัน · ลบคีย์ Groq ที่หมดอายุ (401) ออกจาก .env</li>
+  <li><b>autogit</b> กลับมาทำงาน (แก้ false positive ชื่อไฟล์ cookies) + แจ้ง Discord เมื่อ blocked/commit ล้ม/push ล้ม</li>
+  <li>งานอัตโนมัติ/เครื่องมือใหม่ 27–28 ธ.ค.: <b>roster_kit · roster_pdf</b> (ใบรายชื่อจาก master xlsx) · <b>slide_study</b> (cheatsheet → การ์ด) · <b>allowance_pacer</b> · <b>discord_bridge</b> (done/bill/note/tag/find) · <b>deadline_watch</b> · <b>money_tag</b> · <b>udon_env_watch</b> · <b>voice_brief</b> (เสียงไทย) · <b>self_retro</b> (รายงานสัปดาห์ + สแกนภาษาหลุด) · <b>check_lang</b> · file_index รองรับ xlsx/xls/docx · cron_noagent (7 งานไม่ใช้ token LLM)</li>
+  <li><b>เหตุขัดข้องและบทเรียน</b>: <code>uv pip install</code> ไปทับ env ของ Hermes ทำให้ googleapiclient/yaml/requests หาย → Google Drive backup ล้ม 1 วัน → ซ่อมด้วย <code>hermes pm repair</code> + ให้ g.sh อ่าน python จาก facts.json + เพิ่มกฎกันซ้ำ</li>
+</ul></div>
 <h2>v0.6 — 23 ธ.ค. 2026</h2>
 <div class="box"><ul>
   <li>ต้นทุนต่อเดือนรวม <b>ค่าบริการทั้งหมด</b>: VPS 3.00 + SambaNova 5.00 + Google AI Pro (student) 6.00 + DeepSeek ตามใช้จริง</li>
@@ -96,6 +107,17 @@ Eval suite    : 18/18 passed</pre>
 </div>
 
 <div id="en" style="display:none">
+<h2>v0.7 — 28 Dec 2026</h2>
+<div class="box"><ul>
+  <li>Added the <b>lang-guard</b> plugin: every final reply is checked before delivery — any Chinese/Japanese/Korean/Cyrillic/Arabic characters are rewritten to Thai-only automatically via Groq model <code>openai/gpt-oss-120b</code>, with a strip fallback (skips code blocks, keeps newlines)</li>
+  <li><b>Watchdog covers more</b>: Hermes env imports, gateway/adapter state (<code>needs_attention</code>/pid), memory near limit (MEMORY/USER ≥96%), disk below 12%, autogit stuck/blocked, no successful backup for 26h, missed cron schedules</li>
+  <li><b>Backups are more complete</b>: plugins · agent-hooks · skills · SOUL.md · AGENTS.md · auth.json · gaccounts · profiles (mom·coder·reviewer·writer) · <code>crontab -l</code> · fixed absolute symlink handling · restore test verifies key files: <b>18 DB / 1,394 files</b></li>
+  <li><b>Security</b>: new yolo-guard rule <code>hermes-venv-mutate</code> blocks pip/uv from overwriting the Hermes env · yolo-guard + lang-guard enabled for the LINE profile (mom) and plugin symlinks per profile · removed 2 dangerous <code>command_allowlist</code> entries · <code>/shared</code> mounted read-only in profiles that don't need writes</li>
+  <li><b>Fallbacks</b>: <code>fallback_providers</code> (Groq · DeepSeek) for main/mom/coder/reviewer/writer · fixed a provider/key mismatch · removed expired Groq keys (401) from .env</li>
+  <li><b>autogit</b> is working again (fixed the cookies filename false positive) and notifies Discord when blocked / commit fails / push fails</li>
+  <li>New automations/tools (27–28 Dec): <b>roster_kit · roster_pdf</b> (sign-in sheets from the master xlsx) · <b>slide_study</b> (cheatsheet → cards) · <b>allowance_pacer</b> · <b>discord_bridge</b> (done/bill/note/tag/find) · <b>deadline_watch</b> · <b>money_tag</b> · <b>udon_env_watch</b> · <b>voice_brief</b> (Thai voice) · <b>self_retro</b> (weekly retro + language-leak scan) · <b>check_lang</b> · file_index now reads xlsx/xls/docx · cron_noagent (7 jobs with zero LLM tokens)</li>
+  <li><b>Incident &amp; lesson</b>: a <code>uv pip install</code> overwrote Hermes's Python env (googleapiclient/yaml/requests vanished) → Drive backup failed for a day → fixed with <code>hermes pm repair</code> + g.sh resolving python from facts.json + a guard rule to prevent recurrence</li>
+</ul></div>
 <h2>v0.6 — 23 Dec 2026</h2>
 <div class="box"><ul>
   <li>Monthly cost now includes <b>all paid services</b>: VPS 3.00 + SambaNova 5.00 + Google AI Pro (student) 6.00 + DeepSeek actual</li>
