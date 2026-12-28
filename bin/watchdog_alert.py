@@ -109,7 +109,12 @@ def gateway_health():
         return f"gateway_state อ่านไม่ได้ ({type(e).__name__})"
     bad = []
     gs = d.get("gateway_state")
-    if gs and gs != "running":
+    if gs == "running":
+        try:
+            os.kill(int(d.get("pid") or 0), 0)
+        except OSError:
+            bad.append(f"pid {d.get('pid')} ตายแล้วแต่ state ยัง running")
+    elif gs:
         bad.append(f"state={gs}")
     for name, st in (d.get("platforms") or {}).items():
         if isinstance(st, dict) and st.get("needs_attention"):
@@ -120,22 +125,22 @@ def gateway_health():
 
 
 def memory_health():
-    """MEMORY.md/USER.md ใกล้เพดาน (>= 96% ของ 2200) → เตือน (เพิ่มความจำจะไม่ติด)"""
+    """MEMORY.md (>=96% ของ 2200) / USER.md (>=96% ของ 1375) ใกล้เพดาน → เตือน"""
     import glob as _glob
-    LIM = 2200
-    thr = 0.96 * LIM
-    files = [("main", pathlib.Path("/root/.hermes/memories/MEMORY.md")),
-             ("main", pathlib.Path("/root/.hermes/memories/USER.md"))]
+    groups = [("main", pathlib.Path("/root/.hermes/memories/MEMORY.md"), 2200),
+              ("main", pathlib.Path("/root/.hermes/memories/USER.md"), 1375)]
     for f in _glob.glob("/root/.hermes/profiles/*/memories/MEMORY.md"):
-        files.append((pathlib.Path(f).parent.parent.name, pathlib.Path(f)))
+        groups.append((pathlib.Path(f).parent.parent.name, pathlib.Path(f), 2200))
+    for f in _glob.glob("/root/.hermes/profiles/*/memories/USER.md"):
+        groups.append((pathlib.Path(f).parent.parent.name, pathlib.Path(f), 1375))
     bad = []
-    for name, f in files:
+    for name, f, lim in groups:
         try:
             n = len(f.read_text(encoding="utf-8", errors="replace"))
         except OSError:
             continue
-        if n >= thr:
-            bad.append(f"{name}/{f.name} {n}/{LIM}")
+        if n >= 0.96 * lim:
+            bad.append(f"{name}/{f.name} {n}/{lim}")
     if not bad:
         return ""
     return "memory ใกล้เต็ม: " + ", ".join(bad[:6])

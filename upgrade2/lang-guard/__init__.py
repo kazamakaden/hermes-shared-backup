@@ -85,15 +85,23 @@ def _strip_foreign(text: str) -> str:
 
 
 def _fix_block(block: str) -> str:
-    """แก้ข้อความส่วนหนึ่ง: ลอง groq → ตรวจความยาว/ภาษาอีกครั้ง → fallback ตัดอักษร"""
+    """แก้ข้อความส่วนหนึ่ง: ลอง groq → ตรวจความยาว/ภาษาอีกครั้ง → fallback ตัดอักษร
+    คง newline ท้ายบล็อกไว้เสมอ (กันบรรทัดถัดไปติดกันจน markdown พัง)"""
+    trail = ""
+    core = block
+    while core and core[-1] in "\r\n":
+        trail = core[-1] + trail
+        core = core[:-1]
+    if not core:
+        return trail
     try:
-        fixed = _groq_fix(block)
+        fixed = _groq_fix(core).strip()
     except Exception:
         fixed = ""
-    ok = fixed and not _has_foreign(fixed) and len(fixed) >= len(block) * 0.6
-    if ok:
-        return fixed
-    return _strip_foreign(block)
+    ok = fixed and not _has_foreign(fixed) and len(fixed) >= len(core) * 0.6
+    if not ok:
+        fixed = _strip_foreign(core).rstrip()
+    return fixed + trail
 
 
 def _on_transform(response_text: str = "", **_: object):

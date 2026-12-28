@@ -1,0 +1,6 @@
+name: yolo-guard
+version: "1.0.0"
+description: "Deny-list guard for YOLO/no-approval mode: blocks destructive shell commands, ssh-to-host, credential writes and config edits before the tool runs. Rules live in rules.json so they can be tuned without code changes."
+author: "Agent Ka"
+provides_hooks:
+  - pre_tool_call

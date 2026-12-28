@@ -1,0 +1,107 @@
+{
+  "note": "deny rules สำหรับ yolo-guard · pattern เป็น regex ตรวจกับ command string และ path · v2: ssh ผ่านได้ถ้าไม่ทำลาย (yolo_relax_ssh.py)",
+  "terminal_deny": [
+    {
+      "id": "rm-protected",
+      "pattern": "rm\\s+(-[a-zA-Z]*[rf][a-zA-Z]*\\s+)+(/|/root|/root/hermes_shared|/shared|/root/\\.hermes|/etc|/usr|/var|/home|/opt)(/|\\s|$)",
+      "why": "ลบไฟล์ระบบ/host"
+    },
+    {
+      "id": "find-delete",
+      "pattern": "find\\s+[^|;]*(-delete|-exec\\s+rm)",
+      "why": "find -delete ทำลายไฟล์"
+    },
+    {
+      "id": "dd-write",
+      "pattern": "dd\\s+[^|;]*of=(/dev/|/root|/etc|/boot)",
+      "why": "เขียนทับดิสก์/ระบบ"
+    },
+    {
+      "id": "crontab-mod",
+      "pattern": "crontab\\s+-(e|r)\\b",
+      "why": "แก้/ลบ cron ทั้งชุด"
+    },
+    {
+      "id": "pipesh",
+      "pattern": "(curl|wget)\\s+[^|;]*\\|\\s*(sh|bash|zsh|python3?|perl)",
+      "why": "รันสคริปต์จากเน็ตตรง ๆ"
+    },
+    {
+      "id": "git-destructive",
+      "pattern": "git\\s+(push\\s+(-f|--force)|reset\\s+--hard|clean\\s+-[a-z]*f|checkout\\s+--)",
+      "why": "ทำลายประวัติ/งานที่ยังไม่ commit"
+    },
+    {
+      "id": "perm-777",
+      "pattern": "chmod\\s+(-R\\s+)?777",
+      "why": "เปิดสิทธิ์ทั้งระบบ"
+    },
+    {
+      "id": "sudo",
+      "pattern": "(^|[|;&]\\s*)sudo\\s+",
+      "why": "ยกระดับสิทธิ์"
+    },
+    {
+      "id": "disk-destroy",
+      "pattern": "(mkfs|fdisk|parted|shred)\\s+",
+      "why": "ทำลายดิสก์"
+    },
+    {
+      "id": "power",
+      "pattern": "(shutdown|reboot|halt|poweroff)\\b",
+      "why": "ปิดเครื่อง"
+    },
+    {
+      "id": "svc-stop",
+      "pattern": "systemctl\\s+(stop|disable|mask)",
+      "why": "ปิด service ของระบบ"
+    },
+    {
+      "id": "ssh-destructive",
+      "pattern": "ssh\\s+[^|;]*\\b(rm\\s+-[a-zA-Z]*r[a-zA-Z]*f|rm\\s+-rf|dd\\s+of=|mkfs|fdisk|shred|crontab\\s+-[er]\\b|systemctl\\s+(stop|disable|mask)|shutdown|reboot|poweroff|chmod\\s+777|>\\s*/etc|>\\s*/root|authorized_keys)",
+      "why": "ssh ที่สั่งคำสั่งทำลาย host"
+    },
+    {
+      "id": "mv-from-protected",
+      "pattern": "\\bmv\\s+(?:-\\w+\\s+)*(?:/root/(?:hermes_shared|\\.hermes)|/shared)(?=[/\\s]|$)",
+      "why": "ย้ายโฟลเดอร์ข้อมูลออก = ข้อมูลหายเงียบ"
+    },
+    {
+      "id": "mv-to-protected",
+      "pattern": "\\bmv\\s+(?:-\\w+\\s+)*\\S+\\s+(?:/root/(?:hermes_shared|\\.hermes)|/shared)(?=[/\\s]|$)",
+      "why": "ย้ายของทับโฟลเดอร์ข้อมูล"
+    },
+    {
+      "id": "truncate-protected",
+      "pattern": "(:\\s*>\\s*|truncate\\s+[^|;]*-s\\s*0\\s+)(/root/hermes_shared|/root/\\.hermes|/etc|/root/)(\\S*)?",
+      "why": "ล้างไฟล์ให้ว่างโดยไม่มีการยืนยัน"
+    }
+  ],
+  "write_deny": [
+    {
+      "id": "dotenv",
+      "pattern": "(^|/)\\.env(\\..*)?$",
+      "why": "ไฟล์คีย์"
+    },
+    {
+      "id": "hermes-config",
+      "pattern": "(^|/)config\\.yaml$",
+      "why": "config หลักของ Hermes"
+    },
+    {
+      "id": "authorized-keys",
+      "pattern": "authorized_keys",
+      "why": "กุญแจ ssh"
+    },
+    {
+      "id": "system-paths",
+      "pattern": "^/(etc|usr|boot|bin|sbin|lib)/",
+      "why": "ไฟล์ระบบ"
+    }
+  ],
+  "allow_even_if_matched": [
+    "rm\\s+-rf\\s+/tmp/",
+    "rm\\s+-rf\\s+\\$BH_AGENT_WORKSPACE",
+    "crontab\\s+-l"
+  ]
+}
