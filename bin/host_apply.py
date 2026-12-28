@@ -73,6 +73,10 @@ EXTRA_RULES = [
     {"id": "script-heredoc-delete",
      "pattern": r"\b(?:bash|sh|zsh)\b[^|;]*(?:rm\s+-|shred|unlink)[^|;]*(?:/root/(?:hermes_shared|\.hermes)|/shared|/etc)",
      "why": "shell ใน shell สั่งลบไฟล์ข้อมูล"},
+    # --- รอบ 28/12/2026: กัน pip/uv เขียนทับ env ของ Hermes ---
+    {"id": "hermes-venv-mutate",
+     "pattern": r"\b(?:uv\s+pip|pip3?|python3?\s+-m\s+pip)\b[^|;]*\b(?:install|uninstall|sync)\b[^|;]*(?:/root/\.hermes|hermes-agent|hermes_shared)",
+     "why": "pip/uv เขียนทับ venv ของ Hermes (ทำ googleapiclient/yaml/requests หาย)"},
 ]
 
 

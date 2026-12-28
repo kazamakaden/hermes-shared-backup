@@ -7,8 +7,14 @@ SH = pathlib.Path("/root/hermes_shared") if pathlib.Path("/root/hermes_shared/bi
 DB = SH / "growth" / "money.db"
 ENVF = pathlib.Path("/root/.hermes/.env")
 TZ = timezone(timedelta(hours=7))
-CH = os.environ.get("MONEY_CHANNEL", "1570363192813821992")
+CH = os.environ.get("MONEY_CHANNEL", "1570362780207554590")
 DRY = "--dry" in sys.argv
+EXCLUDE = []
+try:
+    import json as _j
+    EXCLUDE = _j.loads((SH / "growth" / "budget.json").read_text()).get("exclude_note") or []
+except Exception:
+    pass
 CATS = [("-food", ["กาแฟ", "อเมซอน", "อาหาร", "ข้าว", "ร้าน", "ชา", "milk"]),
         ("-transfer", ["คามิน", "โอน"]),
         ("-bills", ["ค่าไฟ", "ค่าน้ำ", "เน็ต", "เช่า", "บิล", "bill"]),
@@ -39,8 +45,10 @@ def main():
     t_35 = t_end - 35 * 86400
     cur, prev = {}, {}
     for ts, amt, note in c.execute("SELECT ts,amount,note FROM txns WHERE direction='out' AND ts>=?", (t_7,)):
+        if any(k in (note or "") for k in EXCLUDE): continue
         k = cat(note); cur[k] = cur.get(k, 0) + amt
     for ts, amt, note in c.execute("SELECT ts,amount,note FROM txns WHERE direction='out' AND ts>=? AND ts<?", (t_35, t_7)):
+        if any(k in (note or "") for k in EXCLUDE): continue
         k = cat(note); prev[k] = prev.get(k, 0) + amt
     lines = [f"📅 **สรุปสัปดาห์** {now.strftime('%d/%m')} (7 วัน)"]
     total = sum(cur.values())

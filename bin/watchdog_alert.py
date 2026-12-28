@@ -45,10 +45,255 @@ def post(msg):
     return (r.stdout or r.stderr).strip()[:200]
 
 
+def cron_health():
+    """ตรวจ Hermes cron jobs: ส่งไม่ถึง/รันพลาด/ค้างคิว → คืนข้อความเตือน (ว่าง = ปกติ)"""
+    import datetime as _dt
+    p = pathlib.Path("/root/.hermes/cron/jobs.json")
+    if not p.is_file():
+        return ""
+    try:
+        raw = json.loads(p.read_text(encoding="utf-8"))
+    except Exception as e:                                        # noqa: BLE001
+        return f"hermes cron: อ่าน jobs.json ไม่ได้ ({type(e).__name__})"
+    jobs = raw.get("jobs", []) if isinstance(raw, dict) else raw
+    now = _dt.datetime.now(_dt.timezone.utc)
+    bad = []
+    for j in jobs if isinstance(jobs, list) else []:
+        if not isinstance(j, dict) or not j.get("enabled", True):
+            continue
+        st = j.get("last_status")
+        if st and st != "ok":
+            lr = str(j.get("last_run_at") or "")[:19]
+            try:
+                age_h = (now - _dt.datetime.fromisoformat(lr).replace(tzinfo=_dt.timezone.utc)).total_seconds() / 3600
+            except Exception:
+                age_h = 0
+            if age_h <= 72:
+                err = str(j.get("last_delivery_error") or j.get("last_error") or j.get("last_fire_error") or "")[:90]
+                bad.append(f"{j.get('name')} ({j.get('job_id') or j.get('id')}): {st} — {err}")
+    if not bad:
+        return ""
+    return "hermes cron ผิดปกติ:\n" + "\n".join("  • " + b for b in bad[:6])
+
+
+def backup_health():
+    """log backup ล่าสุด: ถ้าล้มเหลวหลังสำเร็จครั้งสุดท้าย หรือไม่มี kept สำเร็จเกิน 26 ชม. → เตือน"""
+    import re as _re
+    p = SH / "logs" / "backup.log"
+    try:
+        lines = p.read_text(encoding="utf-8", errors="replace").splitlines()[-300:]
+        mtime = p.stat().st_mtime
+    except OSError:
+        return ""
+    ok_idx = [i for i, l in enumerate(lines) if l.startswith("kept ") and not l.startswith("kept 0 ")]
+    last_ok = max(ok_idx or [-1])
+    fails = [l for l in lines[last_ok + 1:]
+             if "BACKUP FAILED" in l or _re.match(r"^upload: [1-9]", l) or l.startswith("kept 0 ")
+             or "Traceback" in l or l.startswith("SystemExit")]
+    if fails:
+        return "backup ล้มเหลว: " + fails[-1][:160]
+    age_h = (time.time() - mtime) / 3600
+    if age_h > 26:
+        return f"backup ไม่มีบันทึกใหม่มา {age_h:.0f} ชม. (คาดว่าควรมีทุกคืน) — ตรวจ cron backup_nightly"
+    return ""
+
+
+def autogit_health():
+    """autogit: บรรทัดล่าสุด BLOCKED/ล้ม → เตือน · มีไฟล์เปลี่ยนแต่ commit เก่าเกิน 36 ชม. → เตือน"""
+    p = SH / "logs" / "autogit.log"
+    if p.is_file():
+        try:
+            lines = [l.strip() for l in p.read_text(encoding="utf-8", errors="replace").splitlines() if l.strip()]
+        except OSError:
+            lines = []
+        if lines and (lines[-1].startswith("BLOCKED") or "fail" in lines[-1].lower()):
+            return "autogit ถูกบล็อก/ล้ม: " + lines[-1][:150]
+    try:
+        last = subprocess.run(["git", "-C", str(SH), "log", "-1", "--format=%ct"],
+                              capture_output=True, text=True, timeout=20).stdout.strip()
+        st = subprocess.run(["git", "-C", str(SH), "status", "--porcelain"],
+                            capture_output=True, text=True, timeout=30).stdout.strip()
+        age_h = (time.time() - float(last)) / 3600 if last else 0
+    except Exception:
+        return ""
+    if st and age_h > 36:
+        return f"autogit: มีไฟล์เปลี่ยนแต่ commit ล่าสุด {age_h:.0f} ชม.ก่อน — ตรวจ logs/autogit.log"
+    return ""
+
+
+def runtime_health():
+    """เช็ค env ที่ Hermes ใช้จริง (facts.json → venv): deps สำคัญ import ได้ไหม"""
+    import glob as _glob
+    facts = sorted(_glob.glob("/root/.hermes/installs/*/facts.json"), key=os.path.getmtime)
+    if not facts:
+        return ""
+    try:
+        d = json.loads(pathlib.Path(facts[-1]).read_text(encoding="utf-8"))
+        py = pathlib.Path(d["packages"]["venv"]["environment"]) / "bin" / "python"
+    except Exception as e:                                        # noqa: BLE001
+        return f"Hermes env: อ่าน facts.json ไม่ได้ ({type(e).__name__})"
+    if not py.exists():
+        return f"Hermes env: ไม่พบ python ที่ {py}"
+    code = "import googleapiclient, requests, ruamel.yaml, edge_tts"
+    p = subprocess.run([str(py), "-c", code], capture_output=True, text=True, timeout=60)
+    if p.returncode != 0:
+        err = ((p.stderr or "").strip().splitlines() or ["?"])[-1]
+        return "Hermes env: import ไม่ผ่าน — " + err[:140]
+    return ""
+
+
+def cron_host_absence():
+    """alert on absence สำหรับ Linux crontab (host) — เช็คไฟล์ log ที่บรรทัด cron เขียนว่า >> path"""
+    import datetime as _dt
+    import re as _re
+    try:
+        out = subprocess.run(["crontab", "-l"], capture_output=True, text=True, timeout=15).stdout
+    except Exception:
+        return ""
+    now = _dt.datetime.now().timestamp()
+    bad = []
+    for line in out.splitlines():
+        s = line.strip()
+        if not s or s.startswith("#"):
+            continue
+        m = _re.match(r"^([\d*/,\-]+)\s+([\d*/,\-]+)\s+([\d*/,\-]+)\s+([\d*/,\-]+)\s+([\d*/,\-]+)\s+(.*)$", s)
+        if not m:
+            continue
+        mi, hr, dom, mon, dow, cmd = m.groups()
+        lp = _re.search(r">>\s*(\S+\.log)", cmd)
+        if not lp:
+            continue
+        path = pathlib.Path(lp.group(1))
+        try:
+            age = now - path.stat().st_mtime
+        except OSError:
+            continue
+        if dom != "*":
+            w = 35 * 86400
+        elif dow != "*":
+            w = 8 * 86400
+        elif mi.startswith("*/"):
+            w = int(mi[2:]) * 60 * 3
+        elif hr.startswith("*/"):
+            w = int(hr[2:]) * 3600 * 3
+        else:
+            w = 26 * 3600
+        if age > w:
+            bad.append(f"{path.name}: ไม่อัปเดตมา {age / 3600:.0f} ชม. (คาด ≤ {w / 3600:.0f} ชม.)")
+    if not bad:
+        return ""
+    return "crontab host ไม่อัปเดต:\n" + "\n".join("  • " + b for b in bad[:6])
+
+
+def _expected_window(e):
+    """อายุสูงสุดที่ยอมให้ last_run เก่าได้ (วินาที) ตาม schedule · None = ไม่ตรวจ"""
+    k = e.get("kind") if isinstance(e, dict) else None
+    if k == "interval":
+        try:
+            return float(e.get("minutes", 60)) * 60 * 2.5
+        except Exception:
+            return None
+    if k != "cron":
+        return None
+    parts = str(e.get("expr") or "").split()
+    if len(parts) != 5:
+        return None
+    dom, dow = parts[2], parts[4]
+    if dom.startswith("*/"):
+        try:
+            return (int(dom[2:]) + 1) * 86400
+        except Exception:
+            return None
+    if dom != "*":
+        return 35 * 86400
+    if dow != "*":
+        return 8 * 86400
+    return 26 * 3600
+
+
+def cron_absence():
+    """alert on absence — job ที่ enabled แต่ last_run เก่ากว่าที่ควร = แจ้ง"""
+    import datetime as _dt
+    p = pathlib.Path("/root/.hermes/cron/jobs.json")
+    if not p.is_file():
+        return ""
+    try:
+        raw = json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        return ""
+    jobs = raw.get("jobs", []) if isinstance(raw, dict) else raw
+    now = _dt.datetime.now(_dt.timezone.utc)
+    bad = []
+    for j in jobs if isinstance(jobs, list) else []:
+        if not isinstance(j, dict) or not j.get("enabled", True):
+            continue
+        w = _expected_window(j.get("schedule") or {})
+        lr = j.get("last_run_at")
+        if not w or not lr:
+            continue
+        try:
+            t = _dt.datetime.fromisoformat(str(lr))
+            if t.tzinfo is None:
+                t = t.replace(tzinfo=_dt.timezone.utc)
+            age = (now - t).total_seconds()
+        except Exception:
+            continue
+        if age > w:
+            bad.append(f"{j.get('name')} ({j.get('job_id') or j.get('id')}): ไม่รันมา {age / 3600:.0f} ชม. (คาด ≤ {w / 3600:.0f} ชม.)")
+    if not bad:
+        return ""
+    return "hermes cron ไม่ทำงานตามกำหนด:\n" + "\n".join("  • " + b for b in bad[:6])
+
+
+def notes_fresh():
+    """freshness — notes.md ที่เก่าเกิน 30 วัน ควร archive"""
+    import datetime as _dt
+    import re as _re
+    p = SH / "notes.md"
+    try:
+        lines = [l for l in p.read_text(encoding="utf-8", errors="replace").splitlines() if l.strip()]
+    except OSError:
+        return ""
+    now = _dt.datetime.now(_dt.timezone.utc)
+    old = 0
+    for l in lines:
+        m = _re.search(r"\[(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})\]", l)
+        if not m:
+            continue
+        try:
+            t = _dt.datetime.strptime(m.group(1) + " " + m.group(2), "%Y-%m-%d %H:%M").replace(tzinfo=_dt.timezone.utc)
+        except ValueError:
+            continue
+        if (now - t).days > 30:
+            old += 1
+    return f"notes.md มี {old} รายการเก่าเกิน 30 วัน — ควร archive" if old else ""
+
+
 def main():
     p = subprocess.run([sys.executable, str(SH / "bin" / "guard_watchdog.py")],
                        capture_output=True, text=True)
     out = (p.stdout or "").strip()
+    ch = cron_health()
+    if ch:
+        out = (out + "\n" if out else "") + ch
+    ab = cron_absence()
+    if ab:
+        out = (out + "\n" if out else "") + ab
+    ha = cron_host_absence()
+    if ha:
+        out = (out + "\n" if out else "") + ha
+    nf = notes_fresh()
+    if nf:
+        out = (out + "\n" if out else "") + nf
+    bh = backup_health()
+    if bh:
+        out = (out + "\n" if out else "") + bh
+    rh = runtime_health()
+    if rh:
+        out = (out + "\n" if out else "") + rh
+    ag = autogit_health()
+    if ag:
+        out = (out + "\n" if out else "") + ag
     if TEST and not out:
         out = "TEST: watchdog ปกติ (ทดสอบช่องทางแจ้งเตือน)"
     sig = hashlib.sha256(out.encode()).hexdigest()[:12]

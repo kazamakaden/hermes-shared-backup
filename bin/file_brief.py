@@ -39,6 +39,12 @@ def main():
     files = g("drive", "search", "--raw-query", f'modifiedTime > "{since}"', "--max", "8")
     evs = g("calendar", "list", "--start", day0, "--end", day1, "--max", "8")
     mail = g("gmail", "search", "is:unread -category:promotions -category:social", "--max", "5")
+    # กัน brief ว่าง '? — ': ถ้า g() คืน _err แปลว่า token/เน็ตมีปัญหา → ไม่โพสต์ brief เปล่า ให้ exit 1 แทน
+    errs = [f"{nm}: {str(lst[0]['_err'])[:100]}" for nm, lst in (("drive", files), ("calendar", evs), ("gmail", mail))
+            if isinstance(lst, list) and lst and isinstance(lst[0], dict) and "_err" in lst[0]]
+    if errs:
+        print("BRIEF ERROR — Google ไม่ตอบ:", " | ".join(errs))
+        return 1
     L = [f"📌 **File/Task Briefing** [{ACC}] {now.strftime('%d/%m %H:%M')}"]
     L.append(f"📁 Drive แก้ล่าสุด {DAYS} วัน ({len(files)}):")
     L += [f"   • {f.get('name', '?')} — {str(f.get('modifiedTime', ''))[5:16].replace('T', ' ')}" for f in files[:8]]

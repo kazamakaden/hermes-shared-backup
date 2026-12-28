@@ -1,0 +1,6 @@
+name: lang-guard
+version: "1.0.0"
+description: "Detect replies that leaked CJK/Cyrillic/Arabic characters and rewrite them to Thai-only (Groq, free) before delivery; fallback strips the foreign characters."
+author: "Agent Ka"
+provides_hooks:
+  - transform_llm_output

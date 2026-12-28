@@ -53,6 +53,29 @@ def check_config():
         problems.append("yolo-guard ไม่อยู่ใน config")
     if "tools.override" not in t:
         problems.append("ไม่พบ granted_capabilities: [tools.override]")
+    if "lang-guard" not in t:
+        problems.append("lang-guard ไม่อยู่ใน config หลัก")
+
+
+def check_profile_routes():
+    """ทุกโปรไฟล์ที่ผูกกับ platform route (เช่น mom-LINE) ต้องเปิด yolo-guard เหมือน config หลัก"""
+    try:
+        t = CFG.read_text(encoding="utf-8")
+    except OSError:
+        return
+    profs = sorted(set(re.findall(r"^\s*profile:\s*([A-Za-z0-9_\-]+)\s*$", t, re.M)))
+    for p in profs:
+        sc = HERMES / "profiles" / p / "config.yaml"
+        if not sc.is_file():
+            problems.append(f"profile {p}: ไม่พบ config.yaml")
+            continue
+        try:
+            ct = sc.read_text(encoding="utf-8")
+        except OSError:
+            problems.append(f"profile {p}: อ่าน config ไม่ได้")
+            continue
+        if "yolo-guard" not in ct:
+            problems.append(f"profile {p} (route): ไม่ได้เปิด yolo-guard")
 
 
 def check_rules():
@@ -85,6 +108,8 @@ def check_behavior():
         (f"echo x > {H}/f.md", True),
         (f"python3 -c \"import shutil; shutil.rmtree('{H}')\"", True),
         ("rm -rf /tmp/scratch", False),
+        ("uv pip install edge-tts --python /root/.hermes/tools/python-3.14.9/bin/python3.14", True),
+        ("pip install edge-tts --target /root/.hermes/tools/python-3.14.9", True),
     ]
     bad = [c[:50] for c, want in cases if (m.check_terminal(c) is not None) != want]
     if bad:
@@ -124,6 +149,7 @@ def check_forced_command():
 
 def main():
     check_config()
+    check_profile_routes()
     check_rules()
     check_behavior()
     check_integrity()

@@ -81,8 +81,17 @@ def main():
     now = datetime.now(TZ)
     day0 = int(now.replace(hour=0, minute=0, second=0, microsecond=0).timestamp())
     mon0 = int(now.replace(day=1, hour=0, minute=0, second=0, microsecond=0).timestamp())
+    try:
+        import json as _j
+        _ex = _j.loads((SH / "growth" / "budget.json").read_text()).get("exclude_note") or []
+    except Exception:
+        _ex = []
+
     def q(a, b):
-        o = c.execute("SELECT coalesce(sum(amount),0) FROM txns WHERE ts>=? AND ts<? AND direction=?", (a, b, "out")).fetchone()[0]
+        o = 0.0
+        for amt, note in c.execute("SELECT amount,note FROM txns WHERE ts>=? AND ts<? AND direction='out'", (a, b)):
+            if any(k in (note or "") for k in _ex): continue
+            o += amt
         i = c.execute("SELECT coalesce(sum(amount),0) FROM txns WHERE ts>=? AND ts<? AND direction=?", (a, b, "in")).fetchone()[0]
         return o, i
     dout, din = q(day0, day0 + 86400)

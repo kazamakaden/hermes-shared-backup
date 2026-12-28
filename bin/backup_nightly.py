@@ -42,15 +42,35 @@ def main():
     dbs = sorted(p for p in (SH / "growth").glob("*.db") if p.name not in ("files.db",))
     other = [SH / "bin", SH / "out" / "CHECK5_REPORT.md", SH / ".notify_token",
              pathlib.Path("/root/.hermes/.env"), pathlib.Path("/root/.hermes/google_token.json"),
-             pathlib.Path("/root/.hermes/google_token_udontech.json")] + sorted(SH.glob("*.md"))
+             pathlib.Path("/root/.hermes/google_token_udontech.json"),
+             pathlib.Path("/root/.hermes/cron/jobs.json"), pathlib.Path("/root/.hermes/config.yaml"),
+             pathlib.Path("/root/.hermes/MEMORY.md"), pathlib.Path("/root/.hermes/USER.md"),
+             pathlib.Path("/root/.hermes/memories"),
+             pathlib.Path("/root/.hermes/gaccounts"),
+             pathlib.Path("/root/.hermes/plugins/yolo-guard"),
+             pathlib.Path("/root/.hermes/plugins/lang-guard"),
+             pathlib.Path("/root/.hermes/agent-hooks"),
+             pathlib.Path("/root/.hermes/profiles/mom/config.yaml"),
+             pathlib.Path("/root/.hermes/profiles/mom/SOUL.md"),
+             pathlib.Path("/root/.hermes/profiles/mom/memories"),
+             pathlib.Path("/root/.hermes/skills")] + sorted(SH.glob("*.md"))
     other = [p for p in other if p.exists()]
     stage = TMP / f"ka-bk-stage-{tag}"; stage.mkdir(parents=True, exist_ok=True)
+    # dump host crontab ลงชุดสำรอง (กู้เครื่องใหม่ได้ครบ)
+    try:
+        ct = subprocess.run(["crontab", "-l"], capture_output=True, text=True, timeout=15).stdout
+        (stage / "crontab.txt").write_text(ct, encoding="utf-8")
+    except Exception:
+        pass
     tar = TMP / f"ka-backup-{tag}.tar.gz"
     enc = TMP / f"ka-backup-{tag}.tar.gz.enc"
     try:
         with tarfile.open(tar, "w:gz") as tf:
             for p in other:
                 tf.add(str(p), arcname=str(p).lstrip("/"))
+            ctf = stage / "crontab.txt"
+            if ctf.exists():
+                tf.add(str(ctf), arcname="root/crontab.txt")
             for db in dbs:
                 snap = stage / db.name
                 sqlite_snapshot(db, snap)
@@ -69,9 +89,15 @@ def main():
             STATE.write_text(json.dumps({"folder_id": fid}))
         rc, res = gdrive("drive", "upload", str(enc), "--name", enc.name, "--parent", fid)
         print("upload:", rc, str(res)[:150])
+        if rc != 0 or (isinstance(res, dict) and "_err" in res):
+            print("BACKUP FAILED: upload ขึ้น Drive ไม่สำเร็จ — สำเนาออนไลน์ไม่อัปเดต")
+            return 1
         rc, res = gdrive("drive", "search", "ka-backup-")
         items = res if isinstance(res, list) else []
         items = sorted([x for x in items if str(x.get("name", "")).startswith("ka-backup-")], key=lambda x: x.get("name", ""))
+        if not any(enc.name in str(x.get("name", "")) for x in items):
+            print("BACKUP FAILED: อัปโหลดแล้วแต่ไม่พบไฟล์บน Drive")
+            return 1
         for it in (items[:-KEEP] if len(items) > KEEP else []):
             rc2, _ = gdrive("drive", "delete", it["id"]); print("pruned", it.get("name"), rc2)
         print(f"kept {min(len(items), KEEP)} backups on Drive")

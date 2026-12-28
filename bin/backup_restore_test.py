@@ -35,28 +35,42 @@ def notify(msg):
         pass
 
 
+def fail(msg):
+    print("FAIL:", msg)
+    if not DRY:
+        notify("❌ restore test FAIL: " + msg[:200])
+    return 1
+
+
 def main():
     import os
     rc, out, _ = ps("bash", G, "drive", "search", "ka-backup-")
     try: items = [x for x in json.loads(out) if str(x.get("name", "")).startswith("ka-backup-")]
     except Exception: items = []
     if not items:
-        print("FAIL: no backup found on Drive"); return 1
+        return fail("no backup found on Drive")
     latest = sorted(items, key=lambda x: x.get("name", ""))[-1]
     work = pathlib.Path(tempfile.mkdtemp(prefix="ka_restore_"))
     try:
         enc = work / "b.enc"
         rc, out, err = ps("bash", G, "drive", "download", latest["id"], "--output", str(enc))
-        if not enc.exists(): print("FAIL: download", out[:200], err[:200]); return 1
+        if not enc.exists(): return fail("download " + (out[:200] + err[:200]).strip())
         tar = work / "b.tar.gz"
         rc, out, err = ps("openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-pass", f"file:{PASSF}",
                           "-in", str(enc), "-out", str(tar))
-        if rc != 0: print("FAIL: decrypt", err[:200]); return 1
+        if rc != 0: return fail("decrypt " + err[:200])
         x = work / "x"; x.mkdir()
         with tarfile.open(tar) as tf:
             tf.extractall(x, filter="data")
         dbs = sorted(x.rglob("*.db"))
         bad = []
+        files = {str(q.relative_to(x)) for q in x.rglob("*")}
+        need = ["root/crontab.txt", "root/.hermes/plugins/yolo-guard", "root/.hermes/plugins/lang-guard",
+                "root/.hermes/profiles/mom/config.yaml", "root/.hermes/skills", "root/.hermes/gaccounts"]
+        missing = [n for n in need if not any(f == n or f.startswith(n + "/") for f in files)]
+        if missing:
+            print("ขาดไฟล์สำคัญ:", ", ".join(missing))
+            bad += ["missing:" + m.split("/")[-1] for m in missing]
         for db in dbs:
             c = sqlite3.connect(str(db))
             r = c.execute("PRAGMA integrity_check").fetchone()[0]
