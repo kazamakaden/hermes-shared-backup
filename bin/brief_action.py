@@ -2,6 +2,7 @@
 """brief_action.py — ตอบกลับ interactive morning brief (file_brief v2)
 usage: brief_action.py <id> done | <id> snooze 3h | <id> draft | check"""
 import json, os, pathlib, subprocess, sys, time
+sys.path[:] = [p for p in sys.path if os.path.realpath(p or ".") != os.path.dirname(os.path.realpath(__file__))]
 from datetime import datetime, timezone, timedelta
 
 SH = pathlib.Path("/root/hermes_shared") if pathlib.Path("/root/hermes_shared/bin").is_dir() else pathlib.Path("/shared")

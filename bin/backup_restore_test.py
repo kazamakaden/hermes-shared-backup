@@ -2,6 +2,7 @@
 """backup_restore_test.py — ทดสอบ restore backup ล่าสุดจาก Drive: ดาวน์โหลด -> ถอดรหัส -> แตก -> PRAGMA integrity_check
 usage: backup_restore_test.py [--dry]"""
 import json, os, pathlib, shutil, sqlite3, subprocess, sys, tarfile, tempfile, time
+sys.path[:] = [p for p in sys.path if os.path.realpath(p or ".") != os.path.dirname(os.path.realpath(__file__))]
 
 SH = pathlib.Path("/root/hermes_shared") if pathlib.Path("/root/hermes_shared/bin").is_dir() else pathlib.Path("/shared")
 G = str(SH / "bin" / "g.sh")

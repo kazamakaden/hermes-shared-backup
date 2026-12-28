@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """money_weekly.py — สรุปรายจ่ายสัปดาห์นี้เทียบเฉลี่ย 4 สัปดาห์ก่อน (แยกหมวดจาก note) + บิลใกล้ครบกำหนด → Discord"""
 import os, pathlib, sqlite3, sys, time
+sys.path[:] = [p for p in sys.path if os.path.realpath(p or ".") != os.path.dirname(os.path.realpath(__file__))]
 from datetime import datetime, timedelta, timezone
 
 SH = pathlib.Path("/root/hermes_shared") if pathlib.Path("/root/hermes_shared/bin").is_dir() else pathlib.Path("/shared")
