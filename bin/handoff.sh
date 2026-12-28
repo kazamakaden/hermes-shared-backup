@@ -43,7 +43,7 @@ case "$ENGINE" in
     # Groq free tier (OpenAI-compatible). ต้องมี GROQ_API_KEY ใน .env
     [ -n "${GROQ_API_KEY:-}" ] || { echo "GROQ_API_KEY missing (ฟรีที่ console.groq.com)" >&2; exit 4; }
     cd "$WORKDIR" || exit 2
-    MODEL="${GROQ_MODEL:-llama-3.3-70b-versatile}"
+    MODEL="${GROQ_MODEL:-openai/gpt-oss-120b}"
     BODY=$(python3 -c 'import json,sys; print(json.dumps({"model":sys.argv[1],"messages":[{"role":"user","content":sys.argv[2]}]}))' "$MODEL" "$(cat "$ORDER")")
     timeout "${GROQ_TIMEOUT:-180}" curl -sS --max-time 170 https://api.groq.com/openai/v1/chat/completions \
       -H "Authorization: Bearer $GROQ_API_KEY" -H "Content-Type: application/json" -d "$BODY" \

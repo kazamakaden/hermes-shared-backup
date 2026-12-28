@@ -38,7 +38,7 @@ def call_llm(prompt):
     if not key:
         return ""
     import requests
-    for model in ("llama-3.3-70b-versatile", "openai/gpt-oss-120b"):
+    for model in ("openai/gpt-oss-120b", "llama-3.3-70b-versatile"):
         try:
             resp = requests.post("https://api.groq.com/openai/v1/chat/completions",
                                  headers={"Authorization": "Bearer " + key},

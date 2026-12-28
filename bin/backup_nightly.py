@@ -53,7 +53,19 @@ def main():
              pathlib.Path("/root/.hermes/profiles/mom/config.yaml"),
              pathlib.Path("/root/.hermes/profiles/mom/SOUL.md"),
              pathlib.Path("/root/.hermes/profiles/mom/memories"),
-             pathlib.Path("/root/.hermes/skills")] + sorted(SH.glob("*.md"))
+             pathlib.Path("/root/.hermes/skills"),
+             pathlib.Path("/root/.hermes/SOUL.md"),
+             pathlib.Path("/root/.hermes/AGENTS.md"),
+             pathlib.Path("/root/.hermes/auth.json"),
+             pathlib.Path("/root/.hermes/profiles/coder/config.yaml"),
+             pathlib.Path("/root/.hermes/profiles/coder/SOUL.md"),
+             pathlib.Path("/root/.hermes/profiles/coder/memories"),
+             pathlib.Path("/root/.hermes/profiles/reviewer/config.yaml"),
+             pathlib.Path("/root/.hermes/profiles/reviewer/SOUL.md"),
+             pathlib.Path("/root/.hermes/profiles/reviewer/memories"),
+             pathlib.Path("/root/.hermes/profiles/writer/config.yaml"),
+             pathlib.Path("/root/.hermes/profiles/writer/SOUL.md"),
+             pathlib.Path("/root/.hermes/profiles/writer/memories")] + sorted(SH.glob("*.md"))
     other = [p for p in other if p.exists()]
     stage = TMP / f"ka-bk-stage-{tag}"; stage.mkdir(parents=True, exist_ok=True)
     # dump host crontab ลงชุดสำรอง (กู้เครื่องใหม่ได้ครบ)
@@ -65,7 +77,7 @@ def main():
     tar = TMP / f"ka-backup-{tag}.tar.gz"
     enc = TMP / f"ka-backup-{tag}.tar.gz.enc"
     try:
-        with tarfile.open(tar, "w:gz") as tf:
+        with tarfile.open(tar, "w:gz", dereference=True) as tf:
             for p in other:
                 tf.add(str(p), arcname=str(p).lstrip("/"))
             ctf = stage / "crontab.txt"

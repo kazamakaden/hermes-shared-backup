@@ -76,6 +76,10 @@ def check_profile_routes():
             continue
         if "yolo-guard" not in ct:
             problems.append(f"profile {p} (route): ไม่ได้เปิด yolo-guard")
+        pdir = HERMES / "profiles" / p / "plugins"
+        for name in ("yolo-guard", "lang-guard"):
+            if not (pdir / name).exists():
+                problems.append(f"profile {p}: ปลั๊กอิน {name} ไม่มีใน profile/plugins (Hermes จะไม่โหลด)")
 
 
 def check_rules():

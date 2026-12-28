@@ -66,7 +66,9 @@ def main():
         bad = []
         files = {str(q.relative_to(x)) for q in x.rglob("*")}
         need = ["root/crontab.txt", "root/.hermes/plugins/yolo-guard", "root/.hermes/plugins/lang-guard",
-                "root/.hermes/profiles/mom/config.yaml", "root/.hermes/skills", "root/.hermes/gaccounts"]
+                "root/.hermes/profiles/mom/config.yaml", "root/.hermes/skills", "root/.hermes/gaccounts",
+                "root/.hermes/SOUL.md", "root/.hermes/auth.json",
+                "root/.hermes/profiles/coder/config.yaml", "root/.hermes/profiles/writer/memories"]
         missing = [n for n in need if not any(f == n or f.startswith(n + "/") for f in files)]
         if missing:
             print("ขาดไฟล์สำคัญ:", ", ".join(missing))

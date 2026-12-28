@@ -98,6 +98,49 @@ def backup_health():
     return ""
 
 
+def gateway_health():
+    """สถานะ gateway/adapter จาก gateway_state.json (needs_attention / ไม่ได้ running)"""
+    p = pathlib.Path("/root/.hermes/gateway_state.json")
+    if not p.is_file():
+        return ""
+    try:
+        d = json.loads(p.read_text(encoding="utf-8"))
+    except Exception as e:                                        # noqa: BLE001
+        return f"gateway_state อ่านไม่ได้ ({type(e).__name__})"
+    bad = []
+    gs = d.get("gateway_state")
+    if gs and gs != "running":
+        bad.append(f"state={gs}")
+    for name, st in (d.get("platforms") or {}).items():
+        if isinstance(st, dict) and st.get("needs_attention"):
+            bad.append(f"{name}: {st.get('error_code') or st.get('error_message') or st.get('state')}")
+    if not bad:
+        return ""
+    return "gateway ผิดปกติ: " + "; ".join(bad[:5])
+
+
+def memory_health():
+    """MEMORY.md/USER.md ใกล้เพดาน (>= 96% ของ 2200) → เตือน (เพิ่มความจำจะไม่ติด)"""
+    import glob as _glob
+    LIM = 2200
+    thr = 0.96 * LIM
+    files = [("main", pathlib.Path("/root/.hermes/memories/MEMORY.md")),
+             ("main", pathlib.Path("/root/.hermes/memories/USER.md"))]
+    for f in _glob.glob("/root/.hermes/profiles/*/memories/MEMORY.md"):
+        files.append((pathlib.Path(f).parent.parent.name, pathlib.Path(f)))
+    bad = []
+    for name, f in files:
+        try:
+            n = len(f.read_text(encoding="utf-8", errors="replace"))
+        except OSError:
+            continue
+        if n >= thr:
+            bad.append(f"{name}/{f.name} {n}/{LIM}")
+    if not bad:
+        return ""
+    return "memory ใกล้เต็ม: " + ", ".join(bad[:6])
+
+
 def autogit_health():
     """autogit: บรรทัดล่าสุด BLOCKED/ล้ม → เตือน · มีไฟล์เปลี่ยนแต่ commit เก่าเกิน 36 ชม. → เตือน"""
     p = SH / "logs" / "autogit.log"
@@ -294,6 +337,12 @@ def main():
     ag = autogit_health()
     if ag:
         out = (out + "\n" if out else "") + ag
+    gw = gateway_health()
+    if gw:
+        out = (out + "\n" if out else "") + gw
+    mh = memory_health()
+    if mh:
+        out = (out + "\n" if out else "") + mh
     if TEST and not out:
         out = "TEST: watchdog ปกติ (ทดสอบช่องทางแจ้งเตือน)"
     sig = hashlib.sha256(out.encode()).hexdigest()[:12]
