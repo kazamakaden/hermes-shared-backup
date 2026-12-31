@@ -29,3 +29,4 @@
 {"ts": "2026-11-17 00:54", "slug": "grit-02", "searcher": "both", "writer": "cer", "cites": "17", "nums": "36", "status": "PASS", "note": "trim=13166chars"}
 {"ts": "2026-11-17 00:55", "slug": "grit-03", "searcher": "both", "writer": "cer", "cites": "18", "nums": "70", "status": "PASS", "note": "trim=13063chars"}
 {"ts": "2026-11-17 00:55", "slug": "grit-04", "searcher": "both", "writer": "cer", "cites": "18", "nums": "74", "status": "PASS", "note": "trim=13098chars"}
+{"ts": "2026-12-31 02:59", "slug": "svelte-vs-react", "searcher": "both", "writer": "cf", "cites": "39", "nums": "184", "status": "PASS", "note": "trim=13593chars"}

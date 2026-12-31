@@ -1,4 +1,5 @@
 # SHARED STATE — RESEARCHER ↔ WRITER (auto-generated, อย่าแก้มือ)
+- 2026-12-31 02:59 · svelte-vs-react · searcher=both · writer=cf · cites=39 · nums=184 · PASS · trim=13593chars
 - 2026-11-17 00:55 · grit-04 · searcher=both · writer=cer · cites=18 · nums=74 · PASS · trim=13098chars
 - 2026-11-17 00:55 · grit-03 · searcher=both · writer=cer · cites=18 · nums=70 · PASS · trim=13063chars
 - 2026-11-17 00:54 · grit-02 · searcher=both · writer=cer · cites=17 · nums=36 · PASS · trim=13166chars
@@ -18,4 +19,3 @@
 - 2026-11-16 23:31 · fallback-cf · searcher=both · writer=cf · cites=18 · nums=41 · PASS · trim=13238chars
 - 2026-11-16 23:31 · fallback-test · searcher=both · writer=cer · cites=18 · nums=41 · PASS · trim=13238chars
 - 2026-11-16 23:27 · smokeq-01 · searcher=both · writer=gemini · cites=17 · nums=34 · FAIL · trim=13273chars
-- 2026-11-16 23:27 · smokeq-02 · searcher=both · writer=gemini · cites=17 · nums=42 · FAIL · trim=13225chars
