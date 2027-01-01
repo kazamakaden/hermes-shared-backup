@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<base target="_top">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>จอ QR เช็กอิน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-obsidian: #030816;
+    --bg-deep: #050e26;
+    --bg-navy: #08173b;
+    --bg-royal: #0f275c;
+    --gold-deep: #b68d2c;
+    --gold: #d4af37;
+    --gold-light: #edd17c;
+    --gold-ivory: #f9ebb8;
+    --glass-border: rgba(255, 255, 255, 0.11);
+    --text: #f8fafc;
+    --text-soft: #d5e0f2;
+    --text-muted: #93a7c8;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    min-height: 100%;
+    margin: 0;
+  }
+
+  body {
+    position: relative;
+    font-family: "Noto Sans Thai", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--text);
+    text-align: center;
+    background:
+      radial-gradient(ellipse 62% 52% at 14% 16%, rgba(29, 78, 216, 0.36), transparent 60%),
+      radial-gradient(ellipse 52% 48% at 86% 84%, rgba(212, 175, 55, 0.17), transparent 58%),
+      radial-gradient(ellipse 48% 42% at 54% 48%, rgba(56, 189, 248, 0.09), transparent 62%),
+      linear-gradient(158deg, var(--bg-obsidian) 0%, var(--bg-deep) 40%, var(--bg-navy) 74%, var(--bg-royal) 100%);
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 28px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      linear-gradient(rgba(237, 209, 124, 0.032) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(237, 209, 124, 0.032) 1px, transparent 1px);
+    background-size: 52px 52px;
+    -webkit-mask-image: radial-gradient(ellipse 84% 78% at 50% 48%, #000 18%, transparent 84%);
+    mask-image: radial-gradient(ellipse 84% 78% at 50% 48%, #000 18%, transparent 84%);
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background: radial-gradient(ellipse at center, transparent 48%, rgba(2, 5, 16, 0.72) 100%);
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+
+  /* Fixed Top Offline Banner */
+  .offline-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 14px 24px;
+    background: linear-gradient(90deg, rgba(153, 27, 27, 0.96), rgba(185, 28, 28, 0.96), rgba(153, 27, 27, 0.96));
+    border-bottom: 1px solid rgba(252, 165, 165, 0.45);
+    color: #fff5f5;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    box-shadow: 0 12px 32px rgba(2, 5, 18, 0.56);
+  }
+
+  .glass-panel {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(160deg, rgba(13, 30, 74, 0.93) 0%, rgba(7, 18, 46, 0.96) 55%, rgba(4, 12, 32, 0.98) 100%);
+    border: 1px solid var(--glass-border);
+    border-radius: 32px;
+    padding: 40px 48px;
+    box-shadow:
+      0 38px 90px rgba(2, 5, 18, 0.76),
+      0 12px 30px rgba(2, 5, 18, 0.48),
+      0 0 0 1px rgba(237, 209, 124, 0.16),
+      inset 0 1px 0 rgba(255, 255, 255, 0.15),
+      inset 0 -1px 0 rgba(237, 209, 124, 0.08);
+    animation: panelIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .glass-panel::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12%;
+    right: 12%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold-deep), var(--gold-ivory), var(--gold-deep), transparent);
+    opacity: 0.95;
+  }
+
+  .glass-panel::after {
+    content: "";
+    position: absolute;
+    top: -140px;
+    left: -120px;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.14), transparent 68%);
+    pointer-events: none;
+  }
+
+  /* PIN Entry Panel */
+  .pin-panel {
+    max-width: 448px;
+    margin: 0 auto;
+    padding: 36px 30px 32px;
+  }
+
+  .pin-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .seal-ring {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, rgba(249, 235, 184, 0.48), rgba(212, 175, 55, 0.12) 52%, rgba(59, 130, 246, 0.24));
+    box-shadow:
+      0 14px 36px rgba(2, 6, 23, 0.65),
+      0 0 32px rgba(212, 175, 55, 0.24);
+  }
+
+  .college-logo {
+    display: block;
+    width: 88px;
+    height: 88px;
+    margin: 0;
+    border-radius: 50%;
+    background: rgba(5, 13, 35, 0.6);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  }
+
+  .college-logo.lg {
+    width: 104px;
+    height: 104px;
+  }
+
+  .college-logo.sm {
+    width: 60px;
+    height: 60px;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin: 0;
+  }
+
+  .brand-thai {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-soft);
+    letter-spacing: 0.02em;
+    margin-top: 3px;
+  }
+
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 18px auto;
+    width: 100%;
+    max-width: 240px;
+  }
+
+  .ornament::before,
+  .ornament::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+  }
+
+  .ornament::before {
+    background: linear-gradient(90deg, transparent, rgba(237, 209, 124, 0.56));
+  }
+
+  .ornament::after {
+    background: linear-gradient(90deg, rgba(237, 209, 124, 0.56), transparent);
+  }
+
+  .ornament-gem {
+    width: 7px;
+    height: 7px;
+    transform: rotate(45deg);
+    background: linear-gradient(135deg, var(--gold-ivory), var(--gold));
+    box-shadow: 0 0 12px rgba(237, 209, 124, 0.78);
+    flex: none;
+  }
+
+  /* Main TV Stage — 2-column Ceremonial Layout on 720p / 1080p */
+  .stage-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) auto;
+    align-items: center;
+    gap: clamp(32px, 4.5vw, 64px);
+    text-align: left;
+  }
+
+  .stage-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+  }
+
+  .inst-lockup {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 24px;
+  }
+
+  .inst-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ev-title-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    max-width: 100%;
+  }
+
+  .icon-chip {
+    width: 50px;
+    height: 50px;
+    border-radius: 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    background: linear-gradient(145deg, rgba(237, 209, 124, 0.18), rgba(29, 78, 216, 0.24));
+    border: 1px solid rgba(237, 209, 124, 0.42);
+    box-shadow:
+      0 10px 24px rgba(2, 6, 23, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+
+  .icon-chip animate-icons {
+    filter: drop-shadow(0 0 10px rgba(237, 209, 124, 0.35));
+  }
+
+  h1 {
+    font-family: "Playfair Display", "Noto Sans Thai", serif;
+    font-size: clamp(38px, 4.5vw, 64px);
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: 0.01em;
+    margin: 0;
+    color: #ffffff;
+    text-wrap: balance;
+    text-shadow: 0 4px 26px rgba(2, 6, 23, 0.55);
+  }
+
+  .pin-panel h1 {
+    font-size: 28px;
+    line-height: 1.25;
+  }
+
+  .heading-inline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .stage-rule {
+    width: 100%;
+    max-width: 320px;
+    height: 1px;
+    margin: 24px 0;
+    background: linear-gradient(90deg, var(--gold), rgba(237, 209, 124, 0.38) 55%, transparent);
+    position: relative;
+  }
+
+  .stage-rule::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -3px;
+    width: 7px;
+    height: 7px;
+    transform: rotate(45deg);
+    background: var(--gold-ivory);
+    box-shadow: 0 0 10px rgba(237, 209, 124, 0.8);
+  }
+
+  .clock-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .clock {
+    font-family: "Playfair Display", "Noto Sans Thai", serif;
+    font-size: clamp(50px, 5.4vw, 76px);
+    font-weight: 700;
+    letter-spacing: 0.055em;
+    font-variant-numeric: tabular-nums;
+    margin: 0 0 18px;
+    line-height: 1.02;
+    color: var(--gold-ivory);
+    text-shadow:
+      0 6px 32px rgba(212, 175, 55, 0.36),
+      0 2px 10px rgba(2, 6, 23, 0.5);
+  }
+
+  .count-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    background: linear-gradient(135deg, rgba(16, 40, 96, 0.72), rgba(10, 25, 64, 0.82));
+    border: 1px solid rgba(237, 209, 124, 0.38);
+    border-radius: 999px;
+    padding: 10px 24px;
+    box-shadow:
+      0 10px 28px rgba(2, 6, 23, 0.42),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+
+  .live-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--gold-light);
+    box-shadow: 0 0 12px rgba(237, 209, 124, 0.9);
+    flex: none;
+    animation: livePulse 2s ease-in-out infinite;
+  }
+
+  .count {
+    font-size: clamp(28px, 2.2vw, 32px);
+    font-weight: 600;
+    color: #eaf2ff;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+    line-height: 1.25;
+  }
+
+  .count-wrap.urgent {
+    border-color: rgba(239, 68, 68, 0.62);
+    background: linear-gradient(135deg, rgba(127, 29, 29, 0.62), rgba(69, 10, 10, 0.78));
+  }
+
+  .count-wrap.urgent .live-dot {
+    background: #ef4444;
+    box-shadow: 0 0 14px rgba(239, 68, 68, 0.95);
+  }
+
+  .hint {
+    color: var(--text-soft);
+    font-size: clamp(20px, 1.45vw, 24px);
+    margin-top: 20px;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+    opacity: 0.94;
+  }
+
+  /* Right Stage — Solid White QR Showcase Pedestal */
+  .stage-qr {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: none;
+  }
+
+  .qr-pedestal {
+    position: relative;
+    padding: 14px;
+    border-radius: 30px;
+    background: linear-gradient(145deg, rgba(249, 235, 184, 0.48), rgba(59, 130, 246, 0.24) 48%, rgba(212, 175, 55, 0.44));
+    box-shadow:
+      0 28px 66px rgba(2, 6, 23, 0.72),
+      0 0 54px rgba(212, 175, 55, 0.16),
+      0 0 42px rgba(59, 130, 246, 0.2);
+    transition: box-shadow 0.25s ease, background 0.25s ease;
+  }
+
+  .qr-pedestal.urgent {
+    background: linear-gradient(145deg, rgba(239, 68, 68, 0.68), rgba(185, 28, 28, 0.34) 48%, rgba(239, 68, 68, 0.62));
+    box-shadow:
+      0 28px 66px rgba(2, 6, 23, 0.76),
+      0 0 54px rgba(239, 68, 68, 0.32);
+  }
+
+  .qr-box-wrap {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    line-height: 0;
+  }
+
+  /* Pure solid white QR box with generous quiet-zone padding for 100% reliable scanning */
+  #qr {
+    background: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 22px;
+    border-radius: 20px;
+    max-width: 100%;
+    line-height: 0;
+    box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.06);
+    transition: filter 0.25s ease, opacity 0.25s ease;
+  }
+
+  #qr img,
+  #qr canvas {
+    display: block;
+    width: clamp(360px, 34vw, 420px);
+    max-width: calc(100vw - 96px);
+    height: auto !important;
+  }
+
+  /* Countdown Progress Bar under QR inside Pedestal */
+  .qr-progress-wrap {
+    margin-top: 12px;
+    width: 100%;
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(3, 10, 28, 0.66);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+    box-shadow: inset 0 1px 4px rgba(2, 5, 18, 0.55);
+  }
+
+  .qr-progress-fill {
+    height: 100%;
+    width: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #b68d2c 0%, #f5d67b 55%, #f9ebb8 100%);
+    box-shadow: 0 0 16px rgba(245, 214, 123, 0.55);
+    transition: width 0.9s linear, background 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .qr-progress-fill.urgent {
+    background: linear-gradient(90deg, #dc2626 0%, #ef4444 60%, #fca5a5 100%);
+    box-shadow: 0 0 18px rgba(239, 68, 68, 0.72);
+  }
+
+  /* Frosted Dark Closed Overlay */
+  .qr-closed-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 28px;
+    text-align: center;
+    line-height: 1.4;
+    background: rgba(3, 10, 28, 0.88);
+    border-radius: 20px;
+  }
+
+  .qr-closed-badge {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 30% 30%, rgba(245, 214, 123, 0.24), rgba(29, 78, 216, 0.16) 60%, rgba(3, 10, 28, 0.6));
+    border: 1.5px solid rgba(245, 214, 123, 0.48);
+    box-shadow: 0 0 34px rgba(212, 175, 55, 0.22);
+  }
+
+  .qr-closed-title {
+    font-family: "Playfair Display", "Noto Sans Thai", serif;
+    font-size: clamp(24px, 2.2vw, 32px);
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 2px 14px rgba(2, 6, 23, 0.6);
+  }
+
+  .qr-closed-sub {
+    font-size: 17px;
+    color: var(--gold-ivory);
+    opacity: 0.9;
+  }
+
+  .qr-pedestal.is-closed .qr-closed-overlay {
+    display: flex;
+  }
+
+  .qr-pedestal.is-closed #qr {
+    filter: blur(10px) brightness(0.22);
+    opacity: 0.35;
+  }
+
+  .qr-pedestal.is-closed .qr-progress-wrap {
+    opacity: 0.22;
+  }
+
+  .qr-caption {
+    margin-top: 14px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    opacity: 0.88;
+  }
+
+  .closed {
+    color: #fca5a5;
+    font-size: 15px;
+    margin-top: 14px;
+    min-height: 20px;
+  }
+
+  /* PIN Inputs & Champagne-Gold CTA */
+  input, button {
+    font-family: inherit;
+    font-size: 17px;
+    border-radius: 14px;
+  }
+
+  input {
+    flex: 1 1 200px;
+    min-height: 54px;
+    padding: 13px 16px;
+    color: #ffffff;
+    background: rgba(3, 10, 28, 0.7);
+    border: 1px solid rgba(148, 163, 184, 0.26);
+    box-shadow: inset 0 2px 6px rgba(2, 6, 20, 0.36);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+
+  input::placeholder { color: rgba(147, 167, 200, 0.58); }
+
+  input:focus {
+    background: rgba(5, 14, 38, 0.92);
+    border-color: var(--gold-light);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2), 0 0 18px rgba(212, 175, 55, 0.12);
+  }
+
+  button {
+    min-height: 54px;
+    padding: 13px 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    line-height: 1.25;
+    background: linear-gradient(135deg, #c19830 0%, #e4c263 48%, #f7e3a1 100%);
+    color: #050d24;
+    font-weight: 700;
+    border: 1px solid rgba(255, 248, 220, 0.65);
+    cursor: pointer;
+    box-shadow:
+      0 14px 30px rgba(212, 175, 55, 0.28),
+      0 3px 10px rgba(2, 6, 23, 0.44),
+      inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    transition: transform 0.18s ease, filter 0.2s ease, box-shadow 0.22s ease;
+  }
+
+  button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.04);
+    box-shadow:
+      0 18px 36px rgba(212, 175, 55, 0.38),
+      0 0 22px rgba(237, 209, 124, 0.24),
+      inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  }
+
+  button:active:not(:disabled) {
+    transform: translateY(0) scale(0.99);
+  }
+
+  button:disabled {
+    opacity: 0.46;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  button:focus-visible,
+  input:focus-visible {
+    outline: 2px solid #f5d67b;
+    outline-offset: 3px;
+  }
+
+  animate-icons {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+    vertical-align: middle;
+    flex: none;
+  }
+
+  animate-icons svg {
+    display: block;
+    flex-shrink: 0;
+  }
+
+  @keyframes panelIn {
+    from { opacity: 0; transform: translateY(16px) scale(0.988); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes livePulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.84); }
+  }
+
+  /* 720p TV / Projector tuning — keeps QR 380-420px crisp with zero scrolling */
+  @media (max-height: 780px) and (min-width: 960px) {
+    body { padding: 14px 24px; }
+    .glass-panel { padding: 24px 36px; border-radius: 26px; }
+    .inst-lockup { margin-bottom: 14px; }
+    .college-logo.lg { width: 78px; height: 78px; }
+    .stage-rule { margin: 14px 0; }
+    .clock { font-size: clamp(44px, 4.6vw, 62px); margin-bottom: 12px; }
+    .count-wrap { padding: 8px 22px; }
+    #qr { padding: 18px; }
+    #qr img, #qr canvas { width: 384px; }
+    .hint { margin-top: 14px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Portrait / Tablet / Narrow screen fallback */
+  @media (max-width: 959px) {
+    .wrap { max-width: 640px; }
+    .glass-panel { padding: 30px 24px 28px; border-radius: 26px; }
+    .stage-grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      text-align: center;
+    }
+    .stage-info {
+      align-items: center;
+    }
+    .inst-lockup {
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .inst-meta {
+      align-items: center;
+    }
+    .ev-title-row {
+      justify-content: center;
+    }
+    .stage-rule {
+      max-width: 220px;
+      margin: 18px auto;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--gold-ivory), var(--gold), transparent);
+    }
+    .stage-rule::before { display: none; }
+    .stage-qr { order: -1; }
+    #qr img, #qr canvas { width: min(380px, calc(100vw - 104px)); }
+  }
+
+  @media (max-width: 540px) {
+    body { padding: 16px 12px; }
+    .glass-panel { padding: 24px 18px 22px; border-radius: 22px; }
+    .qr-pedestal { padding: 10px; border-radius: 22px; }
+    #qr { padding: 14px; border-radius: 15px; }
+    .icon-chip { width: 40px; height: 40px; border-radius: 12px; }
+    .count-wrap { padding: 8px 18px; }
+    .count { font-size: 22px; }
+    .pin-row button { width: 100%; }
+  }
+</style>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="logo.png">
+<script src="animateicons-lucide.js" defer></script>
+</head>
+<body>
+<div id="offlineBanner" class="offline-banner" role="alert" aria-live="assertive" style="display:none">
+  <animate-icons name="wifi-off" size="22" color="#fecaca"></animate-icons>
+  <span>ขาดการเชื่อมต่อเซิร์ฟเวอร์ กำลังลองเชื่อมต่อใหม่...</span>
+</div>
+<div class="wrap">
+  <div id="pinBox" class="glass-panel pin-panel" style="display:none">
+    <div class="seal-ring">
+      <img class="college-logo" src="logo.png" alt="ตราวิทยาลัย">
+    </div>
+    <div style="margin-top:14px">
+      <div class="eyebrow">UDON THANI TECHNICAL COLLEGE</div>
+      <div class="brand-thai">วิทยาลัยเทคนิคอุดรธานี</div>
+    </div>
+    <h1 class="heading-inline"><animate-icons name="qr-code" size="28" color="#edd17c"></animate-icons><span>จอ QR เช็กอิน</span></h1>
+    <div class="ornament" aria-hidden="true"><span class="ornament-gem"></span></div>
+    <div class="pin-row">
+      <input id="pin" type="password" inputmode="numeric" placeholder="PIN จอ">
+      <button onclick="start()">เปิดจอ</button>
+    </div>
+    <div id="pinErr" class="closed"></div>
+  </div>
+
+  <div id="main" class="glass-panel" style="display:none">
+    <div class="stage-grid">
+      <div class="stage-info">
+        <div class="inst-lockup">
+          <div class="seal-ring">
+            <img class="college-logo lg" src="logo.png" alt="ตราวิทยาลัย">
+          </div>
+          <div class="inst-meta">
+            <div class="eyebrow">UDON THANI TECHNICAL COLLEGE</div>
+            <div class="brand-thai">วิทยาลัยเทคนิคอุดรธานี</div>
+          </div>
+        </div>
+
+        <div class="ev-title-row">
+          <span class="icon-chip" aria-hidden="true"><animate-icons name="scan-qr-code" size="26" color="#edd17c"></animate-icons></span>
+          <h1 id="evName"></h1>
+        </div>
+
+        <div class="stage-rule" aria-hidden="true"></div>
+
+        <div class="clock-eyebrow">LIVE OFFICIAL TIME</div>
+        <div class="clock" id="clock">--:--:--</div>
+
+        <div class="count-wrap" id="countWrap">
+          <span class="live-dot" aria-hidden="true"></span>
+          <div class="count" id="count"></div>
+        </div>
+
+        <div class="hint" id="hintTxt">สแกน QR นี้เพื่อเช็กอิน · รหัสเปลี่ยนทุก 60 วินาที</div>
+      </div>
+
+      <div class="stage-qr">
+        <div class="qr-pedestal" id="qrPedestal">
+          <div class="qr-box-wrap">
+            <div id="qr"></div>
+            <div class="qr-closed-overlay" id="qrClosedOverlay" aria-live="polite">
+              <div class="qr-closed-badge">
+                <animate-icons name="lock" size="52" color="#f5d67b"></animate-icons>
+              </div>
+              <div class="qr-closed-title">ปิดรับเช็กอินแล้ว</div>
+              <div class="qr-closed-sub">ยังไม่เปิดรับเช็กอินในขณะนี้</div>
+            </div>
+          </div>
+          <div class="qr-progress-wrap" aria-hidden="true">
+            <div class="qr-progress-fill" id="qrProgress"></div>
+          </div>
+        </div>
+        <div class="qr-caption">SCAN QR CODE TO CHECK IN</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const qs = new URLSearchParams(location.search);
+const EV = qs.get('ev') || 'EV1';
+let slot = null, serverOffset = 0, timer = null, ttl = 60, refreshBusy = false;
+
+function setOffline(isOff) {
+  const b = document.getElementById('offlineBanner');
+  if (b) b.style.display = isOff ? 'flex' : 'none';
+}
+
+function updateProgress(rem) {
+  const bar = document.getElementById('qrProgress');
+  const ped = document.getElementById('qrPedestal');
+  const cw = document.getElementById('countWrap');
+  const pct = Math.max(0, Math.min(100, (rem / ttl) * 100));
+  const isUrgent = rem <= 10;
+  if (bar) {
+    bar.style.width = pct + '%';
+    bar.classList.toggle('urgent', isUrgent);
+  }
+  if (ped) ped.classList.toggle('urgent', isUrgent && !ped.classList.contains('is-closed'));
+  if (cw) cw.classList.toggle('urgent', isUrgent);
+}
+
+if (localStorage.getItem('screen_pin_' + EV)) document.getElementById('pin').value = localStorage.getItem('screen_pin_' + EV);
+// try opening without PIN first; show the PIN box only if the server asks for one
+tryOpen();
+
+function tryOpen() {
+  const pin = localStorage.getItem('screen_pin_' + EV) || '';
+  fetch('/checkin/api/screen?ev=' + encodeURIComponent(EV) + '&pin=' + encodeURIComponent(pin))
+    .then(function (r) { return r.json(); })
+    .then(function (r) {
+      if (r.ok) { showScreen(r, pin); return; }
+      if (r.need_pin) { document.getElementById('pinBox').style.display = 'block'; return; }
+      document.getElementById('pinBox').style.display = 'block';
+      document.getElementById('pinErr').textContent = r.error || '';
+    })
+    .catch(function (e) { document.getElementById('pinBox').style.display = 'block'; document.getElementById('pinErr').textContent = 'เชื่อมต่อไม่ได้: ' + e; });
+}
+
+function showScreen(r, pin) {
+  if (pin) localStorage.setItem('screen_pin_' + EV, pin);
+  document.getElementById('pinBox').style.display = 'none';
+  document.getElementById('main').style.display = 'block';
+  serverOffset = r.serverTime - Date.now();
+  apply(r);
+  if (timer) clearInterval(timer);
+  timer = setInterval(tick, 1000);
+}
+
+function start() {
+  const pin = document.getElementById('pin').value.trim();
+  fetch('/checkin/api/screen?ev=' + encodeURIComponent(EV) + '&pin=' + encodeURIComponent(pin))
+    .then(function (r) { return r.json(); })
+    .then(function (r) {
+      if (!r.ok) { document.getElementById('pinErr').textContent = r.error; return; }
+      localStorage.setItem('screen_pin_' + EV, pin);
+      document.getElementById('pinBox').style.display = 'none';
+      document.getElementById('main').style.display = 'block';
+      serverOffset = r.serverTime - Date.now();
+      apply(r);
+      if (timer) clearInterval(timer);
+      timer = setInterval(tick, 1000);
+    })
+    .catch(function (e) { document.getElementById('pinErr').textContent = 'เชื่อมต่อไม่ได้: ' + e; });
+}
+
+function apply(r) {
+  if (!r.ok) return;
+  setOffline(false);
+  slot = r.slot;
+  if (r.ttl) ttl = r.ttl;
+  document.getElementById('hintTxt').textContent = 'สแกน QR นี้เพื่อเช็กอิน · รหัสเปลี่ยนทุก ' + ttl + ' วินาที';
+  document.getElementById('qr').innerHTML = '';
+  qr = new QRCode(document.getElementById('qr'), { text: r.url, width: 420, height: 420, correctLevel: QRCode.CorrectLevel.M });
+  document.getElementById('evName').textContent = r.evName + (r.open ? '' : ' (ยังไม่เปิด/ปิดแล้ว)');
+  const ped = document.getElementById('qrPedestal');
+  if (ped) ped.classList.toggle('is-closed', !r.open);
+  const now = Date.now() + serverOffset;
+  const span = ttl * 1000;
+  const rem = ttl - Math.floor((now % span) / 1000);
+  updateProgress(rem);
+}
+
+function tick() {
+  const now = Date.now() + serverOffset;
+  document.getElementById('clock').textContent = new Date(now).toLocaleTimeString('th-TH', { hour12: false });
+  const span = ttl * 1000;
+  const cur = Math.floor(now / span);
+  const rem = ttl - Math.floor((now % span) / 1000);
+  document.getElementById('count').textContent = 'รหัสนี้หมดอายุใน ' + rem + ' วินาที';
+  updateProgress(rem);
+  if (cur !== slot) refresh();
+}
+
+function refresh() {
+  if (refreshBusy) return;
+  refreshBusy = true;
+  const pin = localStorage.getItem('screen_pin_' + EV);
+  fetch('/checkin/api/screen?ev=' + encodeURIComponent(EV) + '&pin=' + encodeURIComponent(pin))
+    .then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    })
+    .then(function (r) {
+      setOffline(false);
+      apply(r);
+    })
+    .catch(function () {
+      setOffline(true);
+    })
+    .finally(function () {
+      refreshBusy = false;
+    });
+}
+</script>
+</body>
+</html>
